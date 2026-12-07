@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>基于神经符号融合的智能车辆可解释决策与规划方法 · 吴世杰</title><meta name="description" content="智能车辆怎样从周车运动识别交通事件，结合适用法规和可达空间，解释自车下一步应当怎么走。"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="channel-type.css"><link rel="stylesheet" href="work/unified-research.css"><script defer src="site.js"></script><script defer src="work/unified-research.js"></script><link rel="stylesheet" href="image-view.css"><script defer src="image-view.js"></script><link rel="icon" type="image/png" href="assets/channel/jw-mark.png"><link rel="stylesheet" href="reading-layout.css"></head><body><a class="rf-skip" href="#main">跳到研究内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="index.html#works">精选作品</a><a href="research.html" aria-current="page">科研</a><a href="handbook.html">百宝箱</a><a href="concerts.html#annual-posters">音乐现场</a><a href="life.html">生活手记</a><a href="about.html">关于我</a></nav></div></header>
+
+<main id="main" class="rf-page"><div id="start"></div>
+<section class="rf-opening" id="overview"><span id="project" class="rf-anchor" aria-hidden="true"></span><span id="project-title" class="rf-anchor" aria-hidden="true"></span><span id="carrier" class="rf-anchor" aria-hidden="true"></span>
+<h1>基于神经符号融合的智能车辆可解释决策与规划方法</h1>
+<p class="rf-lead">一辆车正在从匝道汇入。旁边的车和它距离还远，可两辆车照现在的速度开下去，很快就会争同一个空隙。自动驾驶车辆该保持车速，还是提前松开油门？我研究的是这次选择的完整过程：先判断哪辆车可能切进来，再结合它可能占据的空间、现场通行规则和自车的运动能力，找出可行轨迹，并说明为什么选这一条。</p>
+<figure class="rf-figure">
+<button type="button" class="rf-enlarge" aria-haspopup="dialog" aria-label="放大查看神经与符号联合框架。法规条件参与交通事件预测；周车占用与通行关系约束可行走廊。事件风险拟接入候选轨迹比较，输出自车轨迹。">
+<img class="rf-wide" src="work/assets/research/neurosymbolic-project.svg" width="980" height="603" alt="神经与符号联合框架。法规条件参与交通事件预测；周车占用与通行关系约束可行走廊。事件风险拟接入候选轨迹比较，输出自车轨迹。">
+<img class="rf-narrow" src="work/assets/research/neurosymbolic-project-mobile.svg" width="480" height="603" alt="神经与符号联合框架。法规条件参与交通事件预测；周车占用与通行关系约束可行走廊。事件风险拟接入候选轨迹比较，输出自车轨迹。">
+</button><figcaption>整个项目沿实线读：周车占用与通行规则共同约束可行走廊，符合现场条件的法规也参与事件预测。左侧虚线标出仍在验证的连接——怎样让事件证据改变可行轨迹的排序。<span aria-hidden="true">放大查看 ↗</span></figcaption></figure>
+</section>
+<nav class="rf-contents" aria-label="研究项目目录"><a href="#structure">为什么研究这个问题</a><a href="#events">识别交通事件</a><a href="#planning">找出可行轨迹</a><a href="#integration">解释一次选择</a><a href="#publications">研究文献</a></nav>
+<section class="rf-section" id="structure"><h2>预测到了邻车，为什么还难决定怎么开？</h2>
+<p>在匝道或交叉口，留给车辆反应的时间很短。等到对方已经越过车道线才减速，可能只剩急刹；对每一辆稍有靠近的车都让行，又会让后车反复跟着刹车。这个问题既关乎能否安全通过，也关乎一次反应是否过早、过重。</p>
+<p>常见的一条路径是先预测每辆车未来的位置，再检查自车轨迹会不会和它们相交。这样可以找到冲突发生的时间和地点，但单看位置，很难说明邻车是在弯道上平行行驶，还是准备切到自车前方。另一条路径把让行、停车等条件直接写成规则。规则能写清谁对谁负有通行义务，却很难仅凭条文判断一辆正在加速的车接下来真会怎么走。</p>
+<p>我希望系统能回答三个具体问题：哪两辆车之间可能发生什么，哪些动作在当前条件下可行，以及哪条证据改变了最终选择。神经模型从连续运动中辨认交互；符号模块把现场的车、车道、控制标志与适用规则对应起来。两边使用同一组车辆身份、道路位置和时刻，这样一次判断才能从输入追到输出。</p>
+</section>
+<section class="rf-section" id="events"><span id="monitor" class="rf-anchor" aria-hidden="true"></span><span id="record" class="rf-anchor" aria-hidden="true"></span>
+<h2>先问清楚，是谁要切到谁前面？</h2>
+<p>把自车记作 A，左侧邻车记作 B。模型只读取当前及此前两秒的轨迹、速度、朝向和车道几何，先看各车怎样运动，再看它们与彼此、与车道线的位置关系。我要问的具体问题是：未来两秒内，B 会从 A 当前车道之外驶入，并成为 A 的直接前车吗？同一段录像里，B 即使在别处完成了换道，这个问题的答案也可能是否。</p>
+<figure class="rf-figure">
+<button type="button" class="rf-enlarge" aria-haspopup="dialog" aria-label="放大查看事件预测架构。车辆和地图形成角色查询，现场条件筛选对应的法规证据，两路共同形成预测概率。">
+<img class="rf-wide" src="work/assets/research/neurosymbolic-event.svg" width="980" height="379" alt="事件预测架构。车辆和地图形成角色查询，现场条件筛选对应的法规证据，两路共同形成预测概率。">
+<img class="rf-narrow" src="work/assets/research/neurosymbolic-event-mobile.svg" width="480" height="379" alt="事件预测架构。车辆和地图形成角色查询，现场条件筛选对应的法规证据，两路共同形成预测概率。">
+</button><figcaption>同一时刻可对不同车辆分别发问。左路保留运动与角色信息，右路只把适用于本次查询的法规证据交给模型。<span aria-hidden="true">放大查看 ↗</span></figcaption></figure>
+<p>法规在这里的作用是帮助理解场景。例如预测某辆车会不会超速，要先知道它行驶在哪条路、属于哪类车，以及该限速对它是否适用。法规阅读器按采集地和可用日期选取条目，再把条目绑定到现场对象；证据足够时，它会修正基于运动得出的分数。缺少适用依据时，修正为零，模型保留原来的运动判断。训练时才用后续轨迹核对事件有没有发生。</p>
+</section>
+<section class="rf-section" id="planning"><span id="method" class="rf-anchor" aria-hidden="true"></span><span id="figure-heading" class="rf-anchor" aria-hidden="true"></span><span id="scene0" class="rf-anchor" aria-hidden="true"></span><span id="scene1" class="rf-anchor" aria-hidden="true"></span><span id="scene2" class="rf-anchor" aria-hidden="true"></span><span id="scene3" class="rf-anchor" aria-hidden="true"></span>
+<h2>知道邻车可能切入，自车还有哪些路能走？</h2>
+<p>切入概率回答了“可能发生什么”，规划还要知道“在什么时间、哪块地方会被占用”。在已经发表的规划工作中，周车运动网络根据车辆间的关系和历史轨迹预测未来位置，同时给出位置的不确定性。把车身和预测误差一起算进去，每辆车在每一时刻就占据一片区域。</p>
+<figure class="rf-figure">
+<button type="button" class="rf-enlarge" aria-haspopup="dialog" aria-label="放大查看两条自车候选轨迹的时间与位置。保持较快前进会进入周车预测占用，较早减速的轨迹保持分离。">
+<img class="rf-wide" src="work/assets/research/neurosymbolic-corridor.svg" width="980" height="352" alt="两条自车候选轨迹的时间与位置。保持较快前进会进入周车预测占用，较早减速的轨迹保持分离。">
+<img class="rf-narrow" src="work/assets/research/neurosymbolic-corridor-mobile.svg" width="480" height="352" alt="两条自车候选轨迹的时间与位置。保持较快前进会进入周车预测占用，较早减速的轨迹保持分离。">
+</button><figcaption>读图时横向看时间、纵向看沿道路的位置。虚线候选进入了周车的预测占用，实线候选提前留出空间。图为方法示意。<span aria-hidden="true">放大查看 ↗</span></figcaption></figure>
+<p>规划器从自车当前状态出发，在转向、速度和加速度的限制下，逐个时刻求出它能到达的区域，裁去车道外和被周车占用的部分。把前后时刻能够接上的区域连起来，就得到一条可以搜索的行驶走廊。如果最终能抵达某个位置，中途却必须穿过障碍，那条路也不会进入候选。</p>
+<p>符号模块还把道路、车辆与可达区域的关系写入随时间更新的知识图，按行为规则收窄搜索范围。动态规划沿连通区域选出粗轨迹，再由优化器在走廊内调整纵向速度和横向位置，使输出包含每个时刻自车的位置与运动状态。<a href="#publications">规划方法原文</a></p>
+</section>
+<section class="rf-section" id="integration"><span id="handoff" class="rf-anchor" aria-hidden="true"></span><span id="trials" class="rf-anchor" aria-hidden="true"></span>
+<h2>回到匝道，什么证据会让车提前松开油门？</h2>
+<p>假设保持车速和提前留隙都通过了道路与动力学检查。保持车速会让 A 在两秒内到达汇入口，提前留隙则会晚一点到。如果 B 的切入概率升高，真正要重新衡量的是第一条轨迹在这个时间窗里经过冲突位置的风险。旁边另一辆车也在换道，若它与 A 的路径无关，便没有理由让 A 因此减速。</p>
+<p>这就是我正在研究的连接方法。事件模块交出参与车辆、事件类型、预测时窗、概率和证据出处；规划器先筛出可行轨迹，再对照每条轨迹何时经过相关区域，把对应风险计入候选比较。这样既能保留道路和车辆约束，也能追问一句：把关于 B 的这条证据拿掉，自车还会做出同样的选择吗？</p>
+<h3>怎样检验这条连接</h3><p>知识驱动的可达集规划已有发表工作，事件模块也有可回放的独立预测。两者接起来以后，我要固定同一场景的周车占用与自车候选，分别启用和关闭事件证据，再比较选中的轨迹。回放既要选真正切入的情况，也要选两车靠近后各自继续行驶的情况，检查提前留隙有没有同时带来不必要的减速。事件能否稳定改善整套系统的决定，仍待这类配对验证。</p>
+</section><section class="rf-reference" id="publications"><h2>Reference</h2><p lang="en"><b>Shijie Wu</b>, Chao Lu, Ze Song, Boyuan Cai, Sizhe Fan, Jianwei Gong. <a href="https://doi.org/10.1016/j.trc.2026.106046" target="_blank" rel="noopener noreferrer">Neuro-symbolic decision-making and planning for autonomous driving via knowledge-driven reachable set</a>. <i>Transportation Research Part C: Emerging Technologies</i>, 194 (2027), 106046.</p><details><summary>其他论文与会议</summary><div class="rf-other"><p lang="en">Danni Chen, Chao Lu, <b>Shijie Wu</b>, Xuemei Chen, Jianwei Gong. <a href="https://doi.org/10.1109/JIOT.2025.3613790" target="_blank" rel="noopener noreferrer">Traffic-Knowledge-Augmented Path Planning for Autonomous Vehicles in Internet of Things</a>. <i>IEEE Internet of Things Journal</i>, 12(23), 2025, 51438–51452.</p><p><span lang="en"><b>Shijie Wu</b>, Boyuan Cai, Lin Zhang, Yangyang Wei, Chao Lu, Jianwei Gong. <a href="https://ieeexplore.ieee.org/document/11801659" target="_blank" rel="noopener noreferrer">A Knowledge-Enhanced Dynamic Programming Method for Path Planning in Construction Areas</a>. <i>2026 IEEE International Conference on Unmanned Systems (ICUS)</i>, 416–421.</span> 已发表，现场口头报告。</p><p><span lang="en">Yangyang Wei, Chao Lu, Lingrui Si, <b>Shijie Wu</b>, Lin Zhang, Yunlong Lin. MotionGSOcc: Motion-Aware Dynamic–Static Decoupling for Streaming Gaussian Occupancy Prediction.</span> <a href="https://cac.org.cn/" target="_blank" rel="noopener noreferrer">CAC 2026 会议官网</a>，已录用。</p></div></details></section><footer class="rf-footer"><a href="index.html#works">返回精选作品</a><a href="#start">回到开头 ↑</a></footer></main>
+<dialog class="rf-dialog" aria-label="查看框架图"><div class="rf-dialog-head"><button type="button" class="rf-size" aria-pressed="false">查看原始尺寸</button><button type="button" class="rf-close">关闭</button></div><div class="rf-dialog-scroll"></div></dialog></body></html>

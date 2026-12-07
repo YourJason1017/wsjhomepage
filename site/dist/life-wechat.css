@@ -1,0 +1,124 @@
+.wechat-notes {
+  border-top: 1px solid var(--life-line);
+  padding-block: clamp(2.3rem, 4.5vw, 4.2rem);
+  scroll-margin-top: 6rem;
+}
+.wechat-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.3rem 3rem;
+  margin-bottom: 1.5rem;
+}
+.wechat-heading h2, .wechat-covers strong {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+}
+.wechat-heading h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -.055em;
+}
+.wechat-heading > p {
+  margin: 0;
+  max-width: 25em;
+  color: var(--life-quiet);
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.wechat-covers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.8vw, 2.5rem);
+}
+.wechat-covers figure { margin: 0; }
+.wechat-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.4rem, 3.6vw, 3.5rem);
+}
+.wechat-feature figure { margin: 0; }
+.wechat-feature img { display: block; width: 100%; height: auto; }
+.wechat-feature .wechat-byline {
+  color: var(--life-quiet);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 .7rem;
+}
+.wechat-feature h3, .wechat-cover-title {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+}
+.wechat-feature h3 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2.45rem); line-height: 1.35; }
+.wechat-feature p:not(.wechat-byline) { margin: .9rem 0; line-height: 1.82; }
+.wechat-feature blockquote { border-left: .17rem solid #9f832f; margin: .85rem 0; padding-left: .8rem; color: var(--life-green); }
+.wechat-original { display: inline-block; padding-block: .4rem; color: var(--life-green); font-weight: 650; text-underline-offset: .23em; }
+.wechat-cover-title { font-size: clamp(1.28rem, 2.1vw, 1.7rem); margin: 2.25rem 0 1rem; }
+.wechat-covers .life-image {
+  display: grid; place-items: center; height: clamp(8rem, 14vw, 12rem); background: transparent;
+}
+.wechat-covers .life-image img { width: 100%; height: 100%; object-fit: contain; }
+.wechat-covers figcaption { display: grid; gap: .25rem; padding-top: .65rem; }
+.wechat-covers strong { color: var(--life-ink); font-size: 1.2rem; }
+.wechat-covers figcaption span { color: var(--life-quiet); line-height: 1.65; font-size: .94rem; }
+.wechat-excerpt { border-top: 1px solid var(--life-line); margin-top: 1.5rem; }
+.wechat-excerpt summary { width: fit-content; cursor: pointer; color: var(--life-green); font-weight: 650; padding-block: .8rem; }
+.wechat-excerpt p { margin: .25rem 0 .8rem; color: #383d34; font-size: 1.035rem; line-height: 1.96; }
+@media (max-width: 44rem) {
+  .wechat-heading { display: grid; }
+  .wechat-feature { grid-template-columns: 1fr; }
+  .wechat-covers { grid-template-columns: 1fr; gap: 1.55rem; }
+  .wechat-covers .life-image { height: auto; }
+  .wechat-covers .life-image img { height: auto; }
+}
+.life-intro .life-deck { max-width: 40em; }
+.weekday-letter {
+  display: grid; grid-template-columns: minmax(10rem,.75fr) minmax(0,2fr); align-items: baseline;
+  gap: 1rem clamp(2rem,6vw,6rem); border-top: 1px solid var(--life-line);
+  padding-block: clamp(2rem,4.6vw,4.2rem); scroll-margin-top: 6rem;
+}
+.weekday-letter h2 { margin: 0; font-size: clamp(1.75rem,3.3vw,3.1rem); line-height: 1.2; }
+.weekday-prose { max-width: 42em; }
+.weekday-prose p, .original-register > p { margin: 0; font-size: clamp(1.02rem,1.4vw,1.16rem); line-height: 1.9; }
+.weekday-prose p + p { margin-top: 1em; }
+.weekday-prose a, .original-register a, .note-original { color: var(--life-green); text-decoration: underline; text-underline-offset: .21em; }
+.original-register { padding-top: clamp(1.4rem,3vw,2.8rem); }
+.original-register h3 { margin: 0 0 .6rem; font-size: clamp(1.45rem,2.5vw,2rem); }
+.original-register > p { max-width: 42em; }
+.original-register ul { list-style: none; padding: 0; margin: 1.05rem 0 .5rem; }
+.original-register li { display: flex; align-items: baseline; gap: 1.4rem; border-top: 1px solid var(--life-line); padding-block: .68rem; }
+.original-register time { color: var(--life-quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note-original { width: fit-content; font-size: .95rem; }
+@media (max-width: 43rem) {
+  .weekday-letter { grid-template-columns: 1fr; }
+  .original-register li { gap: .8rem; }
+}
+.life-intro .life-contents { align-items: end; }
+.life-diary {
+  border-top: 1px solid var(--life-line);
+  padding: clamp(1.55rem, 3vw, 2.7rem) 0 0;
+  scroll-margin-top: 6rem;
+}
+.life-diary h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.2; }
+.diary-intro { max-width: 48em; margin: -.2rem 0 1.65rem; font-size: clamp(1.02rem, 1.4vw, 1.16rem); line-height: 1.9; }
+.diary-entry {
+  display: grid; grid-template-columns: minmax(0, 37em) minmax(11rem, 17rem);
+  justify-content: space-between; gap: clamp(1rem, 6vw, 6rem); align-items: center;
+  padding-block: clamp(1.35rem, 3vw, 2.5rem); border-top: 1px solid var(--life-line);
+}
+.diary-entry h3 { margin: .3rem 0 1rem; line-height: 1.35; font-size: clamp(1.45rem, 2.6vw, 2.3rem); }
+.diary-entry .diary-date { color: #845338; font-size: .91rem; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.diary-copy p { margin: 0 0 .8rem; font-size: clamp(1rem, 1.3vw, 1.09rem); line-height: 1.9; }
+.diary-entry figure, .wechat-qr { margin: 0; min-width: 0; }
+.diary-entry .life-image { background: transparent; }
+.diary-entry .life-image img { width: 100%; height: auto; display: block; }
+.diary-entry figcaption { padding-top: .55rem; line-height: 1.55; }
+.diary-entry figcaption strong, .diary-entry figcaption span { display: block; }
+.diary-entry figcaption strong { font-size: 1rem; }
+.diary-entry figcaption span { font-size: .85rem; color: var(--life-quiet); }
+.wechat-qr figcaption, .feature-photo figcaption { display: none; }
+@media (max-width: 42rem) {
+  .diary-entry { grid-template-columns: 1fr; }
+  .diary-entry figure { width: min(76%, 19rem); margin: 0 auto .4rem; }
+  .diary-copy p { margin-bottom: .65rem; }
+}

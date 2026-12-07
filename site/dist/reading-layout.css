@@ -1,0 +1,42 @@
+/* One text column and one type scale across the portfolio articles. */
+:root {
+  --article-gutter: clamp(18px, 5vw, 76px);
+  --article-copy: clamp(1rem, .94rem + .22vw, 1.125rem);
+  --article-heading: clamp(1.55rem, 3vw, 2.75rem);
+}
+main#main:is(.case-main, .vehicle-study, .rf-page, .desk-page) {
+  width: min(1120px, calc(100% - 2 * var(--article-gutter)));
+  max-width: none;
+  margin-inline: auto;
+}
+main#main:is(.case-main, .vehicle-study, .rf-page, .desk-page) :is(p, dd, blockquote):not(:where(nav *, figure *, .portfolio-reader *, .portfolio-hint, .case-kicker, .skill-name, .rf-kicker, .map-source)) {
+  font-size: var(--article-copy);
+  line-height: 1.85;
+  text-align: justify;
+  text-align-last: start;
+  max-width: none;
+  overflow-wrap: break-word;
+}
+main#main:is(.case-main, .vehicle-study, .rf-page, .desk-page) h2:not(:where(.portfolio-reader *)) {
+  font-size: var(--article-heading);
+  line-height: 1.32;
+}
+main#main:is(.case-main, .vehicle-study, .rf-page, .desk-page) h3:not(:where(.portfolio-reader *)) {
+  font-size: clamp(1.12rem, 1rem + .5vw, 1.4rem);
+  line-height: 1.5;
+}
+main#main :is(.map-task-steps, .map-qa) { max-width: none; }
+main#main .map-task-steps { box-sizing: border-box; }
+main#main figcaption p { text-align: justify; text-align-last: start; max-width: none; }
+:is(.chapter-main, .life-shell, .music-shell) :where(section, article) > p:not(:where(figcaption *, nav *, .eyebrow)) {
+  text-align: justify;
+  text-align-last: start;
+}
+:is(main.chapter-main, main.life-shell, main.music-shell) :is(p:not([class]), .chapter-deck, .life-deck, .diary-intro):not(:where(nav *, figure *, dialog *, .album-controls *)) {
+  max-width: none;
+  font-size: var(--article-copy);
+  line-height: 1.85;
+  text-align: justify;
+  text-align-last: start;
+}
+

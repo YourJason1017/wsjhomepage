@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Lumi 地图评测产品设计。一次路况评测怎样从一句问题变成可复算的指标，以及可以解释差异的报告。"><title>Lumi 地图评测 · Jason Wu’s Channel</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="product-stories.css"><link rel="stylesheet" href="map-review.css"><link rel="stylesheet" href="../channel-type.css"><script src="../site.js" defer></script><link rel="stylesheet" href="../image-view.css"><script defer src="../image-view.js"></script><link rel="icon" type="image/png" href="../assets/channel/jw-mark.png"><link rel="stylesheet" href="portfolio-preview.css"><script defer src="portfolio-preview.js"></script><link rel="stylesheet" href="../reading-layout.css"></head>
+<body class="case-page product-case map" data-case="map-review"><a class="case-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html#annual-posters">音乐现场</a><a href="../life.html">生活手记</a><a href="../about.html">关于我</a></nav></div></header>
+<main id="main" class="case-main" tabindex="-1">
+<a class="case-back" href="../index.html#works">全部作品</a>
+<header class="case-intro map-intro"><p class="case-kicker">地图产品 · 评测 Agent</p><h1>Lumi 地图评测</h1>
+<p class="case-lead">地图上有一段路没有标红。是地图漏报了，还是拿来比较的两份路况错开了时间？我做 Lumi，是想让提出问题的人也能看懂样本怎么取、百分比怎么算，以及哪些差异值得复核。</p>
+<p class="responsibility">我的工作包括产品定义、对话与报告交互、评测流程、指标口径和 Agent 编排。</p></header>
+<nav class="product-index" aria-label="案例目录"><a href="#interface">发起评测</a><a href="#workflow">任务怎么执行</a><a href="#metrics">取样与计算</a><a href="#report">读报告与复核</a><a href="#questions">拿到报告以后</a><a href="#portfolio-pdf">作品集预览</a></nav>
+
+<section id="interface" class="product-section"><h2>从一句话发起评测</h2>
+<p>平时用 Lumi，我直接在对话框里写业务和范围。地图产品同学可以临时查一批样本，评测运营可以按日期复跑；算法同学拿到报告后，还能沿着一条异常记录找到当时的路段和速度。</p>
+<dl class="map-prompts">
+  <div><dt>路况评测，10个case</dt><dd>按这次对话的评测范围取 10 个出行样本，比较两套地图在对应时刻发布的路况。</dd></div>
+  <div><dt>ETA评测，10个case</dt><dd>取 10 个样本，把预计用时和实际用时相比较。接驾和行程有不同的计时起点；当前会话还没确定场景时，需要先问清评哪一种。</dd></div>
+  <div><dt>红绿灯评测，2026年12月3日</dt><dd>按指定日期取信号灯记录，对齐路口、行驶方向和采样时刻后，才能比较灯色和倒计时。</dd></div>
+</dl>
+<div class="map-plates"><figure><img src="covers/map-review.webp" width="1600" height="988" alt="Lumi 原型首页。用于发送评测指令的对话输入框在页面底部。"><figcaption><h3>在这里发出问题</h3><p>底部输入框就是起点。业务名称、样本量或日期都可以直接写在消息里。</p></figcaption></figure>
+<figure><img src="product-figures/lumi-public-guide.webp" width="1600" height="988" alt="Lumi 右上工具栏打开的使用说明侧栏" loading="lazy"><figcaption><h3>第一次用，怎么知道能问什么？</h3><p>右上角的使用说明列出支持的场景和使用步骤。关掉侧栏，可以继续在原来的对话里提问。</p></figcaption></figure></div></section>
+
+<section id="workflow" class="product-section"><h2>发出消息后，Lumi 做了什么？</h2>
+<ol class="map-task-steps">
+  <li><h3>读懂这次要评什么</h3><p>以「路况评测，10个case」为例，「路况」决定使用哪套评测规则，「10个case」决定这次请求的样本量。时间和地域沿用当前会话已经确定的条件，或使用任务配置的默认范围。两种解释会取到不同数据时，Lumi 再追问。</p></li>
+  <li><h3>把条件固定下来</h3><p>任务摘要回显本次业务、数据范围和指标口径。评测用的是提交时确定的样本与规则版本。隔天再核对一条漏报时，仍能找回当时用的输入。</p></li>
+  <li><h3>把进度和报告送回同一条对话</h3><p>取数、对齐和计算依次完成。报告列出有多少样本进入计算、哪些被排除，再给出指标和问题样本。继续问「这一段为什么算漏报」，可以沿用这一轮结果查看明细。</p></li>
+</ol>
+<figure class="map-workflow"><img src="product-figures/lumi-public-workflow.webp" width="2070" height="672" alt="从对话识别任务、调度评测、跟踪运行到生成报告的流程" loading="lazy"><figcaption>模型理解提问、组织任务并解释结果。程序逐条核对数据，计算报告里的分子和分母。</figcaption></figure>
+<p class="map-source">拆解写法参考 AI产品阿豪的<a href="https://www.xiaohongshu.com/explore/6a85cb760000000033013a30" target="_blank" rel="noopener noreferrer">《每天拆解一个AI产品：Context.dev》</a>和<a href="https://www.xiaohongshu.com/explore/68f7819c00000000070174cb" target="_blank" rel="noopener noreferrer">《AI产品指标体系》</a>。</p></section>
+
+<section id="metrics" class="product-section"><h2>10 个 Case 怎么取，一段路又怎么算？</h2>
+<p>一次出行请求连同当时的观测数据，组成一个 Case。一条路线会经过多段有方向的道路，每一段叫作 Link。一个 Case 可以包含很多 Link，10 个 Case 也可能覆盖完全不同的道路长度。</p>
+<ol class="map-task-steps">
+  <li><h3>从符合条件的请求中取样</h3><p>先按日期和城市等条件筛出候选出行请求，再按这次任务的样本数取 Case。做一致率差异抽查时，我把日期和差异类型分层，固定抽样顺序，按 Case 编号去重。遇到无效数据，就按既定顺序补样，并记录换掉它的原因。</p></li>
+  <li><h3>让三份记录指向同一段路</h3><p>每个 Case 同时取参考路况、平台 A 和平台 B 在当时发布的路况。先检查采样时间、起终点和路线是否可比，再把轨迹点匹配到同一方向的 Link。缺少一家的状态、采集时间偏离或方向对不上，都要记录对哪些指标有影响。</p></li>
+  <li><h3>把各家的状态映射到同一套等级</h3><p>对可比的路段，保留长度、参考状态以及两家各自发布的状态。参考信息支持拥堵判断的路段才能进入拥堵召回的分母。仅有一条标为畅通、但缺乏可靠依据的记录，也不足以判平台误报。</p></li>
+</ol>
+<figure class="map-workflow"><img src="product-figures/lumi-public-case-method.webp" width="2070" height="789" alt="筛出有效样本、对齐两家地图的同向道路，再计算指标并复核异常" loading="lazy"><figcaption>样本资格、指标计算和人工归因各自保留依据，能从报告追到单个 Case。</figcaption></figure>
+<h3 class="map-subhead">拿一个 Case，从头算一遍</h3>
+<p>下面用四段虚构路解释算法。假设方向和采样时刻已经对齐，四段参考状态都经核实。这里算普通拥堵的严格召回，平台报成「缓行」按未命中处理。数字只用于演算。</p>
+<table class="map-calc"><caption>同一次出行里的四段路</caption><thead><tr><th scope="col">路段</th><th scope="col">长度</th><th scope="col">参考状态</th><th scope="col">平台 A</th><th scope="col">平台 B</th></tr></thead><tbody>
+<tr><th scope="row">甲</th><td>300 米</td><td>拥堵</td><td>拥堵</td><td>缓行</td></tr>
+<tr><th scope="row">乙</th><td>200 米</td><td>拥堵</td><td>畅通</td><td>拥堵</td></tr>
+<tr><th scope="row">丙</th><td>100 米</td><td>拥堵</td><td>畅通</td><td>畅通</td></tr>
+<tr><th scope="row">丁</th><td>200 米</td><td>畅通</td><td>拥堵</td><td>畅通</td></tr></tbody></table>
+<dl class="map-metrics"><div><dt>真实拥堵的路，找回了多少？</dt><dd>甲、乙、丙共 600 米拥堵。A 命中甲，长度召回率为 300 ÷ 600 = 50%。B 命中乙，得到 200 ÷ 600 ≈ 33.3%。若改按路段数，两家都是 1 ÷ 3。按长度计，漏掉哪一段就会影响结果。</dd></div>
+<div><dt>地图报出的拥堵，有多少属实？</dt><dd>A 把甲和丁都报成拥堵，其中只有甲属实，长度准确率为 300 ÷ (300 + 200) = 60%。B 只把乙报成拥堵，得到 200 ÷ 200 = 100%。同一个 Case 里，两家的召回率和准确率排名可以相反。</dd></div>
+<div><dt>识别到了慢车，但报轻了，算不算？</dt><dd>对同样这 600 米参考拥堵路段，如果只看「有没有识别到至少缓行」，B 报为缓行的甲也命中，得到 (300 + 200) ÷ 600 ≈ 83.3%。严格与宽松结果的差距，能把等级报轻和完全漏报分开。</dd></div></dl></section>
+
+<section id="report" class="product-section"><h2>两家各漏了什么，怎样查到原因？</h2>
+<p>接着看表里的三段拥堵路。在严格口径下，甲只有 B 漏、乙只有 A 漏，丙两家都漏。按段数，两家各漏两段；按长度，A 漏了乙和丙共 300 米，B 漏了甲和丙共 400 米。丁是 A 的误报，放进误报清单另查。这样就知道下一步要打开哪条路。</p>
+<figure class="map-run"><img src="product-figures/lumi-public-conversation.webp" width="1600" height="988" alt="一条 Lumi 会话里的取样进度、执行状态和报告入口" loading="lazy"><figcaption>取样、运行状态和报告出现在发起任务的会话里。</figcaption></figure>
+<h3>回到甲路段，核对 B 为什么报成缓行</h3>
+<p>先在报告里找到这个 Case，展开到同向的甲路段，把请求时间、两家采集时间和参考状态的时间排在一起。再调出采样前后各十分钟的车速、上下游路段的状态和现场道路场景。如果两家采集恰好跨过拥堵形成的时刻，先查发布时间差；如果当时已持续排队，B 却一直停在缓行，才值得进一步核对它的拥堵等级边界。</p>
+<p>我希望复核者写下的是「哪段、何时、看到什么、还缺什么证据」。有发布记录支持再确认原因；暂时只能看出两家颜色不同，就把样本留作待核。这样下一轮回看时，能沿同一条证据检验判断。</p>
+<figure class="map-report-plate"><img src="product-figures/lumi-public-report.webp" width="1125" height="1081" alt="Lumi 报告原型结构，依次呈现样本质量、一致率、召回、准确率和问题样本" loading="lazy"><figcaption>从报告总览进入分组，再从问题样本查回原始状态与速度。此处展示报告版式。</figcaption></figure></section>
+
+<section id="questions" class="product-section"><h2>拿到报告后，还要看哪几处？</h2>
+<dl class="map-qa">
+<div><dt>我发了「10个case」，为什么报告说只有 8 个能比？</dt><dd>先打开样本质量摘要看排除原因。举例说，一条请求缺平台 B 的采集结果，另一条只匹配到道路反方向，这两条就不能参加双平台比较。先记清请求数、有效数和覆盖范围，再看指标；这 8 个样本也只能说明本次抽查的情况。</dd></div>
+<div><dt>两张地图给同一段路涂了同样的颜色，为什么它还在问题清单里？</dt><dd>上表的丙就是这种情况。A、B 同时显示畅通，所以两家状态一致；参考记录却确认这 100 米拥堵，所以两家都漏了。筛选「双方均漏」可以找到这种样本，只筛「两家有分歧」就会漏掉它。</dd></div>
+<div><dt>ETA 报告里有个样本高估了 5 分钟，我该先查哪两个数？</dt><dd>先确认这是接驾还是行程 ETA，再核对该起点的预计时长和同一段实际用时。例如预计行程 15 分钟、实际 10 分钟，误差就是 +5 分钟。若把接驾等候也算进实际行程，得到的差值已经回答了另一个问题。</dd></div>
+<div><dt>同一路口、同一时刻，两张图一个红灯一个绿灯，这就算错吗？</dt><dd>先核对方向和灯组。一个是左转灯、另一个是直行灯，两种颜色可以同时成立。只有把两家数据和参考记录对齐到同一路口、同一方向、可比时刻，才能判断灯色是否一致，再看倒计时相差几秒。</dd></div>
+</dl></section>
+
+
+<section id="portfolio-pdf" class="product-section map-download">
+  <h2>完整作品集</h2>
+  <p class="portfolio-hint" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>
+  <div class="portfolio-reader" data-document-title="Lumi 地图评测作品集">
+    <div class="portfolio-tools">
+      <span class="portfolio-subtitle"></span>
+      <div class="portfolio-controls">
+        <label class="portfolio-page-control">页码 <select class="portfolio-jump" aria-label="跳至页码"></select></label><span class="portfolio-total">/ 29</span>
+        <label class="portfolio-scale-control"><span>缩放</span><select class="portfolio-size" aria-label="页面缩放"><option value="1">适合宽度</option><option value="1.5">150%</option><option value="2">200%</option><option value="native">原图大小</option></select></label>
+      </div>
+    </div>
+    <div class="portfolio-sheet" tabindex="0" role="region" aria-label="Lumi 地图评测作品集，连续滚动预览" aria-describedby="portfolio-scroll-help">
+      <div class="portfolio-paper-stack"></div>
+    </div>
+    <template class="portfolio-pages">
+      <img src="portfolio-previews/lumi/01.webp" width="1800" height="2546" alt="Lumi 地图竞品评测智能体">
+      <img src="portfolio-previews/lumi/02.webp" width="1800" height="2546" alt="目录 &#183; 产品与工程设计">
+      <img src="portfolio-previews/lumi/03.webp" width="1800" height="2546" alt="目录 &#183; 评测与使用教程">
+      <img src="portfolio-previews/lumi/04.webp" width="1800" height="2546" alt="项目概览与设计背景">
+      <img src="portfolio-previews/lumi/05.webp" width="1800" height="2546" alt="产品定位与信息架构">
+      <img src="portfolio-previews/lumi/06.webp" width="1800" height="2546" alt="功能入口与使用说明">
+      <img src="portfolio-previews/lumi/07.webp" width="1800" height="2546" alt="功能清单与关键页面">
+      <img src="portfolio-previews/lumi/08.webp" width="1800" height="2546" alt="自然语言提问与意图识别">
+      <img src="portfolio-previews/lumi/09.webp" width="1800" height="2546" alt="评测参数补全与确认">
+      <img src="portfolio-previews/lumi/10.webp" width="1800" height="2546" alt="路况评测会话原型">
+      <img src="portfolio-previews/lumi/11.webp" width="1800" height="2546" alt="提问模式与任务修订">
+      <img src="portfolio-previews/lumi/12.webp" width="1800" height="2546" alt="智能体执行循环">
+      <img src="portfolio-previews/lumi/13.webp" width="1800" height="2546" alt="系统架构与工程目录">
+      <img src="portfolio-previews/lumi/14.webp" width="1800" height="2546" alt="资源路由与工具分工">
+      <img src="portfolio-previews/lumi/15.webp" width="1800" height="2546" alt="路况任务与评测引擎">
+      <img src="portfolio-previews/lumi/16.webp" width="1800" height="2546" alt="指标计算与报告结构">
+      <img src="portfolio-previews/lumi/17.webp" width="1800" height="2546" alt="单个样本的证据详情">
+      <img src="portfolio-previews/lumi/18.webp" width="1800" height="2546" alt="长任务进度与状态恢复">
+      <img src="portfolio-previews/lumi/19.webp" width="1800" height="2546" alt="异常处理与数据连接">
+      <img src="portfolio-previews/lumi/20.webp" width="1800" height="2546" alt="访问权限与产品设计取舍">
+      <img src="portfolio-previews/lumi/21.webp" width="1800" height="2546" alt="首版范围与协作分工">
+      <img src="portfolio-previews/lumi/22.webp" width="1800" height="2546" alt="智能体测试与基准问题">
+      <img src="portfolio-previews/lumi/23.webp" width="1800" height="2546" alt="评分标准与上线验证">
+      <img src="portfolio-previews/lumi/24.webp" width="1800" height="2546" alt="回归测试与产品指标">
+      <img src="portfolio-previews/lumi/25.webp" width="1800" height="2546" alt="迭代路线与项目复盘">
+      <img src="portfolio-previews/lumi/26.webp" width="1800" height="2546" alt="发起评测与查看道路样本">
+      <img src="portfolio-previews/lumi/27.webp" width="1800" height="2546" alt="定时任务与阅读评测报告">
+      <img src="portfolio-previews/lumi/28.webp" width="1800" height="2546" alt="怎样把评测需求写清楚">
+      <img src="portfolio-previews/lumi/29.webp" width="1800" height="2546" alt="设计资产与界面索引">
+    </template>
+  </div>
+</section>
+<nav class="case-next" aria-label="翻阅作品"><a href="grti.html"><span>上一件作品</span><strong>GRTI 科研趣味测试</strong></a><a href="planning.html"><span>下一件作品</span><strong>可解释自动驾驶决策与规划</strong></a></nav>
+</main></body></html>

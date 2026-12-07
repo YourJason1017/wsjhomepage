@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1552" viewBox="0 0 1050 776" role="img" aria-labelledby="title desc">
+<title id="title">改制车 AI 助手的扣子工作流</title><desc id="desc">开始后识别意图，按编号分为通用服务、专业咨询和领域外问题。专业答复同时输出给用户并写入问答记录，各支汇合到结束。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L8 5L0 9Z" fill="#526d62"/></marker></defs>
+<rect width="1050" height="776" fill="#fbfaf6"/>
+<g font-family="Georgia,STSong,SimSun,Noto Serif CJK SC,serif" fill="#243934">
+<rect x="26" y="20" width="270" height="68" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="26" y="20" width="4" height="68" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="161.0" y="52.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">开始</text>
+<text x="161.0" y="73.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">读取用户提问</text>
+<rect x="390" y="20" width="270" height="68" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="390" y="20" width="4" height="68" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="525.0" y="52.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">意图识别</text>
+<text x="525.0" y="73.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">模型为问题标注意图编号</text>
+<rect x="754" y="20" width="270" height="68" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="754" y="20" width="4" height="68" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="889.0" y="52.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">选择器</text>
+<text x="889.0" y="73.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">按编号分流</text>
+<path d="M296 54 H387" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M660 54 H751" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889 88 V113 H162" stroke="#526d62" stroke-width="2" marker-end="none" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M162 113 V145" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M526 113 V145" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889 113 V145" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="113" r="3" fill="#526d62"/>
+<circle cx="889" cy="113" r="3" fill="#526d62"/>
+<rect x="20" y="148" width="284" height="484" rx="7" fill="#f4f5ef" stroke="none" stroke-width="1.5"/>
+<text x="162.0" y="185" text-anchor="middle" font-size="23" font-weight="650" fill="#243934">通用服务</text>
+<text x="162.0" y="211" text-anchor="middle" font-size="16" font-weight="400" fill="#43574e">1 助手能力 · 2 服务入口</text>
+<rect x="321" y="148" width="410" height="484" rx="7" fill="#eef5f0" stroke="none" stroke-width="1.5"/>
+<text x="526.0" y="185" text-anchor="middle" font-size="23" font-weight="650" fill="#243934">专业咨询</text>
+<text x="526.0" y="211" text-anchor="middle" font-size="16" font-weight="400" fill="#43574e">3 改制 · 4 开发 · 5 路网 · 6 专业泛咨询</text>
+<rect x="748" y="148" width="282" height="484" rx="7" fill="#f7f2ef" stroke="none" stroke-width="1.5"/>
+<text x="889.0" y="185" text-anchor="middle" font-size="23" font-weight="650" fill="#243934">领域外问题</text>
+<text x="889.0" y="211" text-anchor="middle" font-size="16" font-weight="400" fill="#43574e">7 与专业领域无关</text>
+<rect x="45" y="241" width="234" height="59" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="45" y="241" width="4" height="59" rx="1.5" fill="#65568c" stroke="none" stroke-width="1.5"/>
+<text x="162.0" y="268.5" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">通用解答</text>
+<text x="162.0" y="289.5" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">说明能力或服务入口</text>
+<path d="M162 300 V344" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="45" y="347" width="234" height="60" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="45" y="347" width="4" height="60" rx="1.5" fill="#65568c" stroke="none" stroke-width="1.5"/>
+<text x="162.0" y="375.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">非产品问题输出</text>
+<text x="162.0" y="396.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">将说明回复给用户</text>
+<rect x="365" y="237" width="322" height="58" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="365" y="237" width="4" height="58" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="526.0" y="264.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">用户问题改写</text>
+<text x="526.0" y="285.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">补出适合检索的专业表达</text>
+<path d="M526 295 V314" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="365" y="317" width="322" height="58" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="365" y="317" width="4" height="58" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="526.0" y="344.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">知识库</text>
+<text x="526.0" y="365.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">返回与问句相关的资料片段</text>
+<path d="M526 375 V394" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="365" y="397" width="322" height="58" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="365" y="397" width="4" height="58" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="526.0" y="424.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">专业解答</text>
+<text x="526.0" y="445.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">结合问题、检索结果与适用资料</text>
+<path d="M526 455 V475 H424 V490" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M526 475 H623 V490" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="475" r="3" fill="#526d62"/>
+<rect x="341" y="493" width="166" height="55" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="341" y="493" width="4" height="55" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="424.0" y="518.5" text-anchor="middle" font-size="18" font-weight="600" fill="#243934">产品问题输出</text>
+<text x="424.0" y="539.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6056">回复给用户</text>
+<rect x="537" y="493" width="172" height="55" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="537" y="493" width="4" height="55" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="623.0" y="518.5" text-anchor="middle" font-size="17" font-weight="600" fill="#243934">异步组成问答对</text>
+<text x="623.0" y="539.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6056">保留提问与回复</text>
+<path d="M623 548 V566" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="537" y="569" width="172" height="50" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="537" y="569" width="4" height="50" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="623.0" y="592.0" text-anchor="middle" font-size="17" font-weight="600" fill="#243934">写入记录</text>
+<text x="623.0" y="613.0" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6056">add_records</text>
+<rect x="773" y="241" width="232" height="60" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="773" y="241" width="4" height="60" rx="1.5" fill="#935544" stroke="none" stroke-width="1.5"/>
+<text x="889.0" y="269.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">安抚策略</text>
+<text x="889.0" y="290.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">说明可咨询的范围</text>
+<path d="M162 407 V657" stroke="#526d62" stroke-width="2" marker-end="none" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M424 548 V657" stroke="#526d62" stroke-width="2" marker-end="none" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M623 619 V657" stroke="#526d62" stroke-width="2" marker-end="none" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889 301 V657" stroke="#526d62" stroke-width="2" marker-end="none" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M162 657 H889" stroke="#526d62" stroke-width="2" marker-end="none" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="424" cy="657" r="3" fill="#526d62"/>
+<circle cx="623" cy="657" r="3" fill="#526d62"/>
+<circle cx="526" cy="657" r="3" fill="#526d62"/>
+<path d="M526 657 V683" stroke="#526d62" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="391" y="686" width="270" height="66" rx="6" fill="white" stroke="#b5c3bb" stroke-width="1.5"/>
+<rect x="391" y="686" width="4" height="66" rx="1.5" fill="#28654e" stroke="none" stroke-width="1.5"/>
+<text x="526.0" y="717.0" text-anchor="middle" font-size="20" font-weight="600" fill="#243934">结束</text>
+<text x="526.0" y="738.0" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6056">各分支在这里结束</text>
+</g>
+</svg>

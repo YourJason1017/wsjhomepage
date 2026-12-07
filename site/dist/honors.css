@@ -1,0 +1,27 @@
+.schools { margin: 0; align-self: start; }
+.schools > div { display: grid; grid-template-columns: 6em 1fr; padding: .8rem 0 1.1rem; border-bottom: 1px solid var(--ch-rule); }
+.schools dt { color: #5c665c; }
+.schools dd { margin: 0; }
+.schools strong { font-size: 1.18rem; margin-right: 1.4rem; display: inline-block; }
+.awards-panel { display: block; }
+.awards-table { width: 100%; margin-top: 1.4rem; border-collapse: collapse; font-size: clamp(.88rem,1.2vw,1.08rem); line-height: 1.6; }
+.awards-table th, .awards-table td { border-bottom: 1px solid var(--ch-rule); padding: .7em .65em; text-align: left; vertical-align: top; }
+.awards-table thead { background: #edece1; }
+.awards-table th { color: #304238; }
+.awards-table th:nth-child(1) { width: 16%; }
+.awards-table th:nth-child(2) { width: 22%; }
+.awards-table th:nth-child(4) { width: 23%; }
+@media (max-width: 600px) {
+ .awards-table { font-size: .85rem; table-layout: fixed; }
+ .awards-table th,.awards-table td { padding: .65em .32em; overflow-wrap: anywhere; }
+ .schools > div { grid-template-columns: 5em 1fr; }
+ .schools strong { margin-right: .8rem; }
+}
+
+.school-term { display: block; margin-top: .25em; color: #596056; font-size: .95em; font-variant-numeric: tabular-nums; }
+.school-term time { white-space: nowrap; }
+.award-year { display: block; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .awards-table th:nth-child(1) { width: 16%; }
+  .awards-table th:nth-child(2) { width: 28%; }
+}

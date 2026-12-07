@@ -1,0 +1,61 @@
+.vehicle-study {
+  --vehicle-ink: #253632;
+  --vehicle-muted: #59665e;
+  --vehicle-rule: #c9c9b8;
+  width: min(1120px, calc(100% - clamp(36px, 9vw, 136px)));
+  margin: 0 auto;
+  color: var(--vehicle-ink);
+  line-height: 1.82;
+}
+.vehicle-back { display: inline-block; margin: 1.75rem 0 .35rem; color: #795338; text-underline-offset: .22em; }
+.vehicle-study h1 { font-size: clamp(1.95rem, 6.8vw, 5.4rem); margin: .16em 0 .15em; line-height: 1.22; letter-spacing: -.025em; white-space: nowrap; }
+.vehicle-study h2 { font-size: clamp(1.58rem, 3.2vw, 2.8rem); line-height: 1.35; margin: 0 0 .65em; }
+.vehicle-study h3 { font-size: clamp(1.16rem, 1.85vw, 1.45rem); line-height: 1.5; margin: 0 0 .32em; }
+.vehicle-study p { font-size: clamp(1.02rem, 1.45vw, 1.18rem); margin: 0 0 .9em; }
+.vehicle-study .vehicle-lede { max-width: 47em; margin-bottom: 1.4rem; }
+.vehicle-study figure { margin: 0; }
+.vehicle-study figure img { display: block; width: 100%; height: auto; border: 1px solid var(--vehicle-rule); box-sizing: border-box; }
+.vehicle-study figcaption { font-size: .96rem; line-height: 1.65; color: var(--vehicle-muted); padding: .55rem 0; }
+.vehicle-overview figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1.2rem; }
+.vehicle-overview strong { color: var(--vehicle-ink); }
+.vehicle-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.8rem; border-block: 1px solid var(--vehicle-rule); padding: .65rem 0; margin-top: 1.3rem; }
+.vehicle-nav a,.vehicle-study .case-next a { color: inherit; text-underline-offset: .2em; }
+.vehicle-part { padding: clamp(1.8rem, 4.6vw, 3.8rem) 0 clamp(1.4rem, 3.2vw, 2.8rem); border-bottom: 1px solid var(--vehicle-rule); scroll-margin-top: 5rem; }
+.vehicle-steps { padding: 0; margin: 0; list-style: none; }
+.vehicle-steps li { display: grid; align-items: baseline; grid-template-columns: minmax(12rem, .9fr) minmax(0, 2.2fr); gap: clamp(.5rem, 2.5vw, 2rem); padding: 1rem 0; border-top: 1px solid var(--vehicle-rule); }
+.vehicle-steps p,.vehicle-steps h3 { margin: 0; }
+.vehicle-purpose p,.vehicle-eval > p { max-width: 51em; }
+.vehicle-rubric { margin: 1.4rem 0 1.8rem; border-top: 1px solid var(--vehicle-rule); }
+.vehicle-rubric > div { display: grid; grid-template-columns: 6.5rem minmax(0,1fr); gap: 1rem; border-bottom: 1px solid var(--vehicle-rule); padding: .75rem 0; font-size: 1.03rem; }
+.vehicle-rubric dt { font-weight: 650; }
+.vehicle-rubric dd { margin: 0; }
+.vehicle-study .case-next { border: 0; }
+@media(max-width: 700px) {
+  .vehicle-steps li { display: block; }
+  .vehicle-steps h3 { margin-bottom: .35rem; }
+  .vehicle-rubric > div { grid-template-columns: 4.5em minmax(0,1fr); gap: .5rem; }
+}
+
+.vehicle-study .vehicle-overview { width: min(100%, 960px); margin-inline: auto; }
+.vehicle-study figure { text-align: center; }
+.vehicle-overview figcaption { justify-content: center; }
+.vehicle-study .vehicle-narrow-map { display: none; }
+.vehicle-source { margin: .65rem auto 1.5rem; width: min(100%, 960px); }
+.vehicle-study summary { color: var(--vehicle-ink); cursor: pointer; }
+.vehicle-source > summary { width: fit-content; margin-inline: auto; text-decoration: underline; text-underline-offset: .22em; }
+.vehicle-source figure { margin: .8rem auto 0; }
+.vehicle-answer + .vehicle-answer { margin-top: 1.4rem; }
+.vehicle-answer p { margin: .35rem 0 0; }
+.vehicle-study .vehicle-dialogue { width:min(100%,56rem); margin:1.25rem auto 1.45rem; }
+.vehicle-study .vehicle-evaluators { width:min(100%,28rem); margin:1.15rem auto 1.5rem; }
+.vehicle-eval-plates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(1rem,2vw,2rem); margin:1.15rem 0 1.55rem; }
+.vehicle-eval-plates figure { min-width:0; }
+@media (max-width:760px){.vehicle-eval-plates{grid-template-columns:minmax(0,1fr)}}
+.vehicle-pdf p { max-width: 48em; }
+.vehicle-file-links { display: flex; gap: .6rem 1.5rem; flex-wrap: wrap; }
+.vehicle-file-links a { color: var(--vehicle-ink); text-underline-offset: .25em; }
+@media screen and (max-width: 600px) {
+  .vehicle-study .vehicle-wide-map { display: none; }
+  .vehicle-study .vehicle-narrow-map { display: block; }
+  .vehicle-study .vehicle-overview { max-width: 355px; }
+}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="我怎样设计岗位核查、招聘通知归集、投递状态核对与面试题库，附可在页内翻阅的题本和三个可下载的求职技能。"><title>求职与面试工具 · 吴世杰</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="case.css"><script src="../site.js" defer></script><link rel="stylesheet" href="../channel-type.css"><link rel="stylesheet" href="dossier.css"><link rel="stylesheet" href="career.css"><link rel="stylesheet" href="../image-view.css"><script defer src="../image-view.js"></script><link rel="icon" type="image/png" href="../assets/channel/jw-mark.png"><link rel="stylesheet" href="portfolio-preview.css"><script src="portfolio-preview.js" defer></script><link rel="stylesheet" href="../reading-layout.css"></head>
+<body class="case-page dossier career-case" data-case="interview"><a class="case-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html#annual-posters">音乐现场</a><a href="../life.html">生活手记</a><a href="../about.html">关于我</a></nav></div></header>
+<main id="main" class="case-main" tabindex="-1">
+<a class="case-back" href="../index.html#works">全部作品</a>
+<header class="report-title"><h1>从找岗位，到复盘面试</h1>
+<p>秋招那阵子，我要在招聘表、投递台账、邮箱和面试笔记之间来回切换。最费时间的往往是确认一条消息到底跟我有什么关系。我在 WorkBuddy 里设计了四个技能，分别查岗位、读招聘邮件、核投递进度和整理面试题。下面按一次求职的顺序，讲它们怎么接力。</p>
+<nav class="d-nav" aria-label="求职工具目录"><a href="#workflow">工作流</a><a href="#applications">状态如何核对</a><a href="#resources">面试题本</a><a href="#downloads">下载技能</a></nav></header>
+
+<section class="d-section" id="workflow"><h2>让每一步回答一个具体问题</h2>
+<ol class="career-path">
+<li><a href="#signals">今天有哪些新岗位值得点开？</a><span>招聘方原文 → 新增岗位清单</span></li>
+<li><a href="#applications">我投的那一岗有变化吗？</a><span>个人申请记录、招聘邮件 → 进度建议与待办</span></li>
+<li><a href="#recap">这轮面试该留下什么？</a><span>面试实录、追问 → 可追溯的分类题库</span></li>
+</ol>
+<p>拿“自动驾驶产品实习”这个目标贯穿三步：我先从招聘详情里确认职责是否包含产品需求和迭代，保留岗位编号；投递时为这次申请登记批次和独立编号，收到笔试或面试通知再按这些信息归回原记录；面试完再记下“你用什么标准验收驾驶辅助功能”这样的追问，把当时没讲清的验收条件带进下一次准备。到了最后，还能从题库查回这道问题来自哪轮面试。</p>
+<p>这几步里，最适合交给模型的是读懂不同写法：岗位职责是否偏产品、通知在约笔试还是约面试、两句追问究竟问的是不是同一件事。至于一条岗位有没有发过、一封邮件对应哪次申请、题号能不能和答案对上，我把判断条件写进程序，留给自己核查。</p></section>
+
+<section class="d-section career-story" id="signals"><div><h2>把新线索查成一条能投的岗位</h2><p class="skill-name" lang="en">campus-recruit-product-check</p></div>
+<div><p>我可以指定某一天新开的招聘批次，也可以指定招聘表的一段行号。先查这一批有哪些招聘方，再逐家进职位详情。看到“产品管培生”，要继续读它究竟负责需求、设计与迭代，还是主要做销售。届别、职责和在招状态都能对上，才值得把投递入口放进今天的清单。</p>
+<h3>为什么每条推荐都要留一句原文？</h3><p>只留职位标题，很难解释我为什么选它。我要求技能留下招聘方页面、岗位编号、核查日期和支持判断的职责摘录。聚合页只有“校招已开启”，但找不到岗位详情，就放到待核区，等下次有新材料再判断。</p>
+<h3>下一轮怎样少推一遍？</h3><p>下载版用招聘方和职位编号识别同一个岗位；没编号时才合用标题与清洗后的详情网址。重复观察取较新的一次。已投、已见、已关闭和已过截止日的岗位从推荐中剔除。生成推送草稿后，收到发送成功的回执，再把这批岗位记为已推送。</p></div></section>
+
+<section class="d-section career-story" id="applications"><div><h2>把招聘通知归回正确的申请</h2><p class="skill-name" lang="en">netease-mail-recruit-scan<br>campus-apply-status-check</p></div>
+<div><p>读邮件和改台账是两件事。第一项技能在约定日期内读招聘通知，提取测评、笔试、面试和截止时间；第二项拿飞书里的已投申请作对照。这样，收到一封新邮件可以先提醒我，随后还要核对具体岗位、批次和原状态，才提议更新记录。</p>
+<h3>我为什么改过邮件读取规则？</h3><p>最初只读纯文本，遇到只有 HTML 正文的招聘邮件，就会把整封信读成空白。我为这类邮件补上了正文回退。另一次，“以免审核不通过”出现在录用通知的手续说明里，关键词却把它当成了拒信。我把录用类标题和附加条款单独处理，又用旧邮件回查，确认“审核”的对象究竟是不是这次应聘。</p>
+<h3>什么情况下能提出变更？</h3><p>下载版按每次申请的编号匹配，只采纳本人进度页或明确指向该岗位的通知，还要有时间、来源和支持判断的原句。若同日证据冲突，或已经录用、后来又出现相反结论，保留双方材料交给人核对。招聘方撤下公开职位，只能说明它暂停招人，对我已经投出的申请仍要另查。</p></div></section>
+
+<section class="d-section career-story" id="recap"><div><h2>把面试实录整理成下次找得到的题</h2><p class="skill-name" lang="en">interview-qa-from-feishu-drive</p></div>
+<div><p>同一份面试笔记里，有面试官逐句问过的问题，也有我进面试间前准备的一页押题。第一次运行时，我先约定读哪个文件夹、收哪些材料、参考答案能用我哪几段经历，再把这些选择存成档案。此后同一份题库沿用这套收录口径。</p>
+<h3>问题先保留原话，答案再回到本人经历</h3><p>整理实录时，先分辨谁在问，把候选人反问和自我介绍剔出来。重复问题可以归到同一个题目，原问、面试轮次和追问要保留，方便下次找到原话。有意保留的自备题另作标记。写参考答案时，只用已经核对过的项目材料；记不清的数值留下待补位置，面试时就知道该回哪里查。</p>
+<h3>旧笔记后来补了一段怎么办？</h3><p>只对比文件清单会漏掉修改。我保留上一次读到的原文，对更新过的旧文档重新比对，再把新题合进已有分类。写完后回读题目清单和解答，检查全局编号是否对应，成功才把这批材料记为已收录。</p></div></section>
+
+<section class="d-section career-resources" id="resources"><h2>我的面试题本</h2>
+<p>我把面试里的追问和准备时记下的问题编在一起。这里保留原题号，按项目、技术、产品和个人经历等主题翻阅。</p>
+<p class="portfolio-hint" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>
+<div class="portfolio-reader question-reader" data-document-title="面试题本">
+<div class="portfolio-tools"><span class="portfolio-subtitle"></span><div class="portfolio-controls"><label class="portfolio-page-control">页码 <select class="portfolio-jump" aria-label="跳至页码"></select></label><span class="portfolio-total">/ 30</span>
+<label class="portfolio-scale-control"><span>字号</span><select class="portfolio-size" aria-label="阅读字号"><option value="1">标准</option><option value="1.2">较大</option><option value="1.4">大字</option></select></label></div></div>
+<div class="portfolio-sheet" tabindex="0" role="region" aria-label="连续滚动阅读面试题本" aria-describedby="portfolio-scroll-help"><div class="portfolio-paper-stack"></div></div>
+<template class="portfolio-pages">
+<article class="question-paper" data-page-title="项目经历深挖 · 1–7"><h3>项目经历深挖</h3><ol start="1">
+<li value="1">自动泊车这段实习你具体负责什么？APA、RPA、APO、HPP 分别解决什么场景，用户需求有什么区别？</li>
+<li value="2">泊车评测体系怎么搭建的？</li>
+<li value="3">「不良体感率」怎么解释？评测尺度和数据怎么获取？</li>
+<li value="4">揉库次数多少算正常？某次超出正常标准时，怎么判断是 badcase 还是单纯时间慢？</li>
+<li value="5">泊车的感知 / 规划 / 控制问题分别怎么定位和修复？</li>
+<li value="6">从一个模糊的用户反馈到问题闭环，怎么推？举一个从需求提出到完全解决的例子。</li>
+<li value="7">问题闭环率怎么提升？旧问题修完又出新问题怎么办？研发不爱做、时间久了没人跟进怎么办？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 8–14"><h3>项目经历深挖</h3><ol start="8">
+<li value="8">设定指标时，怎么确定这个指标值就是用户满意的？</li>
+<li value="9">后台搜车位项目：为什么做、30/50 km/h 阈值怎么定、为什么不默认渲染车位框、和算法的分歧怎么解决、异常场景怎么兜底？</li>
+<li value="10">OTA 版本里指标 A 升、指标 B 降，怎么决定这个版本上不上？</li>
+<li value="11">当时正职的职级、部门人员怎么分配、你的工作模式？和正职同事学到什么？再做一遍会注意什么？</li>
+<li value="12">自动泊车评测过程中，有哪些环节可以用 AI 介入？</li>
+<li value="13">市面上车辆的行泊主能力对比怎么做？</li>
+<li value="14">记忆泊车 / 行泊一体的关键技术点是什么？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 15–21"><h3>项目经历深挖</h3><ol start="15">
+<li value="15">泊车过程中遇到不常见、没有明确类型的障碍物，过滤规则是怎么定的？</li>
+<li value="16">车辆泊入后出现不居中，怎么判断是感知、规划还是控制问题？</li>
+<li value="17">怎么确保你设定的这套泊车评测体系是合理的？</li>
+<li value="18">无人配送车开放平台是什么？你参与了哪些工作？遇到的困难是什么？</li>
+<li value="19">改制车 AI 助手：背景、目标、你怎么做的、评测体系怎么搭？</li>
+<li value="20">AI 助手用的什么模型？「准确率」这个指标怎么定义和判断？</li>
+<li value="21">引入大模型后，这个智能客服现在还存在哪些问题？怎么优化？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 22–28"><h3>项目经历深挖</h3><ol start="22">
+<li value="22">RAG 的技术链路是什么？原理是什么？为什么能降低幻觉？</li>
+<li value="23">AI 客服里用户问答数据过多导致上下文压缩，怎么解决？</li>
+<li value="24">推荐问不精准、采纳率低怎么解决？</li>
+<li value="25">怎么提升开发者接入效率？（Scenario–Stage–Task 那套怎么讲白）</li>
+<li value="26">生态商城四个模块如果资源冲突，先做哪个？需求是客户提的还是自己想的？</li>
+<li value="27">开放平台里这两个产品（生态商城、AI 助手）的北极星指标是什么？</li>
+<li value="28">AI Coding 经历：做了什么、遇到什么困难、怎么防幻觉？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 29–36"><h3>项目经历深挖</h3><ol start="29">
+<li value="29">会用爬虫吗？用 AI 爬敏感数据爬不出来怎么办？</li>
+<li value="30">B 端产品设计和 C 端产品设计的区别？B 端商城和 C 端商城差在哪？</li>
+<li value="31">邮政无人车驻场项目做了什么？效果怎么样？</li>
+<li value="32">开放平台怎么拓展开发者生态？主要竞品有什么优势，怎么应对？</li>
+<li value="33">无人配送车开放平台的客户都有哪些？对公司和产品了解多少？</li>
+<li value="34">AI Coding 项目会开放哪些接口给用户？</li>
+<li value="35">这个项目里说的「改制车」指什么？产品经理在这条链路里做什么？</li>
+<li value="36">改制车 AI 助手里定义的评测指标，有哪些可以复用到游戏业务中？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 37–43"><h3>项目经历深挖</h3><ol start="37">
+<li value="37">开放平台项目里用 AI 做代码 check 都做了哪些内容？是否有用户绕过 AI 安全检查的情况？</li>
+<li value="38">地图评测这段实习做了什么？做这个竞品评估平台的核心目的是什么？</li>
+<li value="39">以路况为例，讲一下评测指标体系是怎么设计的？</li>
+<li value="40">「真实世界数据集」（真值集）是怎么采集的？后续继续建设还要补什么？</li>
+<li value="41">badcase 自动化持续下探是怎么做的？</li>
+<li value="42">真实世界非拥堵、DD 非拥堵、GD 拥堵的路段，你认为是 badcase 吗？</li>
+<li value="43">route planning 和 path planning 的区别？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 44–50"><h3>项目经历深挖</h3><ol start="44">
+<li value="44">地图评测业务的数据采集流程是怎样的？ETA 涨点的流程是什么？</li>
+<li value="45">Agent、Skill、Workflow 的区别？分别对应什么场景？</li>
+<li value="46">把多个小 Skill 拼成一个大 Skill 会有什么问题？</li>
+<li value="47">假设有意图识别的问题，要怎么做才能降低识别错误？</li>
+<li value="48">除了跑数评测和 badcase 分析，Agent 还有哪些落地场景？</li>
+<li value="49">竞品平台服务的客户是谁？产出的内容是什么？给用户带来什么价值？</li>
+<li value="50">如果这个项目再给你 3–6 个月，你还能做什么？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 51–57"><h3>项目经历深挖</h3><ol start="51">
+<li value="51">模型优化的过程中，产品同学应该怎么参与工作？</li>
+<li value="52">评测过程中问题数量非常多（成千上万），人工复核看得完吗？怎么处理？</li>
+<li value="53">周会里 DDO 最关注的三个指标是什么？</li>
+<li value="54">为什么这个竞品评测平台会减少对人工路测的依赖？</li>
+<li value="55">如果评测结果和日常监控数据有冲突，要相信哪个？</li>
+<li value="56">听起来这个项目很重要，为什么会让实习生来做？</li>
+<li value="57">地图项目里你做的 Agent 主要负责哪些事情？</li>
+</ol></article>
+<article class="question-paper" data-page-title="项目经历深挖 · 58–65"><h3>项目经历深挖</h3><ol start="58">
+<li value="58">意图识别率、任务成功率、产出报告效率分别是怎么量化的？</li>
+<li value="59">三段实习差异比较大，当初找实习时的职业规划是什么？为什么选这几段？</li>
+<li value="60">讲一个你印象最深、最有挑战的项目，卡点在哪、怎么解决、哪里有成就感？</li>
+<li value="61">从需求挖掘到完全实现的全链路，讲一个过往的例子。</li>
+<li value="62">在实习或学校经历里遇到的最大困难是什么，怎么解决的？</li>
+<li value="63">讲一个在项目中没达到要求、通过你的方法最后达成的例子。</li>
+<li value="64">到岗时间、实习时长、是否接受提前实习、base 地和城市选择？</li>
+<li value="65">三段实习（自动泊车、开放平台、地图评测）分别介绍，并说说地图评测那段有哪些可以优化的地方。</li>
+</ol></article>
+<article class="question-paper" data-page-title="AI 产品与技术理解 · 66–72"><h3>AI 产品与技术理解</h3><ol start="66">
+<li value="66">你怎么理解 AI？AI 和产品怎么融合？</li>
+<li value="67">Prompt Engineering、RAG、SFT 的区别、技术特点和适用场景？各自优势在哪？</li>
+<li value="68">三种方法都用完了，还想分场景继续优化怎么办？</li>
+<li value="69">为什么选扣子的开源模型？考虑过微调吗？需要 SFT 时怎么办？</li>
+<li value="70">讲一下 LoRA 的原理。</li>
+<li value="71">如何从 0 到 1 搭建一个智能体？核心步骤是什么？</li>
+<li value="72">什么样的问答场景适合进一步延展成任务 Agent？</li>
+</ol></article>
+<article class="question-paper" data-page-title="AI 产品与技术理解 · 73–80"><h3>AI 产品与技术理解</h3><ol start="73">
+<li value="73">AI 产品经理和传统产品经理的区别？AI 产品经理需要什么能力？</li>
+<li value="74">假设模型性能最好、知识库全面、提示词也没问题了，还有什么方法可以优化结果？</li>
+<li value="75">在已有的评测体系下，再加两个评测标准，你会加什么？</li>
+<li value="76">Skill 有什么优缺点？你会设计一个什么样的 Skill？评测中怎么区分是 Skill 的问题还是模型的问题？Skill 和 Prompt 的区别？</li>
+<li value="77">Agent 评估和其他评估有什么不同？怎么理解「通用 Agent」？</li>
+<li value="78">设计一套通用 Agent Function Calling 能力的评测体系。</li>
+<li value="79">怎么搭建大模型全生命周期数据构建 + 质量校验体系？</li>
+<li value="80">模型 Function Calling 出现大量幻觉、参数错误，你怎么定位并解决？</li>
+</ol></article>
+<article class="question-paper" data-page-title="AI 产品与技术理解 · 81–88"><h3>AI 产品与技术理解</h3><ol start="81">
+<li value="81">算法团队不认可你的评测结果，你会怎么处理？</li>
+<li value="82">大模型数据 / 评测的前沿方向有哪些？你有什么落地思路？</li>
+<li value="83">怎么理解「合规 AI」？AI 产品的安全合规机制怎么设计？</li>
+<li value="84">对 AI 的看法？对 AI 安全的看法？</li>
+<li value="85">怎么理解大模型上车？</li>
+<li value="86">汽车产品里有什么场景可以用 AI 辅助解决？</li>
+<li value="87">AI 工具在自动驾驶卡车场景里怎么提效？如果规则都制定好了，那还需要 AI 干什么？</li>
+<li value="88">如果面试官问「你会怎么用大模型分析玩家反馈」，你怎么答？</li>
+</ol></article>
+<article class="question-paper" data-page-title="AI 产品与技术理解 · 89–96"><h3>AI 产品与技术理解</h3><ol start="89">
+<li value="89">科研人格测评项目要变成一个成熟产品，你会怎么做？这个项目最核心的价值是什么？</li>
+<li value="90">平时爱用哪些 AI 产品？Codex 和 WorkBuddy 的对比？</li>
+<li value="91">你的大学专业和 AI 有什么关系？</li>
+<li value="92">AI 客服最适合从哪些场景切入？理想的交互状态是什么？</li>
+<li value="93">怎么评估一个 AI 客服策略是否真的有效？上线后效果不明显怎么定位？</li>
+<li value="94">AI Agent 评测和人工评测的区别是什么？</li>
+<li value="95">AI 输出的结果怎么保证正确？遇到输出错误的情况怎么办？</li>
+<li value="96">AI 应用过程中有没有遇到负向的体验？</li>
+</ol></article>
+<article class="question-paper" data-page-title="AI 产品与技术理解 · 97–104"><h3>AI 产品与技术理解</h3><ol start="97">
+<li value="97">区分 badcase 是产品问题还是算法问题，你的下探流程是怎样的？</li>
+<li value="98">AI 客服在回答问题时，怎么平衡回答的准确率和速度？</li>
+<li value="99">用三个词总结一个 AI 产品的好坏，并说出各自的量化标准。</li>
+<li value="100">你利用 AI 工具做了什么？</li>
+<li value="101">项目里哪些内容可以完全交给 AI 负责，哪些需要人工校验？</li>
+<li value="102">Skill 执行过程中，漏触发和误触发哪个更严重？</li>
+<li value="103">快排算法是什么？稳定排序和不稳定排序的区别是什么？</li>
+<li value="104">如何从 10000 个数里找到中位数？</li>
+</ol></article>
+<article class="question-paper" data-page-title="自动驾驶与智能汽车技术 · 105–111"><h3>自动驾驶与智能汽车技术</h3><ol start="105">
+<li value="105">Apollo 里你负责的是什么业务？对 Apollo 的自动驾驶模块了解多少？</li>
+<li value="106">对端到端自动驾驶有多少了解？端到端和传统模块化的核心区别？</li>
+<li value="107">VLM 和 VLA 的区别？世界模型和 VLA 是什么关系？</li>
+<li value="108">各个感知模型（BEVSlot、Free-space、sBEVDet、Occupancy）有什么区别？</li>
+<li value="109">你读研的课题方向是什么？前期基于规则做，之后准备用什么网络训练模型？</li>
+<li value="110">自动驾驶的商业化进程、算法逻辑、核心关注点是什么？</li>
+<li value="111">感知、定位、决策规划、控制这四大模块的核心作用是什么？</li>
+</ol></article>
+<article class="question-paper" data-page-title="自动驾驶与智能汽车技术 · 112–119"><h3>自动驾驶与智能汽车技术</h3><ol start="112">
+<li value="112">ACC 和 LCC 的区别与协同关系？</li>
+<li value="113">行车、泊车、主动安全三个场景，算法策略的侧重点有什么不同？</li>
+<li value="114">自动驾驶功能从需求到量产的全流程，你作为策略产品会做什么？</li>
+<li value="115">自动驾驶功能的验收标准怎么定？</li>
+<li value="116">Robotaxi 和传统网约车在用户体验上最大的区别是什么？</li>
+<li value="117">未来 3–5 年 Robotaxi 的商业化路径怎么看？</li>
+<li value="118">随着大模型发展，它能怎么改善 Robotaxi 的交互体验？</li>
+<li value="119">怎么看待自动驾驶卡车的两条路线：纯全无人 vs 混合无人化？</li>
+</ol></article>
+<article class="question-paper" data-page-title="自动驾驶与智能汽车技术 · 120–127"><h3>自动驾驶与智能汽车技术</h3><ol start="120">
+<li value="120">干线货运自动驾驶落地，最大的三个挑战是什么？</li>
+<li value="121">燃油车和新能源车分别服务什么客户？各自关注什么？为什么燃油车不跟进智能化？新能源销量更高是否说明用户面更广？汽车是代步工具还是智能设备？</li>
+<li value="122">这个岗位主要做底盘体验，日常行驶中哪些底盘场景需要产品经理关注？</li>
+<li value="123">这个岗位更偏人驾，从人驾角度看，有哪些让驾驶员更好的途径？</li>
+<li value="124">矿区无人驾驶和乘用车智驾，产品工作有什么本质不同？</li>
+<li value="125">畜牧车和常用的物流配送车，区别在哪？</li>
+<li value="126">如何做好用户的用车体验？智驾方面看什么，其他方面再举个例子（比如底盘）。如何提升座舱使用体验？</li>
+<li value="127">以智驾为例，说说用户用车体验可以分成哪些维度？</li>
+</ol></article>
+<article class="question-paper" data-page-title="产品方法论与思维方式 · 128–133"><h3>产品方法论与思维方式</h3><ol start="128">
+<li value="128">初期需求比较模糊时，你怎么明确需求？怎么确认做出来的产品能被大家使用？</li>
+<li value="129">用通用的语言描述一下，什么是「产品」？</li>
+<li value="130">你怎么概括产品经理的定位和核心能力要求？产品经理最重要的三个特质是什么？</li>
+<li value="131">一个好产品应该好在哪里？你会设定哪些指标来评价产品好坏？</li>
+<li value="132">做好一个产品，你最看重的三点是什么？</li>
+<li value="133">PRD 怎么写？从设计需求开始到最终上线的过程是怎样的？</li>
+</ol></article>
+<article class="question-paper" data-page-title="产品方法论与思维方式 · 134–140"><h3>产品方法论与思维方式</h3><ol start="134">
+<li value="134">写 PRD 时怎么确保技术可行性？</li>
+<li value="135">实习生和正职产品经理最大的区别是什么？</li>
+<li value="136">介绍一个产品，并对比它和其他竞品的优势。</li>
+<li value="137">同时收到多个需求，你怎么排序？冲突时怎么处理？</li>
+<li value="138">你怎么去了解一个新领域的产品？步骤或方法论是什么？</li>
+<li value="139">来到一个新行业之后，怎么快速学习才能追上 3–5 年社招进来的同学？</li>
+<li value="140">某平台美食品类 DAU 下降 10%，你会怎么下探这件事？</li>
+</ol></article>
+<article class="question-paper" data-page-title="产品方法论与思维方式 · 141–147"><h3>产品方法论与思维方式</h3><ol start="141">
+<li value="141">某区域订单转化率近期下降 10%，你怎么排查原因？</li>
+<li value="142">你会怎么用 SQL 分析「预估价与实际支付价偏差过大」？</li>
+<li value="143">产品经理应该具备哪些核心能力？</li>
+<li value="144">商业化价值和用户体验之间怎么权衡？</li>
+<li value="145">你平时怎么对接研发？</li>
+<li value="146">你是如何获得需求的？</li>
+<li value="147">产品经理做了很充足的调研，但有的功能上线后依旧不被众多用户喜欢，分析一下什么原因？</li>
+</ol></article>
+<article class="question-paper" data-page-title="业务与行业分析 · 148–153"><h3>业务与行业分析</h3><ol start="148">
+<li value="148">B 站、抖音、小红书的用户画像对比？内容价值定位有什么不一样？</li>
+<li value="149">对比一下网约车平台的叫车体验和地图应用里的聚合打车体验。</li>
+<li value="150">打车过程分为哪些阶段？每个阶段乘客关注什么？</li>
+<li value="151">地图行业的最新动态有哪些？网约车平台自有地图相比第三方导航地图在出行履约场景有什么优势和不足？</li>
+<li value="152">无人驾驶出行服务的接驳点设置逻辑怎么优化？聚合平台接入对无人驾驶出行服务利弊如何？</li>
+<li value="153">怎么设计一套针对 Robotaxi 车内空间的用户满意度评价体系？</li>
+</ol></article>
+<article class="question-paper" data-page-title="业务与行业分析 · 154–159"><h3>业务与行业分析</h3><ol start="154">
+<li value="154">为什么投递这家公司？怎么看待这个行业的产品，重点关注什么？</li>
+<li value="155">选一个你常用的互联网产品，讲讲 AI 可以怎么优化它的体验。</li>
+<li value="156">出行核心能力竞品评估要评哪些能力、每个能力怎么设计对比口径？</li>
+<li value="157">为什么现在的传统燃油车不去跟进新能源车的各种智能化配置？</li>
+<li value="158">新能源车销量明显多于燃油车，是否说明新能源接触到的用户面更广？</li>
+<li value="159">你怎么看汽车行业的发展？汽车是单纯的代步工具，还是智能化设备？</li>
+</ol></article>
+<article class="question-paper" data-page-title="业务与行业分析 · 160–165"><h3>业务与行业分析</h3><ol start="160">
+<li value="160">你对仓储物流机器人了解多少？</li>
+<li value="161">地图评测这段经历里，哪些内容可以复用到快递物流业务中？</li>
+<li value="162">从智驾行业切换到云 / 通信 / 工业等其他行业，为什么？你怎么看这个切换？</li>
+<li value="163">下载工具平台的核心竞争力是什么？它未来的挑战和机会在哪？</li>
+<li value="164">关注哪些汽车资讯？未来想买什么车？举例一个车型说说你关注它哪些方面。</li>
+<li value="165">对公司的了解？</li>
+</ol></article>
+<article class="question-paper" data-page-title="场景设计与开放题 · 166–171"><h3>场景设计与开放题</h3><ol start="166">
+<li value="166">针对「下雨天打车比较困难」这个需求，作为产品经理怎么分析和解决？如果靠补贴，怎么平衡用户补贴和公司商业价值？</li>
+<li value="167">校园配送场景，从产品角度设计一个方法解决「送不到用户手里」的问题；用无人车做校园配送可行吗？</li>
+<li value="168">一个功能上线后，有的用户很喜欢、有的用户不喜欢，怎么分析？</li>
+<li value="169">遇到客户提出的不合理需求怎么解决？内部评估确实做不了怎么办？</li>
+<li value="170">算法 / 研发认为需求难度大、优先级低，和业务方产生冲突，你怎么处理？</li>
+<li value="171">跨部门之间存在分歧，你怎么处理？</li>
+</ol></article>
+<article class="question-paper" data-page-title="场景设计与开放题 · 172–178"><h3>场景设计与开放题</h3><ol start="172">
+<li value="172">为聋哑人群体设计一款手机产品，你会怎么做？</li>
+<li value="173">海外用户因「不支持 7 天无理由退款」投诉率上升，怎么解决？</li>
+<li value="174">「低价机票」专区上线后「隐藏消费」投诉大幅增加，怎么处理？</li>
+<li value="175">学生特价机票活动参与率低，同时还出现身份套利，怎么处理？</li>
+<li value="176">社交平台出现「酒店越刷越贵」舆情、质疑大数据杀熟，怎么应对？</li>
+<li value="177">为旅行类 App 设计一个差异化功能来提升用户粘性，你会做什么？</li>
+<li value="178">如果让你为驾驶 Agent 设计一个重规划工具，你会怎么设计？</li>
+</ol></article>
+<article class="question-paper" data-page-title="场景设计与开放题 · 179–184"><h3>场景设计与开放题</h3><ol start="179">
+<li value="179">设计一个自动驾驶标注平台，如何平衡标注效率与数据质量？</li>
+<li value="180">描述一次撰写 B 端产品 PRD 的经历，如何确保研发理解复杂业务逻辑？</li>
+<li value="181">设计 Robotaxi 的「变道决策策略」，需要考虑哪些核心因素？怎么平衡安全与效率？</li>
+<li value="182">应届生设计自动驾驶场景验收标准时，容易忽略哪些极端情况？</li>
+<li value="183">构建自动驾驶数据闭环时，如何定义「高价值数据」？怎么验证筛选规则有效？</li>
+<li value="184">校园沙盘测试发现「车辆对突发行人横穿反应延迟」，距答辩只剩 5 天，你怎么办？</li>
+</ol></article>
+<article class="question-paper" data-page-title="场景设计与开放题 · 185–191"><h3>场景设计与开放题</h3><ol start="185">
+<li value="185">怎么通过数据分析和用户调研挖掘商家的潜在需求？</li>
+<li value="186">在汽车资讯产品里做 Push 和短信触达，你会怎么做？</li>
+<li value="187">任意一个数，最多可以由多少个质数相加得到？</li>
+<li value="188">使用快递服务 App 或小程序的槽点有哪些？你会怎么改进？</li>
+<li value="189">如果让你从 0 到 1 做一个云平台的 AI 能力验证，你会选什么方向？</li>
+<li value="190">客户只说「我们的机器人底盘不够智能」，你怎么把需求问清楚？</li>
+<li value="191">智能座舱领域如果做竞品分析，AI 可以怎么辅助？</li>
+</ol></article>
+<article class="question-paper" data-page-title="个人特质与行为面 · 192–198"><h3>个人特质与行为面</h3><ol start="192">
+<li value="192">为什么选产品经理，而不是技术岗？从技术转产品的原因是什么？</li>
+<li value="193">你的职业规划是什么？</li>
+<li value="194">最近几年你最有成就感的事情是什么？</li>
+<li value="195">基于你现在的自我认知，还有哪些能力需要加强？</li>
+<li value="196">确认一下稳定性 / 职业规划 / 实习安排。</li>
+<li value="197">你的 MBTI 是什么？</li>
+<li value="198">如果财富自由不用考虑工作，你最想做什么？</li>
+</ol></article>
+<article class="question-paper" data-page-title="个人特质与行为面 · 199–206"><h3>个人特质与行为面</h3><ol start="199">
+<li value="199">在自我探索这件事上，你做过哪些具体的事情？有什么习惯？</li>
+<li value="200">你有驾照吗？平时会开车吗？试驾过哪些车？</li>
+<li value="201">你为什么想来我们公司？对公司有什么了解？对产品有什么了解？</li>
+<li value="202">选一个所有饮料瓶里设计最好的一个，并给出原因。</li>
+<li value="203">你对人文方面很感兴趣吗？</li>
+<li value="204">离职原因是什么？</li>
+<li value="205">你确定要往互联网 / 大模型方向发展吗？职业方向是怎么定的？</li>
+<li value="206">说一个你喜欢的 / 欣赏的产品，并说明原因。</li>
+</ol></article>
+<article class="question-paper" data-page-title="个人特质与行为面 · 207–214"><h3>个人特质与行为面</h3><ol start="207">
+<li value="207">介绍一个最能体现你自我价值的项目，以及你在其中不可替代的部分。</li>
+<li value="208">岗位工作强度比较大 / 需要出差，你能接受吗？</li>
+<li value="209">家庭情况、成绩、期待发展城市、薪资等个人信息盘问。</li>
+<li value="210">你学的是自动驾驶，为什么投递游戏 / 安全这类不对口的公司？</li>
+<li value="211">你平时玩哪些游戏？</li>
+<li value="212">对比你实习过的几家公司，工作氛围、工作内容、工作强度分别怎么样？</li>
+<li value="213">用英文详细介绍一个项目。</li>
+<li value="214">本科与研究生学过的课程，以及专业背景对本岗位会提供什么帮助？</li>
+</ol></article>
+</template></div></section>
+
+<section class="d-section" id="downloads"><h2>带走三个可独立运行的 Skill</h2><p>我把个人流程里能复用的部分整理成三个包。每个包都有任务说明、一个 Python 3 标准库脚本和一份虚构输入。岗位包接收已核查的招聘记录，状态包接收申请和证据摘录，复盘包接收整理过的面试笔记；数据源可以换成你自己的。</p>
+<div class="downloads"><article><h3>岗位发现与推送草稿</h3><p>把已见、待核和可以推荐的岗位分开，生成当轮 Markdown 清单。</p><a href="downloads/job-signal-digest.zip" download="job-signal-digest.zip">下载岗位清单 Skill（ZIP）</a></article>
+<article><h3>投递状态核查</h3><p>按申请编号对齐带日期的证据，输出变更建议和需要核对的冲突。</p><a href="downloads/application-evidence-check.zip" download="application-evidence-check.zip">下载投递核查 Skill（ZIP）</a></article>
+<article><h3>面试复盘卡</h3><p>合并重复问题，保留各轮原问、追问、作答要点和待补材料。</p><a href="downloads/interview-recap-cards.zip" download="interview-recap-cards.zip">下载面试复盘 Skill（ZIP）</a></article></div>
+<details><summary>安装与首次运行</summary><p>解压后，把含有 <code>SKILL.md</code> 的技能目录放进 <code>~/.codex/skills/</code>，新开会话后按技能名称调用。也可以直接用 Python 运行脚本。例如在岗位技能目录执行 <code>python scripts/digest.py assets/example.json --output digest.md</code>。另外两包的运行命令见各自的 <code>SKILL.md</code>。</p></details></section>
+<nav class="case-next" aria-label="翻阅作品"><a href="developer-assistant.html"><span>上一件作品</span><strong>改制车 AI 助手</strong></a><a href="grti.html"><span>下一件作品</span><strong>GRTI 科研趣味测试</strong></a></nav></main>
+</body></html>

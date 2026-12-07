@@ -1,0 +1,34 @@
+.grti-intro {
+  padding: clamp(32px, 5vw, 70px) 0 clamp(25px, 4vw, 48px);
+}
+.grti-intro .case-intro h1,
+.quiz-shell > h1 {
+  margin-inline: 0;
+  max-width: none;
+  font-size: clamp(1.72rem, 6.5vw, 4.3rem);
+  letter-spacing: -.045em;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+.quiz-shell > h1 { font-size: clamp(1.72rem, 6.5vw, 3.45rem); }
+.grti-intro .case-lead,
+.grti-cards > p { max-width: none; text-align: justify; }
+.grti-cards { margin: 0 0 clamp(30px, 5vw, 65px); }
+.grti-cards > p { margin: .5rem 0 1.4rem; }
+.grti-images { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.8vw, 1.5rem); }
+.grti-images figure { min-width: 0; margin: 0; }
+.grti-images img, .quiz-result-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+.grti-images figcaption { margin-top: .55rem; line-height: 1.65; color: #565b51; }
+.quiz-result-art { width: min(100%, 28rem); margin: 1rem auto 1.4rem; }
+@media(max-width: 800px) {
+  .grti-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 460px) {
+  .grti-images { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+}

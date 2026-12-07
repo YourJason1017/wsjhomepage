@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="603" viewBox="0 0 980 603" role="img">
+<title>神经符号决策与规划的综合研究框架</title><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#64736b" stroke-width="1.5"/></marker>
+<marker id="warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#99432c" stroke-width="1.5"/></marker>
+</defs>
+<rect x="0" y="0" width="980" height="603" rx="0" fill="#fbfaf5" stroke="none" stroke-width="1.6"/>
+<path d="M 490.0 61 V 82 H 260.5 V 103" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 490.0 82 H 719.5 V 103" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="72" y="105" width="377" height="168" rx="9" fill="#eaf1eb" stroke="#a5bdab" stroke-width="1.6"/>
+<text x="260.5" y="129" fill="#2c6356" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="650" font-size="29">神经模块</text>
+<rect x="531" y="105" width="377" height="168" rx="9" fill="#f7ede4" stroke="#d3b9a5" stroke-width="1.6"/>
+<text x="719.5" y="129" fill="#99432c" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="650" font-size="29">符号模块</text>
+<path d="M 545.0 179 H 436.0" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 86.0 179 H 14 V 446 H 325.0" fill="none" stroke="#99432c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#warm)"/>
+<path d="M 260.5 259 V 301 H 490.0 V 330" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 719.5 259 V 301 H 490.0" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 490.0 382 V 418" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 490.0 475 V 515" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="305" y="13" width="370" height="48" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="490" y="37" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="26">场景观测与交通知识</text>
+<rect x="88" y="157.5" width="345" height="43" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="260.5" y="179" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="27">交通事件预测</text>
+<rect x="88" y="216.5" width="345" height="43" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="260.5" y="238" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="27">周车占用预测</text>
+<rect x="547" y="157.5" width="345" height="43" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="719.5" y="179" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="27">法规条件匹配</text>
+<rect x="547" y="216.5" width="345" height="43" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="719.5" y="238" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="27">通行关系推理</text>
+<rect x="271" y="332" width="438" height="50" rx="5" fill="#e2ece5" stroke="#96b3a1" stroke-width="1.6"/>
+<text x="490" y="357" fill="#2c6356" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="26">动力学约束下的可行走廊</text>
+<rect x="328" y="421" width="324" height="52" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="490" y="447" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="26">候选轨迹比较</text>
+<rect x="328" y="519" width="324" height="52" rx="5" fill="#263e3d" stroke="#263e3d" stroke-width="1.6"/>
+<text x="490" y="545" fill="#fffefa" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="650" font-size="26">自车轨迹</text>
+</svg>

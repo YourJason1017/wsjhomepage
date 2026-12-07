@@ -1,0 +1,24 @@
+.career-case .report-title h1 { max-width: none; }
+.career-case .report-title { border: 0; margin-bottom: 1.2rem; }
+.career-case .d-section { border: 0; padding-block: clamp(1.6rem,4vw,3rem); }
+.career-case .downloads article { border: 0; }
+.career-path { list-style: none; padding: 0; margin: 1.4rem 0 1.7rem; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem 2.2rem; }
+.career-path li { min-width: 0; }
+.career-path a { color: var(--d-ink); font-size: 1.1rem; font-weight: 650; text-underline-offset: .22em; }
+.career-path span { display: block; color: var(--d-muted); margin-top: .3rem; }
+.career-story > div { min-width: 0; }
+.career-case .skill-name { color: var(--d-muted); overflow-wrap: anywhere; font-size: .95rem; margin: -.65rem 0 1rem; }
+.career-case .career-story h3 { margin-top: 1.2rem; }
+.career-case .downloads a { color: var(--d-accent); text-underline-offset: .22em; }
+.career-case code { overflow-wrap: anywhere; }
+.career-case .question-paper { padding: clamp(1.1rem,4vw,3.6rem); background: #fffdf7; box-sizing: border-box; line-height: 1.8; user-select: text; }
+.career-case .question-paper h3 { color: #75442f; font-size: calc(1.4rem * var(--portfolio-text-zoom,1)); margin: 0 0 .9em; }
+.career-case .question-paper ol { padding-inline-start: 2.7em; margin: 0; }
+.career-case .question-paper li { padding: .33em 0 .33em .35em; color: #28332e; font-size: calc(var(--article-copy,1.1rem) * var(--portfolio-text-zoom,1)); text-align: justify; text-align-last: start; overflow-wrap: anywhere; }
+.career-case .question-paper li::marker { color: #83583a; font-variant-numeric: tabular-nums; }
+.career-resources .portfolio-hint { color: var(--d-muted); font-size: .95rem; }
+@media(max-width:720px) {
+  .career-path, .career-case .downloads { grid-template-columns: 1fr; }
+  .career-case .downloads { gap: .7rem; }
+  .career-case .question-paper { padding: 1rem .8rem; }
+}

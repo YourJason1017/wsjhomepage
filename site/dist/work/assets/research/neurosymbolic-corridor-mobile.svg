@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="352" viewBox="0 0 480 352" role="img">
+<title>预测占用与两条候选轨迹的时空示意</title><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#64736b" stroke-width="1.5"/></marker>
+<marker id="warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#99432c" stroke-width="1.5"/></marker>
+</defs>
+<rect x="0" y="0" width="480" height="352" rx="0" fill="#fbfaf5" stroke="none" stroke-width="1.6"/>
+<text x="43" y="25" fill="#263e3d" text-anchor="start" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="550" font-size="23">纵向位置</text>
+<path d="M 43 248 V 49" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 43 248 H 454" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="457" y="268" fill="#263e3d" text-anchor="end" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="550" font-size="23">时间</text>
+<path d="M 97.7 180 Q 232.5 132 438.7 49 L 438.7 104 Q 253.5 176 97.7 196 Z" fill="#d7c5b3" fill-opacity=".83"/>
+<path d="M 68.3 231 Q 194.6 209 266.1 159 T 438.7 78" fill="none" stroke="#99432c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M 68.3 231 Q 177.7 216 253.5 199 T 438.7 136" fill="none" stroke="#2c6356" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.3" cy="231" r="4.5" fill="#263e3d"/>
+<rect x="14" y="307" width="27" height="10" rx="0" fill="#d7c5b3" stroke="#d7c5b3" stroke-width="1.6"/>
+<text x="47" y="312" fill="#263e3d" text-anchor="start" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="500" font-size="22">周车占用</text>
+<path d="M 165 312 h 27" fill="none" stroke="#99432c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="198" y="312" fill="#263e3d" text-anchor="start" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="500" font-size="22">冲突候选</text>
+<path d="M 319 312 h 27" fill="none" stroke="#2c6356" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="352" y="312" fill="#263e3d" text-anchor="start" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="500" font-size="22">可行候选</text>
+</svg>

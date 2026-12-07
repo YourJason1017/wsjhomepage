@@ -1,0 +1,125 @@
+.concert-page{background:#f7f5ed;color:#22251f;--ink:#242821;--line:#c5c3b1;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",Georgia,serif}
+.music-shell{width:min(89%,78rem);margin-inline:auto}.concert-page [id]{scroll-margin-top:6rem}.concert-page a:focus-visible,.concert-page button:focus-visible,.concert-page select:focus-visible{outline:3px solid #8b7729;outline-offset:3px}.gig-head{padding:clamp(3rem,6vw,5.3rem) 0 2.2rem;display:flex;justify-content:space-between;align-items:end;gap:2rem}.gig-head .back{font-size:.94rem;color:#445448;text-decoration:underline;text-underline-offset:.25em}.gig-head h1{font-family:var(--serif);font-weight:750;font-size:clamp(3.2rem,7.5vw,7rem);letter-spacing:-.075em;line-height:1.08;margin:1.25rem 0 .6rem}.gig-head p{font-size:clamp(1rem,1.5vw,1.2rem);color:#40483e;line-height:1.7;margin:.6rem 0 0}.gig-head nav{display:flex;gap:1.2rem;white-space:nowrap}.gig-head nav a{color:var(--ink);text-underline-offset:.3em}
+.report-block{padding:clamp(3.3rem,6vw,6rem) 0 2.4rem}.report-block h2,.taste-block h2{font:700 clamp(2.25rem,4.6vw,4rem)/1.2 var(--serif);letter-spacing:-.055em;margin:0}.report-heading{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}.year-switch{display:flex;flex-wrap:wrap;gap:.38rem}.year-switch a{display:block;padding:.38rem .65rem;color:#354236;border:1px solid #aeb1a1;text-decoration:none;border-radius:.2rem;font-variant-numeric:tabular-nums}.year-switch a[aria-current=true]{background:#2c4133;color:#fff;border-color:#2c4133}.year-report{margin-top:1.15rem;padding:clamp(1.3rem,3vw,2.55rem);border:1px solid #bdc0a8;border-top:.32rem solid #47634a;background:#ecefdf}.year-report[hidden]{display:none}.year-grid{display:grid;grid-template-columns:minmax(12rem,.9fr) minmax(0,2fr);gap:clamp(1.6rem,5vw,5.4rem)}.year-report h3{font-family:Georgia,var(--serif);font-size:clamp(2.8rem,6vw,5.4rem);letter-spacing:-.055em;line-height:.98;color:#344935;margin:0 0 1rem}.year-report p,.taste-block p{line-height:1.82;font-size:1.04rem}.year-report p{margin:0 0 .85rem}.year-report summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:.25em}.year-list{padding-left:1.35rem;line-height:1.85;columns:2;column-gap:1.7rem;font-size:.94rem}.year-list li{break-inside:avoid}.year-note{max-width:57rem;color:#586454;line-height:1.65;font-size:.9rem;margin:.8rem 0 0}.taste-block{padding:1.3rem 0 clamp(3.5rem,6vw,6rem)}.taste-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3.2vw,3.5rem);margin:1.6rem 0}.taste-grid article{border-top:1px solid #9ea694;padding-top:1rem}.taste-grid h3{font:700 1.4rem/1.4 var(--serif);margin:.2rem 0}.taste-grid p{margin:.65rem 0}.poster-link{font-size:.98rem;color:#2c5039;text-underline-offset:.3em}
+@media(max-width:52rem){.gig-head{align-items:start;flex-direction:column;gap:.8rem}.year-grid{grid-template-columns:1fr;gap:.3rem}.taste-grid{grid-template-columns:1fr;gap:1rem}.taste-block p{margin-bottom:.2rem}}@media(max-width:38rem){.music-shell{width:92%}.year-list{columns:1}.report-block{padding-top:3rem}.gig-head{padding-top:2.45rem}}
+.year-report h4{font:700 clamp(1.35rem,2.4vw,1.85rem)/1.45 var(--serif);margin:0 0 .45rem}.show-album-link{cursor:pointer}
+.months{margin:1.1rem 0 .35rem}.months figcaption{font-size:.95rem;font-weight:650}.months ol{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:3px;list-style:none;padding:0;margin:.55rem 0}.months li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#3a503d;font-variant-numeric:tabular-nums}.months i{display:block;background:#4d704e;width:80%;max-width:1.05rem;min-height:2px}.months .month-count,.months small{font:normal .82rem/1.5 Arial,sans-serif}.months small{color:#444d40}.months p{font-size:.91rem;line-height:1.6;color:#3f503f}.year-report figcaption{color:#26372b}.gig-head nav{min-width:0;max-width:100%;flex-wrap:wrap;row-gap:6px}
+
+/* Six concert editions, with original-size downloads on each sleeve. */
+.poster-wall{padding:1.6rem 0 clamp(2.8rem,6vw,5rem);border-top:1px solid var(--line)}
+.poster-wall h2{font-size:clamp(1.75rem,3.4vw,3rem);line-height:1.18;letter-spacing:-.04em;margin:0 0 1.3rem}
+.poster-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,2.7rem) clamp(1rem,2.5vw,2.3rem)}
+.poster-card{margin:0;min-width:0}
+.poster-enlarge{display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in}
+.poster-enlarge img{display:block;aspect-ratio:3/4;width:100%;height:auto;box-shadow:0 2px 6px #382b171c;transition:transform .2s}
+.poster-enlarge:hover img{transform:translateY(-3px)}
+.poster-card figcaption{font-size:1rem;line-height:1.55;padding:.65rem 0 0;display:flex;flex-direction:column;align-items:start;color:#383b32}
+.poster-card a,.gig-witness a,.letter-source a,.report-register a{color:#713f32;text-decoration:underline;text-underline-offset:.2em}
+.poster-modal{border:0;padding:.6rem;margin:auto;max-width:min(94vw,62rem);background:#212322;color:#faf5e8;max-height:95dvh;overflow:auto}
+.poster-modal::backdrop{background:#161614ce}
+.poster-modal header{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.25rem .1rem .6rem}
+.poster-modal button{color:inherit;background:transparent;border:1px solid #b6b2a6;padding:.25rem .6rem;cursor:pointer}
+.poster-controls{display:flex;align-items:center;gap:.45rem}
+.poster-modal{box-sizing:border-box;width:max-content;max-width:min(96vw,88rem);overflow:hidden}
+.poster-canvas{overflow:auto;max-height:80dvh;max-width:91vw;overscroll-behavior:contain}
+.poster-modal img{display:block;max-height:78dvh;width:auto;max-width:100%;object-fit:contain;margin:auto}
+.poster-modal.full-size .poster-canvas{width:min(90vw,85rem)}
+.poster-modal.full-size img{max-height:none;max-width:none;width:auto;margin:0}
+@media(max-width:440px){.poster-modal header{gap:.6rem;font-size:.88rem}.poster-controls{gap:.25rem}.poster-modal button{white-space:nowrap}}
+.gig-letter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.year-report .letter-kicker{font-size:.9rem;letter-spacing:.06em;color:#764335;margin:0 0 .7rem}
+.year-report .letter-copy h3{font-size:clamp(1.75rem,3.5vw,3.15rem);line-height:1.27;margin:0 0 1rem}
+.year-report .letter-copy p:not(.letter-kicker){font-size:1.05rem;line-height:1.85;margin:.7rem 0}
+.year-report .letter-copy .letter-source{font-size:.86rem!important;color:#606050}
+.gig-letter figure{margin:0}.gig-letter figure img{object-fit:contain;max-height:22rem;max-width:100%;width:auto;display:block;margin:auto;background:#151d19}
+.gig-letter figcaption{font-size:.85rem;line-height:1.5;margin-top:.45rem;text-align:center;color:#626355}
+.gig-witness{margin:1.7rem 0 1rem;padding:.95rem 1.25rem 1.05rem;border-left:3px solid #ae8272;background:#f0ecdf;max-width:58rem}
+.year-report .gig-witness h4{font-size:1.13rem;margin:0 0 .6rem}.gig-witness h5,.bill-entry h5{font-size:1rem;margin:.5rem 0}
+.gig-witness p,.report-register p{font-size:1rem;line-height:1.8;margin:.45rem 0}
+.gig-witness a{font-size:.92rem}
+.report-register{margin:1.5rem 0 0}
+.report-register details{padding:.6rem 0;border-top:1px solid var(--line);margin:0}
+.report-register summary{cursor:pointer;font-size:1rem}
+.report-register>.poster-link{display:inline-block;margin-top:.9rem}
+.bill-entry+.bill-entry{border-top:1px dashed var(--line);margin-top:.7rem;padding-top:.45rem}
+@media(max-width:760px){.poster-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gig-letter{grid-template-columns:1fr;gap:.9rem}.gig-letter figure img{max-height:18rem}.gig-witness{padding:.85rem 1rem}}
+@media(max-width:440px){.poster-gallery{gap:1.3rem .8rem}.poster-card figcaption{font-size:.9rem}.poster-card figcaption span+span{gap:.65rem;font-size:.85rem}.gig-head{padding-top:2.2rem}}
+@media(prefers-reduced-motion:reduce){.poster-enlarge img{transition:none}.poster-enlarge:hover img{transform:none}}
+
+.author-note{margin:1rem 0;padding:.35rem 0 .35rem 1.05rem;border-left:3px solid #a97f65;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.7;color:#51392b}
+.author-note cite{display:block;font-size:.87rem;font-style:normal;line-height:1.6;color:#635e52;margin-top:.4rem}
+
+.source-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0;max-width:52rem}.source-prints figure{margin:0}.source-prints img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover}.source-prints figcaption{font-size:.87rem;line-height:1.5;color:#5c594e;margin:.35rem 0 0}
+.live-album {
+  --print-height: clamp(12rem, 32vw, 24rem);
+  --album-gap: clamp(.65rem, 1.3vw, 1.15rem);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(1.6rem, 3vw, 2.6rem) .8rem;
+}
+.album-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 2rem;
+  margin-bottom: 1.35rem;
+}
+.album-head h2 { margin: 0; font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.16; letter-spacing: -.055em; }
+.album-head p { margin: .5rem 0 0; line-height: 1.6; color: #645b50; }
+.album-filters { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.15rem; max-width: 100%; }
+.album-filters label { display: flex; align-items: baseline; gap: .45rem; max-width: 100%; color: #685d50; font-size: .9rem; }
+.album-filters select {
+  max-width: min(16rem, 66vw); min-width: 0; color: #302820; background: transparent; border: 0;
+  border-bottom: 1px solid #afa391; border-radius: 0; padding: .4rem .15rem; font: inherit;
+}
+.album-window {
+  position: relative; width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  overscroll-behavior-x: contain; scroll-behavior: auto; overflow-anchor: none; direction: ltr;
+}
+.album-window::-webkit-scrollbar { display: none; }
+.album-window:focus-visible { outline: 2px solid #815243; outline-offset: 4px; }
+.album-track {
+  position: relative; width: max-content; display: flex; align-items: flex-start; gap: var(--album-gap);
+  padding-inline: var(--start-space,0px) var(--end-space,0px); box-sizing: content-box;
+}
+.album-print {
+  --size: min(var(--print-height), calc(85vw / var(--widest, 1.82)));
+  margin: 0; flex: 0 0 auto; width: calc(var(--size) * var(--ratio));
+}
+.album-print button {
+  display: block; width: 100%; height: var(--size); padding: 0; margin: 0;
+  border: 0; background: #e5e0d7; cursor: zoom-in; overflow: hidden;
+}
+.album-print img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.album-print figcaption { padding: .6rem 0 .3rem; line-height: 1.35; }
+.album-print time { display: block; font-size: .79rem; color: #776552; font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+.album-print strong {
+  display: block; overflow: hidden; margin-top: .27rem; color: #2b2823;
+  font-size: clamp(.98rem, 1.6vw, 1.36rem); text-overflow: ellipsis; white-space: nowrap;
+}
+.album-controls, .album-controls > div { display: flex; align-items: center; gap: .5rem 1.1rem; }
+.album-controls { justify-content: space-between; flex-wrap: wrap; padding-top: .8rem; }
+.album-controls > div { flex-wrap: wrap; }
+.album-controls output { color: #814734; font-variant-numeric: tabular-nums; }
+.album-controls button, .shot-dialog button {
+  border: 0; border-bottom: 1px solid #a89880; border-radius: 0; padding: .35rem .1rem;
+  color: #393128; background: transparent; font: inherit; font-size: .93rem; cursor: pointer;
+}
+.album-controls button:hover, .shot-dialog button:hover { color: #814734; border-color: currentColor; }
+.album-controls button:disabled, .shot-dialog button:disabled { opacity: .45; cursor: default; }
+.shot-dialog {
+  width: fit-content; max-width: 96vw; max-height: 96dvh; margin: auto; border: 0;
+  padding: .65rem clamp(.65rem, 1.2vw, 1.1rem); color: #302820; background: #f7f5ed;
+}
+.shot-dialog::backdrop { background: rgb(23 20 18 / .82); }
+.shot-dialog figure { margin: .45rem 0; }
+.shot-dialog img { display: block; width: auto; height: auto; max-width: 90vw; max-height: 72dvh; margin: 0 auto; object-fit: contain; touch-action: pan-y pinch-zoom; }
+.shot-dialog figcaption { padding-block: .5rem 0; line-height: 1.4; }
+.dlg-close-row, .dlg-tools { display: flex; justify-content: flex-end; gap: 1.2rem; }
+body:has(.shot-dialog[open]) { overflow: hidden; }
+@media (max-width: 38rem) {
+  .album-filters { gap: .3rem .8rem; }
+  .album-filters select { max-width: min(48vw, 13rem); }
+  .album-head { margin-bottom: .85rem; }
+  .album-controls, .album-controls > div { column-gap: .75rem; }
+}

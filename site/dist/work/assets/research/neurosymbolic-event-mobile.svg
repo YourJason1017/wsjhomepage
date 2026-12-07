@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="379" viewBox="0 0 480 379" role="img">
+<title>一条切入查询怎样读取运动信息和法规证据</title><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#64736b" stroke-width="1.5"/></marker>
+<marker id="warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#99432c" stroke-width="1.5"/></marker>
+</defs>
+<rect x="0" y="0" width="480" height="379" rx="0" fill="#fbfaf5" stroke="none" stroke-width="1.6"/>
+<path d="M 125.0 63 V 99" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 125.0 148 V 184" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="26" y="16.5" width="198" height="45" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="125" y="39" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="24">车辆轨迹与地图</text>
+<rect x="26" y="101.5" width="198" height="45" rx="5" fill="#e2ece5" stroke="#96b3a1" stroke-width="1.6"/>
+<text x="125" y="124" fill="#2c6356" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="24">时序与交互编码</text>
+<rect x="26" y="186.5" width="198" height="45" rx="5" fill="#e2ece5" stroke="#96b3a1" stroke-width="1.6"/>
+<text x="125" y="209" fill="#2c6356" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="24">指定车辆与角色</text>
+<path d="M 125.0 233 V 269 H 240.0" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 355.0 63 V 99" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 355.0 148 V 184" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="256" y="16.5" width="198" height="45" rx="5" fill="#fffefa" stroke="#b6c5ba" stroke-width="1.6"/>
+<text x="355" y="39" fill="#263e3d" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="24">交通法规</text>
+<rect x="256" y="101.5" width="198" height="45" rx="5" fill="#f4e7dd" stroke="#cba28c" stroke-width="1.6"/>
+<text x="355" y="124" fill="#99432c" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="24">核对适用条件</text>
+<rect x="256" y="186.5" width="198" height="45" rx="5" fill="#f4e7dd" stroke="#cba28c" stroke-width="1.6"/>
+<text x="355" y="209" fill="#99432c" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="530" font-size="24">绑定到现场证据</text>
+<path d="M 355.0 233 V 269 H 240.0" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 240.0 269 V 304" fill="none" stroke="#64736b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="70" y="307.5" width="340" height="49" rx="5" fill="#263e3d" stroke="#263e3d" stroke-width="1.6"/>
+<text x="240" y="332" fill="#fffefa" text-anchor="middle" dominant-baseline="central" font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" font-weight="650" font-size="25">未来两秒的事件概率</text>
+</svg>
