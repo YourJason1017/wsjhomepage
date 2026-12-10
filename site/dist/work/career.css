@@ -2,7 +2,7 @@
 .career-case .report-title { border: 0; margin-bottom: 1.2rem; }
 .career-case .d-section { border: 0; padding-block: clamp(1.6rem,4vw,3rem); }
 .career-case .downloads article { border: 0; }
-.career-path { list-style: none; padding: 0; margin: 1.4rem 0 1.7rem; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem 2.2rem; }
+.career-path { list-style: none; padding: 0; margin: 1.4rem 0 1.7rem; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem 2.2rem; }
 .career-path li { min-width: 0; }
 .career-path a { color: var(--d-ink); font-size: 1.1rem; font-weight: 650; text-underline-offset: .22em; }
 .career-path span { display: block; color: var(--d-muted); margin-top: .3rem; }
@@ -22,3 +22,21 @@
   .career-case .downloads { gap: .7rem; }
   .career-case .question-paper { padding: 1rem .8rem; }
 }
+.career-atlas { display: block; }
+.career-atlas article { padding-block: 1.2rem 1.5rem; }
+.career-atlas article header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.career-atlas article h3 { margin: 0; font-size: clamp(1.28rem, 2.6vw, 1.8rem); }
+.career-atlas article header code { font-size: .86rem; overflow-wrap: anywhere; color: #53685f; }
+.career-atlas article p, .career-atlas .career-scope { margin-block: .6rem 1rem; text-align: justify; }
+.career-atlas figure { margin: .9rem auto; max-width: 64rem; }
+.career-atlas figure img { display: block; width: 100%; height: auto; border: 1px solid #c9d2c5; border-radius: 4px; }
+.career-atlas dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 2rem; margin: .8rem 0; }
+.career-atlas dt { font-weight: 600; color: #345747; }
+.career-atlas dd { margin: .3rem 0 0; line-height: 1.75; overflow-wrap: anywhere; }
+@media (max-width: 650px) { .career-atlas dl { grid-template-columns: 1fr; } }
+
+.career-atlas article[id] { scroll-margin-top: 5rem; }
+.career-atlas .career-note { border-inline-start: 2px solid #b3c5ae; padding-inline-start: .9rem; margin: 1rem 0 .2rem; }
+.career-atlas .career-note h4 { margin: 0; font-size: 1.02rem; color: #355345; }
+.career-atlas .career-note p { margin: .25rem 0; }
+@media (min-width: 721px) and (max-width: 910px) { .career-path { grid-template-columns: repeat(2,minmax(0,1fr)); } }

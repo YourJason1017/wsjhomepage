@@ -47,7 +47,7 @@
     const {type,dimensions,tags}=score(answers);
     id("quiz-stage").hidden=true;id("quiz-result").hidden=false;
     id("quiz-type").textContent=type.name+" · "+type.en;id("quiz-trait").textContent=type.trait;
-    const original = id("grti-artwork").content.querySelector('[data-profile="' + type.en + '"]');
+    const original = id("grti-artwork").querySelector('[data-profile="' + type.en + '"]');
     const card = id("quiz-card");
     id("quiz-result-art").hidden = !original;
     if (original) {
