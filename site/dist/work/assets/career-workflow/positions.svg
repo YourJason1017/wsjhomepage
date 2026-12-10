@@ -1,34 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="337" viewBox="0 0 1080 337" role="img" aria-labelledby="title desc"><title id="title">把一行招聘线索查成一个岗位</title><desc id="desc">按批次读取招聘表，回到发布方的岗位原文；保留投递直链、证据和待核项。</desc><defs>
-<marker id="arr" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#4d6159"/></marker>
-<marker id="green" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#2e6959"/></marker>
-<marker id="red" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#99462d"/></marker>
-<marker id="blue" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#365c80"/></marker>
-</defs>
-<rect width="1080" height="337" fill="#fffefa"/>
-<text x="30" y="48" text-anchor="start" fill="#23372f" font-size="27" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">把一行招聘线索查成一个岗位</text>
-<rect x="28" y="115" width="190" height="76" rx="8" fill="#eaf1f8" stroke="#4d6159" stroke-width="1.4"/>
-<text x="123.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">招聘表</text>
-<text x="123.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">按开启日期读批次</text>
-<path d="M218 153 H263" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="263" y="115" width="208" height="76" rx="8" fill="#eaf2ec" stroke="#4d6159" stroke-width="1.4"/>
-<text x="367.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">逐家检查岗位原文</text>
-<text x="367.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">核实职责与招聘对象</text>
-<path d="M471 153 H520" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="520" y="115" width="218" height="76" rx="8" fill="#fbf0d9" stroke="#4d6159" stroke-width="1.4"/>
-<text x="629.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">分类并清洗投递链接</text>
-<text x="629.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">对照已投记录</text>
-<path d="M738 153 H793" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="793" y="115" width="257" height="76" rx="8" fill="#f3eef7" stroke="#4d6159" stroke-width="1.4"/>
-<text x="921.5" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">岗位清单</text>
-<text x="921.5" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">直链、原句与待核项</text>
-<path d="M367.0 109 V88 H484" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
-<text x="494" y="93" text-anchor="start" fill="#2e6959" font-size="16" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">智能表 MCP 或插件 CLI 提供候选名单</text>
-<path d="M367.0 191 V217 H265 V239" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 6"/>
-<rect x="29" y="241" width="512" height="73" rx="6" fill="#f4f5ef" stroke="#c5cec3" stroke-width="1.4"/>
-<text x="46" y="269" text-anchor="start" fill="#2e6959" font-size="17" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">原文能定位到岗位</text>
-<text x="46" y="295" text-anchor="start" fill="#52665d" font-size="15" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">记录岗位名称、发布方和投递直链。</text>
-<path d="M629.0 191 V217 H815 V239" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 6"/>
-<rect x="560" y="241" width="512" height="73" rx="6" fill="#f4f5ef" stroke="#c5cec3" stroke-width="1.4"/>
-<text x="577" y="269" text-anchor="start" fill="#2e6959" font-size="17" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">只找到报名首页</text>
-<text x="577" y="295" text-anchor="start" fill="#52665d" font-size="15" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">保留入口和核查备注，岗位直链留空。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="170" viewBox="0 0 440 85" role="img" aria-labelledby="title description">
+  <title id="title">找一份确实能投的岗位的资料流转</title>
+  <desc id="description">招聘批次 → 岗位原文 → 投递入口 → 推荐清单</desc>
+  <rect width="440" height="85" rx="3" fill="#fffdf7"/>
+  <g fill="none" stroke="#a6b3a2" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M85 28h49m-5-4 5 4-5 4"/>
+    <path d="M195 28h49m-5-4 5 4-5 4"/>
+    <path d="M305 28h49m-5-4 5 4-5 4"/>
+  </g>
+  <g transform="translate(40,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M3 12h26M12 12v15M3 19h26"/></g>
+  <text x="55" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">招聘批次</text>
+  <g transform="translate(150,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h12l6 6v20H7zM19 3v7h6M11 15h10M11 20h10M11 25h6"/></g>
+  <text x="165" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">岗位原文</text>
+  <g transform="translate(260,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m13 12 4-4a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7 .2m7-.2-4 4a5 5 0 0 1-7-7l5-5a5 5 0 0 1 7-.2M12 20l8-8"/></g>
+  <text x="275" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">投递入口</text>
+  <g transform="translate(370,12)" fill="none" stroke="#964f35" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="22" height="25" rx="2"/><path d="m9 12 2 2 4-4m2 3h6m-14 8 2 2 4-4m2 2h6"/></g>
+  <text x="385" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">推荐清单</text>
 </svg>

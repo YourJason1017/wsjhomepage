@@ -17,7 +17,130 @@
 <p>拿“自动驾驶产品实习”这个目标贯穿三步：我先从招聘详情里确认职责是否包含产品需求和迭代，保留岗位编号；投递时为这次申请登记批次和独立编号，收到笔试或面试通知再按这些信息归回原记录；面试完再记下“你用什么标准验收驾驶辅助功能”这样的追问，把当时没讲清的验收条件带进下一次准备。到了最后，还能从题库查回这道问题来自哪轮面试。</p>
 <p>这几步里，最适合交给模型的是读懂不同写法：岗位职责是否偏产品、通知在约笔试还是约面试、两句追问究竟问的是不是同一件事。至于一条岗位有没有发过、一封邮件对应哪次申请、题号能不能和答案对上，我把判断条件写进程序，留给自己核查。</p></section>
 
-<section class="d-section career-atlas" id="skill-atlas"><h2>四个技能怎样协作</h2><p>招聘表记录市场上有什么岗位，邮箱记录对方发来了什么，个人投递台账才回答我走到哪一步。面试结束后，独立的整理流程把原始对话变成题本。下面四张图对应我实际使用的四个技能。</p><article id="signals"><header><h3>找一份确实能投的岗位</h3><code>campus-recruit-product-check</code></header><p>按开启日期读招聘表，再回到招聘方的岗位列表核查。表内的「产品类」是查找线索，真正入选要有对应的职责、招聘对象和投递入口。</p><figure><img src="assets/career-workflow/positions.svg" width="1080" height="337" loading="lazy" alt="找一份确实能投的岗位的取数、核查、产出与异常分支"></figure><dl><div><dt>连接与组件</dt><dd>腾讯智能表可用 <code>smartsheet.list_records</code> MCP 读取。插件 CLI 是另一条取数路径，<code>fetch_sheet.py</code> 分批取全并核对数量。检索招聘原文用 WebSearch，<code>clean_links.py</code> 区分岗位直链、邮箱和纯文本。需要送达时，<code>send_to_feishu.py</code> 复用已有的飞书招聘助手发送报告。</dd></div><div><dt>交给下一步</dt><dd>用飞书台账已有的投递记录做对照。查到岗位、暂缺直链时，仍能留下原句和入口，下一次从这里继续。</dd></div></dl><div class="career-note"><h4>下一轮怎样少推一遍？</h4><p>下载版用招聘方和职位编号识别同一个岗位；没编号时才合用标题与清洗后的详情网址。重复观察取较新的一次。已投、已见、已关闭和已过截止日的岗位从推荐中剔除。生成推送草稿后，收到发送成功的回执，再把这批岗位记为已推送。</p></div></article><article id="mail"><header><h3>把招聘邮件变成待办</h3><code>netease-mail-recruit-scan</code></header><p>笔试邀请和招聘简报可能都有「测评」两个字。只有写给本人的通知才进入待办，日期要从正文取，不能望文生义地把收件日当截止日。</p><figure><img src="assets/career-workflow/mail.svg" width="1080" height="337" loading="lazy" alt="把招聘邮件变成待办的取数、核查、产出与异常分支"></figure><dl><div><dt>连接与组件</dt><dd><code>scan.py</code> 通过 IMAP 扫描时间窗，<code>rules.py</code> 解析主题和正文，<code>build_dataset.py</code> 合并重复记录。<code>sync_to_base.py</code> 用飞书 CLI 增量写表，读取邮件走邮箱协议。</dd></div><div><dt>交给下一步</dt><dd>重复同步只更新通知自身的字段。手工勾过的完成状态和备注由本人维护，下次收同一封提醒也能保住。</dd></div></dl><div class="career-note"><h4>为什么先提醒，再核对状态？</h4><p>一封笔试邀请足以提醒我准备，却未必写明岗位或批次。我先留下通知原句和收到时间，让待办先出现。等申请对上号，再决定要不要改台账。</p></div></article><article id="applications"><header><h3>分清一次申请的真正进度</h3><code>campus-apply-status-check</code></header><p>从飞书已投清单开始，以个人申请为单位核对。先读邮件纯文本，只有 HTML 正文时再解析 HTML，避免遗漏写在正文里的流程结束通知。</p><figure><img src="assets/career-workflow/apply.svg" width="1080" height="337" loading="lazy" alt="分清一次申请的真正进度的取数、核查、产出与异常分支"></figure><dl><div><dt>连接与组件</dt><dd><code>build_targets.py</code> 通过飞书 CLI 读取已投清单和手填状态。<code>scan_rejections.py</code> 检查邮箱证据。官网取证依赖 <strong>BrowserSkill</strong> 扩展和 <code>bsk</code>，读取本人已登录的申请进度页。</dd></div><div><dt>交给下一步</dt><dd>招聘通知可以作为证据。岗位详情页只能证明职位曾公开；本人进度页缺失、轮次对不上或来源冲突时，在看板保留待核项。</dd></div></dl><div class="career-note"><h4>我为什么改过邮件读取规则？</h4><p>最初只读纯文本，遇到只有 HTML 正文的招聘邮件，就会把整封信读成空白。我为这类邮件补上了正文回退。另一次，“以免审核不通过”出现在录用通知的手续说明里，关键词却把它当成了拒信。我把录用类标题和附加条款单独处理，又用旧邮件回查，确认“审核”的对象究竟是不是这次应聘。</p></div></article><article id="recap"><header><h3>让每道原问都找得到出处</h3><code>interview-qa-from-feishu-drive</code></header><p>第一次用档案约定材料目录、收题口径、可引用的经历和题库目标。以后从这份档案继续，同时检查旧笔记有没有新段落。</p><figure><img src="assets/career-workflow/recap.svg" width="1080" height="337" loading="lazy" alt="让每道原问都找得到出处的取数、核查、产出与异常分支"></figure><dl><div><dt>连接与组件</dt><dd><code>check_new_docs.py</code> 用飞书 CLI 查云盘目录；文档以 XML 读取，保留原来的标题、段落和问答顺序。档案模板与首次引导文件负责收录边界。</dd></div><div><dt>交给下一步</dt><dd>原问、追问和面试轮次一起保留。写回后重新读取目录和正文核对编号，确认题与答能互相定位，再更新已收录记录。</dd></div></dl><div class="career-note"><h4>问题先保留原话，答案再回到本人经历</h4><p>整理实录时，先分辨谁在问，把候选人反问和自我介绍剔出来。重复问题可以归到同一个题目，原问、面试轮次和追问要保留，方便下次找到原话。有意保留的自备题另作标记。写参考答案时，只用已经核对过的项目材料；记不清的数值留下待补位置，面试时就知道该回哪里查。</p></div></article><p class="career-scope">下方三个下载包把岗位筛选、状态核查和复盘卡整理成可离线运行的工具。上图中的邮箱扫描和飞书同步属于我日常使用的工作流。</p></section>
+<section class="d-section career-atlas" id="skill-atlas">
+<h2>四个技能怎样协作</h2>
+<p>招聘表告诉我哪里有新岗位，邮箱提醒我什么时候要行动，投递台账记录每一次申请。面试结束后，我把对话里的原问和追问整理进题本。</p>
+<article id="signals">
+  <header><h3>找一份确实能投的岗位</h3><code lang="en">campus-recruit-product-check</code></header>
+  <p class="career-lead">表里写着「产品类」，我还会去岗位原文核对职责、面向届别和投递入口，再决定要不要推荐。</p>
+  <figure class="career-route">
+    <img src="assets/career-workflow/positions.svg" width="880" height="170" loading="lazy" decoding="async" alt="资料依次流经招聘批次、岗位原文、投递入口、推荐清单">
+  </figure>
+  <ol class="career-steps" role="list">
+    <li>
+      <h4>选定招聘批次</h4>
+      <div class="career-step-copy"><p>按开启日期选范围。用腾讯智能表 MCP 的 <code>smartsheet.list_records</code> 取记录，也能通过插件 CLI 取数。<code>fetch_sheet.py</code> 负责分批读取、核对总数。</p>
+      </div>
+    </li>
+    <li>
+      <h4>核实岗位职责</h4>
+      <div class="career-step-copy"><p>用 WebSearch 找到招聘方发布的岗位原文，逐条核对职责、届别和在招状态。留下能支持判断的一句原话，方便以后回查。</p>
+      </div>
+    </li>
+    <li>
+      <h4>整理投递入口</h4>
+      <div class="career-step-copy"><p><code>clean_links.py</code> 区分岗位直链、邮箱和纯文本。只有招聘首页时，保留现有入口和核查备注，岗位直链留待补充。</p>
+      </div>
+    </li>
+    <li>
+      <h4>交付本轮清单</h4>
+      <div class="career-step-copy"><p>先和飞书台账里的已投记录比对，再由 <code>send_to_feishu.py</code> 通过招聘助手发送报告。</p>
+        <p class="career-step-note">下载版优先按招聘方和岗位编号去重，缺编号时合用标题与清洗后的网址。保留较新记录，滤去已投、已见、已关闭或过期的岗位，收到发送回执后再记为已推送。</p>
+      </div>
+    </li>
+  </ol>
+</article>
+<article id="mail">
+  <header><h3>把招聘邮件变成待办</h3><code lang="en">netease-mail-recruit-scan</code></header>
+  <p class="career-lead">笔试邀请和招聘简报里都可能有「测评」两个字。我关心的是，这封信有没有请我在某一天前做一件事。</p>
+  <figure class="career-route">
+    <img src="assets/career-workflow/mail.svg" width="880" height="170" loading="lazy" decoding="async" alt="资料依次流经邮件原文、本人通知、待办记录、飞书台账">
+  </figure>
+  <ol class="career-steps" role="list">
+    <li>
+      <h4>补齐扫描时段</h4>
+      <div class="career-step-copy"><p>从上次扫描的日期接着往下查。<code>scan.py</code> 通过 IMAP 读取这段时间的邮件，跨日漏扫的部分一起补上。</p>
+      </div>
+    </li>
+    <li>
+      <h4>识别本人通知</h4>
+      <div class="career-step-copy"><p><code>rules.py</code> 在本地匹配中文标题，结合正文识别发给本人的笔试、测评或面试邀请。只有岗位关键词的群发宣传在这里排除。</p>
+      </div>
+    </li>
+    <li>
+      <h4>提取事项和期限</h4>
+      <div class="career-step-copy"><p>从正文摘出要做的事、截止时间和通知原句。<code>build_dataset.py</code> 将同一事项的多封提醒合并成一条待办。</p>
+      </div>
+    </li>
+    <li>
+      <h4>同步到飞书</h4>
+      <div class="career-step-copy"><p><code>sync_to_base.py</code> 用飞书 CLI 增量写表。相同通知再次到达时，只更新通知字段，手填的状态和备注会保留。</p>
+        <p class="career-step-note">批次还没对上，也可以先收到提醒。要更新哪一条申请，留到<a href="#applications">投递状态核对</a>时确认。</p>
+      </div>
+    </li>
+  </ol>
+</article>
+<article id="applications">
+  <header><h3>分清一次申请的真正进度</h3><code lang="en">campus-apply-status-check</code></header>
+  <p class="career-lead">同一家招聘方可能有几次申请。更新状态之前，我要先知道这条证据说的是哪一个岗位、哪一轮投递。</p>
+  <figure class="career-route">
+    <img src="assets/career-workflow/apply.svg" width="880" height="170" loading="lazy" decoding="async" alt="资料依次流经已投清单、进度证据、匹配申请、核对结果">
+  </figure>
+  <ol class="career-steps" role="list">
+    <li>
+      <h4>取出已投记录</h4>
+      <div class="career-step-copy"><p><code>build_targets.py</code> 通过飞书 CLI 取出已投清单及手填状态，逐条确定本轮要核查的申请。</p>
+      </div>
+    </li>
+    <li>
+      <h4>读懂通知原句</h4>
+      <div class="career-step-copy"><p><code>scan_rejections.py</code> 先读纯文本，缺少纯文本时回读 HTML。我曾把录用通知手续里的「以免审核不通过」误判成拒信，后来把标题、正文和条款所指的对象一起核对。</p>
+      </div>
+    </li>
+    <li>
+      <h4>对上岗位和批次</h4>
+      <div class="career-step-copy"><p>用 BrowserSkill 扩展及 <code>bsk</code> 查看本人已登录的申请进度页，再和邮件、岗位及时间比对。公开职位下架只能说明招聘入口有变化。</p>
+      </div>
+    </li>
+    <li>
+      <h4>留下核对结果</h4>
+      <div class="career-step-copy"><p>证据明确时，留下原句、来源与日期，提出状态变更。个人进度页缺失、申请对不上或同一轮消息相互冲突时，保留证据，列为待核。</p>
+      </div>
+    </li>
+  </ol>
+</article>
+<article id="recap">
+  <header><h3>让每道原问都找得到出处</h3><code lang="en">interview-qa-from-feishu-drive</code></header>
+  <p class="career-lead">面试结束后，我想找回当时的原问，也想知道对方接着追问了什么。整理题本从保住这两样开始。</p>
+  <figure class="career-route">
+    <img src="assets/career-workflow/recap.svg" width="880" height="170" loading="lazy" decoding="async" alt="资料依次流经材料档案、增量笔记、原问追问、分类题本">
+  </figure>
+  <ol class="career-steps" role="list">
+    <li>
+      <h4>约定收录范围</h4>
+      <div class="career-step-copy"><p>首次引导时，用档案模板记下材料目录、收题口径、可引用的本人经历和题库位置。后续整理沿用同一份档案。</p>
+      </div>
+    </li>
+    <li>
+      <h4>找出新增内容</h4>
+      <div class="career-step-copy"><p><code>check_new_docs.py</code> 用飞书 CLI 对比云盘目录。遇到续写过的旧笔记，再和上次原文逐段比对。用 XML 读取文档，保留标题和问答顺序。</p>
+      </div>
+    </li>
+    <li>
+      <h4>保留原问和追问</h4>
+      <div class="career-step-copy"><p>先辨认谁在问，剔除自我介绍和候选人反问。相似问题归在一起，原问、轮次和追问仍然保留，自备题另行标记。</p>
+      </div>
+    </li>
+    <li>
+      <h4>写回并核对题号</h4>
+      <div class="career-step-copy"><p>参考回答只用已核实的本人经历，记不清的数值留待补全。写入后重新读取目录和解答，题号与来源都能对上，再更新收录档案。</p>
+      </div>
+    </li>
+  </ol>
+</article>
+<p class="career-scope">下方三个下载包分别用于岗位筛选、状态核查和复盘卡整理，均可离线运行。邮件扫描和飞书同步属于我日常使用的工作流。</p>
+</section>
+
 <section class="d-section career-resources" id="resources"><h2>我的面试题本</h2>
 <p>我把面试里的追问和准备时记下的问题编在一起。这里保留原题号，按项目、技术、产品和个人经历等主题翻阅。</p>
 <p class="portfolio-hint" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>

@@ -1,34 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="337" viewBox="0 0 1080 337" role="img" aria-labelledby="title desc"><title id="title">从一封通知提取一件待办</title><desc id="desc">按补扫时间窗读取邮件，筛选写给本人的笔面试邀请，去重后增量同步，保留手填状态。</desc><defs>
-<marker id="arr" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#4d6159"/></marker>
-<marker id="green" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#2e6959"/></marker>
-<marker id="red" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#99462d"/></marker>
-<marker id="blue" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#365c80"/></marker>
-</defs>
-<rect width="1080" height="337" fill="#fffefa"/>
-<text x="30" y="48" text-anchor="start" fill="#23372f" font-size="27" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">从一封通知提取一件待办</text>
-<rect x="28" y="115" width="190" height="76" rx="8" fill="#eaf1f8" stroke="#4d6159" stroke-width="1.4"/>
-<text x="123.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">补齐上次扫描后的日期</text>
-<text x="123.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">IMAP 读邮件</text>
-<path d="M218 153 H263" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="263" y="115" width="208" height="76" rx="8" fill="#eaf2ec" stroke="#4d6159" stroke-width="1.4"/>
-<text x="367.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">解析标题和正文</text>
-<text x="367.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">筛出发给本人的通知</text>
-<path d="M471 153 H520" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="520" y="115" width="218" height="76" rx="8" fill="#fbf0d9" stroke="#4d6159" stroke-width="1.4"/>
-<text x="629.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">提取事项与截止时间</text>
-<text x="629.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">合并重复记录</text>
-<path d="M738 153 H793" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="793" y="115" width="257" height="76" rx="8" fill="#f3eef7" stroke="#4d6159" stroke-width="1.4"/>
-<text x="921.5" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">飞书多维表格</text>
-<text x="921.5" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">待办、来源与手填进度</text>
-<path d="M367.0 109 V88 H484" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
-<text x="494" y="93" text-anchor="start" fill="#2e6959" font-size="16" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">中文主题在本地匹配，跨日漏扫用时间窗补齐</text>
-<path d="M367.0 191 V217 H265 V239" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 6"/>
-<rect x="29" y="241" width="512" height="73" rx="6" fill="#f4f5ef" stroke="#c5cec3" stroke-width="1.4"/>
-<text x="46" y="269" text-anchor="start" fill="#2e6959" font-size="17" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">招聘简报或群发宣传</text>
-<text x="46" y="295" text-anchor="start" fill="#52665d" font-size="15" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">只出现岗位关键词，仍不足以生成本人待办。</text>
-<path d="M921.5 191 V217 H815 V239" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 6"/>
-<rect x="560" y="241" width="512" height="73" rx="6" fill="#f4f5ef" stroke="#c5cec3" stroke-width="1.4"/>
-<text x="577" y="269" text-anchor="start" fill="#2e6959" font-size="17" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">同一通知再次到达</text>
-<text x="577" y="295" text-anchor="start" fill="#52665d" font-size="15" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">更新脚本维护字段，保留手填状态和备注。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="170" viewBox="0 0 440 85" role="img" aria-labelledby="title description">
+  <title id="title">把招聘邮件变成待办的资料流转</title>
+  <desc id="description">邮件原文 → 本人通知 → 待办记录 → 飞书台账</desc>
+  <rect width="440" height="85" rx="3" fill="#fffdf7"/>
+  <g fill="none" stroke="#a6b3a2" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M85 28h49m-5-4 5 4-5 4"/>
+    <path d="M195 28h49m-5-4 5 4-5 4"/>
+    <path d="M305 28h49m-5-4 5 4-5 4"/>
+  </g>
+  <g transform="translate(40,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="27" height="19" rx="2"/><path d="m4 9 12 9 12-9M4 24l7-6m17 6-7-6"/></g>
+  <text x="55" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">邮件原文</text>
+  <g transform="translate(150,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2"/><circle cx="11" cy="13" r="3"/><path d="M6.5 21c.8-4 8.2-4 9 0m2-4 3 3 5-6"/></g>
+  <text x="165" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">本人通知</text>
+  <g transform="translate(260,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6v23h21V6h-5"/><rect x="11" y="3" width="10" height="6" rx="1.5"/><path d="m11 17 3 3 7-8m-10 12h11"/></g>
+  <text x="275" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">待办记录</text>
+  <g transform="translate(370,12)" fill="none" stroke="#964f35" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="28" height="22" rx="2"/><path d="M2 12h28M11 12v15m10-15v15m-15-11h2m6 3h4m5 4h4"/></g>
+  <text x="385" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">飞书台账</text>
 </svg>

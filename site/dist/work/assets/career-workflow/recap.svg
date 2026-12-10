@@ -1,34 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="337" viewBox="0 0 1080 337" role="img" aria-labelledby="title desc"><title id="title">从面试笔记整理出可以追溯的题</title><desc id="desc">按照收录档案核查新增与修订，保留原问、轮次与追问，写回后比对目录及编号。</desc><defs>
-<marker id="arr" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#4d6159"/></marker>
-<marker id="green" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#2e6959"/></marker>
-<marker id="red" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#99462d"/></marker>
-<marker id="blue" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7.3" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#365c80"/></marker>
-</defs>
-<rect width="1080" height="337" fill="#fffefa"/>
-<text x="30" y="48" text-anchor="start" fill="#23372f" font-size="27" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">从面试笔记整理出可以追溯的题</text>
-<rect x="28" y="115" width="190" height="76" rx="8" fill="#eaf1f8" stroke="#4d6159" stroke-width="1.4"/>
-<text x="123.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">收录档案</text>
-<text x="123.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">材料范围、经历、题库</text>
-<path d="M218 153 H263" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="263" y="115" width="208" height="76" rx="8" fill="#eaf2ec" stroke="#4d6159" stroke-width="1.4"/>
-<text x="367.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">云盘清单与原文差异</text>
-<text x="367.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">查新增，也查旧稿改动</text>
-<path d="M471 153 H520" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="520" y="115" width="218" height="76" rx="8" fill="#fbf0d9" stroke="#4d6159" stroke-width="1.4"/>
-<text x="629.0" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">抽取原问、归并追问</text>
-<text x="629.0" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">用本人材料写回答</text>
-<path d="M738 153 H793" fill="none" stroke="#4d6159" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
-<rect x="793" y="115" width="257" height="76" rx="8" fill="#f3eef7" stroke="#4d6159" stroke-width="1.4"/>
-<text x="921.5" y="147.24" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">写回并重新读取</text>
-<text x="921.5" y="171.0" text-anchor="middle" fill="#23372f" font-size="18" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">核对题号、答案和来源</text>
-<path d="M367.0 109 V88 H484" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
-<text x="494" y="93" text-anchor="start" fill="#2e6959" font-size="16" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">飞书 CLI 读取文件夹和文档，XML 保留标题层级</text>
-<path d="M367.0 191 V217 H265 V239" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 6"/>
-<rect x="29" y="241" width="512" height="73" rx="6" fill="#f4f5ef" stroke="#c5cec3" stroke-width="1.4"/>
-<text x="46" y="269" text-anchor="start" fill="#2e6959" font-size="17" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">文件仍在，但笔记被续写</text>
-<text x="46" y="295" text-anchor="start" fill="#52665d" font-size="15" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">比对上次原文和本次内容，只纳入新增问题。</text>
-<path d="M921.5 191 V217 H815 V239" fill="none" stroke="#2e6959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 6"/>
-<rect x="560" y="241" width="512" height="73" rx="6" fill="#f4f5ef" stroke="#c5cec3" stroke-width="1.4"/>
-<text x="577" y="269" text-anchor="start" fill="#2e6959" font-size="17" font-weight="700" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">确认落库</text>
-<text x="577" y="295" text-anchor="start" fill="#52665d" font-size="15" font-weight="400" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">目录题号与解答对应后，再更新收录档案。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="170" viewBox="0 0 440 85" role="img" aria-labelledby="title description">
+  <title id="title">让每道原问都找得到出处的资料流转</title>
+  <desc id="description">材料档案 → 增量笔记 → 原问追问 → 分类题本</desc>
+  <rect width="440" height="85" rx="3" fill="#fffdf7"/>
+  <g fill="none" stroke="#a6b3a2" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M85 28h49m-5-4 5 4-5 4"/>
+    <path d="M195 28h49m-5-4 5 4-5 4"/>
+    <path d="M305 28h49m-5-4 5 4-5 4"/>
+  </g>
+  <g transform="translate(40,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6h10l3 4h13v17H3V9Zm0 4h26"/></g>
+  <text x="55" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">材料档案</text>
+  <g transform="translate(150,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h18v22H4zM8 12h9m-9 5h7M22 9l4-3 3 3-4 4m-7 4 7-7 3 3-7 7-5 2z"/></g>
+  <text x="165" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">增量笔记</text>
+  <g transform="translate(260,12)" fill="none" stroke="#466151" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h21v14H12l-6 5v-5H3zm11 18h9l5 4v-4h2V11h-3M8 10h11m-11 4h7"/></g>
+  <text x="275" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">原问追问</text>
+  <g transform="translate(370,12)" fill="none" stroke="#964f35" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6c5-2 10-.8 13.5 2.3C20 5.2 25 4.4 29.5 6v20c-5-1.3-9-.5-13.5 2-4.5-2.5-9-3.3-13.5-2zM16 8.3V28M6 11c2.4-.4 4.1-.1 6 1m8-.1c2-1.1 3.7-1.4 6-1"/></g>
+  <text x="385" y="67" text-anchor="middle" font-family="Georgia, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="21" fill="#2b3d32">分类题本</text>
 </svg>

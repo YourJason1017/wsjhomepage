@@ -6,9 +6,6 @@
 .career-path li { min-width: 0; }
 .career-path a { color: var(--d-ink); font-size: 1.1rem; font-weight: 650; text-underline-offset: .22em; }
 .career-path span { display: block; color: var(--d-muted); margin-top: .3rem; }
-.career-story > div { min-width: 0; }
-.career-case .skill-name { color: var(--d-muted); overflow-wrap: anywhere; font-size: .95rem; margin: -.65rem 0 1rem; }
-.career-case .career-story h3 { margin-top: 1.2rem; }
 .career-case .downloads a { color: var(--d-accent); text-underline-offset: .22em; }
 .career-case code { overflow-wrap: anywhere; }
 .career-case .question-paper { padding: clamp(1.1rem,4vw,3.6rem); background: #fffdf7; box-sizing: border-box; line-height: 1.8; user-select: text; }
@@ -22,21 +19,81 @@
   .career-case .downloads { gap: .7rem; }
   .career-case .question-paper { padding: 1rem .8rem; }
 }
-.career-atlas { display: block; }
-.career-atlas article { padding-block: 1.2rem 1.5rem; }
-.career-atlas article header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
-.career-atlas article h3 { margin: 0; font-size: clamp(1.28rem, 2.6vw, 1.8rem); }
-.career-atlas article header code { font-size: .86rem; overflow-wrap: anywhere; color: #53685f; }
-.career-atlas article p, .career-atlas .career-scope { margin-block: .6rem 1rem; text-align: justify; }
-.career-atlas figure { margin: .9rem auto; max-width: 64rem; }
-.career-atlas figure img { display: block; width: 100%; height: auto; border: 1px solid #c9d2c5; border-radius: 4px; }
-.career-atlas dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 2rem; margin: .8rem 0; }
-.career-atlas dt { font-weight: 600; color: #345747; }
-.career-atlas dd { margin: .3rem 0 0; line-height: 1.75; overflow-wrap: anywhere; }
-@media (max-width: 650px) { .career-atlas dl { grid-template-columns: 1fr; } }
-
-.career-atlas article[id] { scroll-margin-top: 5rem; }
-.career-atlas .career-note { border-inline-start: 2px solid #b3c5ae; padding-inline-start: .9rem; margin: 1rem 0 .2rem; }
-.career-atlas .career-note h4 { margin: 0; font-size: 1.02rem; color: #355345; }
-.career-atlas .career-note p { margin: .25rem 0; }
-@media (min-width: 721px) and (max-width: 910px) { .career-path { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.career-atlas article {
+  padding-block: clamp(2rem, 3.2vw, 2.8rem);
+  scroll-margin-top: 0;
+}
+.career-atlas article + article { border-top: 1px solid var(--d-rule); }
+.career-atlas article header { display: grid; gap: .24rem; }
+#main #skill-atlas article header h3 {
+  margin: 0;
+  color: var(--d-ink);
+  font-size: clamp(1.35rem, 1.04rem + 1vw, 1.8rem);
+  line-height: 1.4;
+}
+.career-atlas article header code {
+  color: var(--d-muted);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.career-atlas .career-lead { margin: .85rem 0 0; }
+.career-atlas .career-route {
+  margin: clamp(1.2rem, 2.6vw, 2rem) auto;
+  width: min(100%, 34rem);
+}
+.career-route img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+}
+.career-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: career-stage;
+}
+.career-steps > li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(9.5rem, 19%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .3rem clamp(.75rem, 1.7vw, 1.35rem);
+  padding: .9rem 0;
+  counter-increment: career-stage;
+}
+.career-steps > li::before {
+  content: counter(career-stage, decimal-leading-zero);
+  grid-column: 1;
+  color: #99593f;
+  font-size: .98rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.career-steps h4 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  font-weight: 630;
+  color: #2c4c3c;
+}
+.career-step-copy { grid-column: 3; min-width: 0; }
+.career-step-copy p { margin: 0; }
+.career-step-copy p + p { margin-top: .42rem; }
+.career-step-copy .career-step-note { color: #535e52; }
+.career-step-copy code { font-size: .93em; overflow-wrap: anywhere; }
+.career-step-copy a { color: var(--d-accent); text-underline-offset: .18em; }
+.career-atlas .career-scope { margin: .5rem 0 0; color: var(--d-muted); }
+@media (min-width: 721px) and (max-width: 910px) {
+  .career-path { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .career-steps > li {
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+    column-gap: .55rem;
+    padding: .8rem 0;
+  }
+  .career-step-copy { grid-column: 2; }
+  .career-atlas article { padding-block: 1.8rem; }
+}
