@@ -1,14 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双模型协作工作台 · 吴世杰</title><meta name="description" content="了解我如何为 Antigravity 与 Codex 设计提示词、独立提案、任务交接与证据复核。"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../channel-type.css"><link rel="stylesheet" href="research-desk.css"><link rel="stylesheet" href="collaboration-console.css"><script src="../site.js" defer></script><script src="collaboration-console.js" defer></script><link rel="stylesheet" href="../image-view.css"><script defer src="../image-view.js"></script><link rel="icon" type="image/png" href="../assets/channel/jw-mark.png"><link rel="stylesheet" href="../reading-layout.css"><link rel="stylesheet" href="../folio.css"><script defer src="../folio.js"></script></head><body><a class="desk-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works" aria-current="page">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html">音乐现场</a><a href="../life.html">生活手记</a><a href="../index.html#screening-room">天秤放映室</a><a href="../about.html">关于我</a></nav></div></header><main class="desk-page" id="main">
-<div class="desk-hero"><a href="../index.html#works">全部作品</a><h1>双模型协作工作台</h1><p>我常要面对同一份材料的两种解释。我希望两个助手各自做出判断，意见不同时，再拿出能区分两种解释的证据。我把这套约定写进了 Antigravity 和 Codex。每个任务都记着谁来执行、谁来复核，以及下一次从哪一步继续。</p></div>
-<nav class="desk-nav" aria-label="工作台目录"><a href="#roles">分工与交接</a><a href="#bridge">两端怎样打通</a><a href="#binding">怎样绑定对话</a><a href="#console">协作控制台</a><a href="#prompts">我写的提示词</a><a href="#files">关键文件</a><a href="#audit">遇到的问题</a><a href="#applications">用到其他工作里</a></nav>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双模型科研工作台 · 吴世杰</title><meta name="description" content="Gemini 4 Neon 和 GPT-6.3 Astra 怎样从同一份简报各自提案，按任务绑定会话，从原始材料复核证据，再在独立目录验收。"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../channel-type.css"><link rel="stylesheet" href="research-desk.css"><link rel="stylesheet" href="collaboration-console.css"><script src="../site.js" defer></script><script src="collaboration-console.js" defer></script><link rel="stylesheet" href="../image-view.css"><script defer src="../image-view.js"></script><link rel="icon" type="image/png" href="../assets/channel/jw-mark.png"><link rel="stylesheet" href="../reading-layout.css"><link rel="stylesheet" href="../folio.css"><script defer src="../folio.js"></script></head><body><a class="desk-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works" aria-current="page">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html">音乐现场</a><a href="../life.html">生活手记</a><a href="../index.html#screening-room">天秤放映室</a><a href="../about.html">关于我</a></nav></div></header><main class="desk-page" id="main">
+<div class="desk-hero"><a href="../index.html#works">全部作品</a><h1>双模型科研工作台</h1><p>我常把同一个问题交给两个助手。最有用的时刻，是它们给了我两个不同的解释，还能说清做哪一次检查就能分出高下。现在我在 Antigravity 里用 <strong>Gemini 4 Neon</strong> 主持讨论，在 Codex 里让 <strong>GPT-6.3 Astra</strong> 独立提案、写代码、查证据。这三件事分给不同的对话。</p></div>
+<nav class="desk-nav" aria-label="工作台目录"><a href="#roles">两种模型的分工</a><a href="#bridge">两端怎样打通</a><a href="#binding">怎样绑定对话</a><a href="#console">协作控制台</a><a href="#recovery">中断与恢复</a><a href="#prompts">我写的提示词</a><a href="#files">关键文件</a><a href="#audit">遇到的问题</a><a href="#applications">用到其他工作里</a></nav>
 
-<section id="roles"><span id="why"></span><h2>一份简报，两份独立判断</h2><figure class="desk-figure desk-flow"><button type="button" class="desk-zoom" aria-haspopup="dialog" aria-label="放大查看双模型协作流程原图，分别标出人、主控、提案、执行与独立审核之间的交接和退回路径。"><img src="../assets/research-desk/swimlanes.svg" width="1224" height="1128" alt="双模型协作流程原图，分别标出人、主控、提案、执行与独立审核之间的交接和退回路径。"></button><figcaption>两个助手独立提案，汇合后分工执行，审核意见沿原会话返回。</figcaption></figure>
-<ol class="desk-stages">
-<li><strong>我把问题交给 Antigravity。</strong><p>我在主聊提出问题，告诉它手里有哪些材料、希望拿到什么、允许改到哪里。主控整理成一份共同简报。简单查一条原文就直接查。需要在几种解释或办法里作取舍，才让两边独立出案。</p></li>
-<li><strong>两边各自交稿，再一起看分歧。</strong><p>Gemini 写主案 A 并封存。Codex 的提案会话只拿到同一份简报和获准的原始材料。每份方案都要写首选、关键假设、最有力的反例和一次成本最低的检验。两稿齐备后，主控说明采用了哪一项、舍弃了哪一项，剩下的分歧由哪份材料来判。</p></li>
-<li><strong>定案以后，交给合适的执行者。</strong><p>材料分析和成稿由主笔完成。要改代码时，主控把修改清单、候选副本和验收条件交给指定的 Codex 会话。需要看真实界面时，再由桌面执行者带回截图、出处和观察结果。</p></li>
-<li><strong>交付前，再请一个会话查原件。</strong><p>审核者拿到定案和原始材料，亲自检验一项可能改变结论的证据。实现出错就回到原编码会话，论证欠缺就回到主笔。关键假设被反例推翻，就重新比较方案。最后回到发起任务的主聊，给出结论、依据和仍然未知的部分。</p></li>
-</ol></section>
+<section id="roles"><span id="why"></span>
+<h2>从同一个问题出发</h2>
+<div class="desk-story">
+<figure class="desk-figure desk-flow"><button type="button" class="desk-zoom" aria-haspopup="dialog" aria-label="查看双模型科研工作流全图"><img src="../assets/research-desk/swimlanes.svg" width="1224" height="1546" alt="双模型科研工作流。研究者定案，Neon 统筹，Astra 分会话提案、执行和复核。下半部分标出正式采纳、额度受限和项目归档的路径。"></button><figcaption>双模型科研工作流 · 2026 年 12 月</figcaption></figure>
+<ol class="desk-script">
+<li data-zone="0 340"><h3>先各写一份，再看彼此怎么想</h3><p>我在原对话用 <code>/research-flow</code> 说清问题、材料范围和验收条件。Neon 用 <code>high</code> 写完 A 案并封存。另一边，Astra 用 <code>xhigh</code> 在新对话写 B 案，只读共同简报和原始材料。交齐前我只看谁交了稿，日志里也不放正文。</p><p>两份方案都得回答同一个追问。什么证据一出现，你就会改主意？Neon 整理分歧，提出代价最小的检验，我来决定先做哪一个。</p></li>
+<li data-zone="327 638"><h3>写分析、写代码、看界面，分开交代</h3><p>读文献、审推导和写分析稿交给 Neon。涉及改代码，我先指定项目和对话，再让 Astra 在候选副本里实现、自测。编码默认用 <code>max</code>，也可以指定 <code>xhigh</code> 或 <code>ultra</code>。同一轮返修回到这条对话。</p><p>需要从桌面或浏览器核对实际操作时，专门的 Codex 桌面对话用 Astra 的 <code>high</code> 档，带回截图、文件和出处。</p></li>
+<li data-zone="640 962"><h3>让复核的人重新算一次</h3><p>我另开一条 Astra <code>xhigh</code> 对话，只给它定案、原件和待查的成果。它先从原文找到关键一句，或按原始记录重算一个数，再对照交付。这样，漏掉一个分母、读错一列，都有机会被发现。</p><p>复核可以给出通过、退回、证据不足三种判断。改稿归主笔，改代码归原执行者，复验回原审核对话。假设本身站不住时，再让 Neon 重看两个方案。</p></li>
+<li data-zone="969 1138"><h3>哪一份能成为默认版本？</h3><p>复核通过后，还要看我授权的是试验还是替换默认。允许替换时，工作台查本轮账本，逐项核对定案、候选文件和证据的内容摘要，防止把上一轮的通过记录用到这一轮。</p><p>随后在空目录里，用原版中没改的文件和本次改动重新组装，跑一遍平时真正会用的最短命令。退出状态、整行输出和版本都吻合，再备份和切换。漏了依赖，就保留原版。</p></li>
+<li data-zone="1143 1326"><h3>额度恢复了，先看上次做到哪</h3><p>两端分别记录额度来源、观测和重置时间。还没开工的派单，在等待进程确认额度、材料、会话和版本后可以原档继续。动过文件又失联的，得先查实际改动。我宁愿多核对一次，也不想多跑一轮实验。</p></li>
+<li data-zone="1330 1546"><h3>项目收尾，单独做一次归档</h3><p>归档需要另行指定范围。一个 Astra <code>xhigh</code> 会话盘点目录和依赖，另一个同档会话独立检查清单。哪些文件还被入口引用、哪些要留给旧实验复现、哪些拿不准，分开列给我。完成一次交付，不会顺手清理整个项目。</p></li>
+</ol>
+</div></section>
 
 <section id="bridge"><h2>我在 Antigravity 里交代的事，怎么到 Codex 手里？</h2>
 <p>比如我要改一份交付脚本，可以在 Antigravity 的主聊里说明改哪个项目、在哪条 Codex 对话里做，以及怎样才算改好。我可以留在主聊里继续看结果，也可以点链接去 Codex 看执行经过。两端靠本机的任务记录对上这件事。</p>
@@ -16,27 +22,35 @@
 <li><h3>主聊先登记任务和交付条件</h3><p><code>/research-flow</code> 让主控调用本地入口 <code>research.py</code>，建立任务号，把目标、可读材料和验收条件写入 <code>brief.md</code>。如果我指定了 Codex 项目和对话，主控先复述是新建还是续用。两份提案只读这一轮共同获准的材料。</p></li>
 <li><h3>定案后，编码派单才进入目标会话</h3><p>主控把定案、允许修改的文件和自测要求交给编码执行器。工作流按项目核对目标对话，新会话有自己的标识，续用时按已绑定的标识找到原聊。主聊收到可点击的 Codex 对话链接，实际写入发生在这轮获准的候选副本。</p></li>
 <li><h3>Codex 的交付带回可核对的回执</h3><p>执行器读取运行事件，检查会话标识、结束状态和最后的答复，还会记录自测命令的退出状态。工作流将这份回执关联到任务号、轮次和派单号。这样主控能分清是本轮完成、运行失败，还是超时后仍需核实。</p></li>
-<li><h3>独立复核后，由发起问题的主聊收尾</h3><p>审核者读取定案、候选与原始证据，挑一项可能改变判断的条件复验。需要返修时，意见跟随原执行会话；通过后，主控从本轮交接索引取回最终稿和依据。隔天打开也能追到当时采用的是哪一版。</p></li>
+<li><h3>独立复核后，由发起问题的主聊收尾</h3><p>复核意见带着证据位置回到原执行对话。通过后，主聊收到最终稿、哪些条件下成立、还有什么没查清。隔天点开交接记录，还能找到当时的那份文件。</p></li>
 </ol>
-<p class="desk-desktop-route"><strong>需要亲眼看界面时</strong>，主控另开桌面取证请求，写明操作对象、动作和希望留下的证据。正在服务的 Codex 桌面会话用 <code>/research-desktop</code> 领取，实际操作后交回截图或文件。请求者按任务和会话收件，并校验文件摘要。</p>
+<p class="desk-desktop-route"><strong>需要亲眼看界面时</strong>，主控另开桌面取证请求，写明操作对象、动作和希望留下的证据。我在专用对话开启 <code>/research-desktop 值守</code>。在线时自动接单，开始操作前先登记，完成后把证据发回原对话。离线时请求留在队列。操作中途失联，先确认界面上的动作有没有生效。</p>
 </section>
 
 <section id="binding"><h2>派给哪个项目里的哪段对话？</h2>
 <p>我在 Antigravity 原聊交代任务时，会把项目、动作和对话说在同一句里。比如「在作品集项目新建『页面排版』，把修改和自测放进去」，隔天返修则说「继续作品集项目里的『页面排版』」。前一种说法创建会话，后一种必须命中原来的那一段。</p>
-<ol class="desk-stages"><li><strong>先定项目，再查对话。</strong><p>主控根据显示名或已登记的本机根目录定位项目。已有对话按项目内的确切标题、UUID 或原生链接匹配。两个项目碰巧都有「页面排版」时，以项目归属为准；同一项目里也重名，就从桌面复制所需对话的链接。历史会话只有工作目录时，再核对它与项目根目录的关系。</p></li>
+<ol class="desk-stages"><li><strong>先定项目，再查对话。</strong><p>主控根据显示名或已登记的本机根目录定位项目。已有对话按项目内的确切标题、UUID 或原生链接匹配。两个项目碰巧都有「页面排版」时，以项目归属为准。同一项目里也重名，就从桌面复制所需对话的链接。历史会话只有工作目录时，再核对它与项目根目录的关系。</p></li>
 <li><strong>把分工绑定到任务号。</strong><p>主控先复述新建还是沿用，到编码阶段才回传可点击的 Codex 链接。任务记录保存本轮角色和会话标识。独立提案 B 每轮从新会话出发，返修回原实现会话，复验回原审核会话。只查资料的一轮可以直接由主笔交稿。</p></li>
 <li><strong>中断后核对身份，再接着走。</strong><p>完成回执要能对上任务号、轮次和派单号。原会话被桌面写入锁占用时，主控可从它分出续聊，把接替点和新绑定写回任务。下次返修按更新后的标识定位，读者仍能沿交接记录追到原先的决定。</p></li></ol></section>
-<section id="console"><h2>一个窗口看完这次协作</h2><p>正式交付时，我希望保留独立提案、指定执行会话和复核回执。只想听个意见时，开一场只读会诊就够了。控制台把场景、成员职责和访问范围放在发起端，选中一项工作就能看到该带哪些材料，以及结果该还给谁。</p>
+<section id="console"><h2>把一份任务交到指定的对话</h2><p>试试「联合交付」。选项目和编码对话，比较两份提案，退回一次修改，再看同一位审核者怎样复验。只想听个意见时，选「快速咨询」就可以。这里用示例材料演示，操作只留在这个页面。</p>
 <div class="collab-console" data-console role="region" aria-label="协作控制台交互原型">
-<header class="cc-mast"><div><span class="cc-symbol" aria-hidden="true">⌘</span><strong>协作控制台</strong></div><span>本地交互原型 · 示例会话</span></header>
+<header class="cc-mast"><div><strong>协作控制台</strong></div><span>本地交互原型 · 示例会话</span></header>
 <div class="cc-layout"><aside class="cc-rail"><p>协作场景</p><div class="cc-scenes" aria-label="选择协作场景"><button type="button" data-scene="delivery" aria-pressed="true">联合交付</button><button type="button" data-scene="plan" aria-pressed="false">方案会诊</button><button type="button" data-scene="diff" aria-pressed="false">审阅改动</button><button type="button" data-scene="ask" aria-pressed="false">快速咨询</button></div><div class="cc-crew"><p>本轮成员</p><ul data-crew></ul></div></aside>
 <div class="cc-board"><div class="cc-kicker"><span data-stage>待绑定</span><span data-work-id></span></div><h3 data-title>联合交付</h3><p data-purpose></p>
 <div class="cc-brief"><div><b>带入材料</b><span data-material></span></div><div><b>执行范围</b><span data-scope></span></div></div>
-<details class="cc-proposals" data-proposals><summary>对照共同简报下的两份方案</summary><dl><div><dt>主案 A · Antigravity</dt><dd data-idea-a></dd></div><div><dt>独立提案 B · Codex</dt><dd data-idea-b></dd></div><div><dt>主控定案</dt><dd data-decision></dd></div></dl></details>
+<details class="cc-proposals" data-proposals><summary>对照共同简报下的两份方案</summary><dl><div><dt>主案 A · Neon</dt><dd data-idea-a></dd></div><div><dt>独立提案 B · Astra</dt><dd data-idea-b></dd></div><div><dt>合案后我选了什么</dt><dd data-decision></dd></div></dl></details>
 <form class="cc-bind" data-bind><fieldset><legend data-role>目标会话</legend><div class="cc-fields"><label>所属项目<select name="project"><option value="portfolio">个人作品集</option><option value="research">研究工具</option></select></label><label>绑定方式<select name="mode"><option value="existing">沿用已有对话</option><option value="new">新建对话</option><option value="link">按原生链接定位</option></select></label></div>
-<label data-existing>项目内的对话<select name="existing"></select></label><label data-new hidden>新对话名称<input name="newTitle" type="text" maxlength="52" autocomplete="off"></label><div data-link hidden><label>示例原生链接<input name="targetLink" type="text" autocomplete="off" spellcheck="false" placeholder="codex://threads/…"></label><button class="cc-text" data-fill type="button">填入本项目的示例链接</button></div><p class="cc-error" data-error role="alert"></p></fieldset><button class="cc-primary" type="submit">绑定对话</button></form>
-<div class="cc-receipt" data-trace hidden><h4>交接记录</h4><ol data-timeline></ol><div class="cc-actions"><button type="button" class="cc-primary" data-next></button><button type="button" data-revise hidden>退回原会话</button><button type="button" class="cc-text" data-again>重新选择</button></div></div><span class="cc-live" role="status" data-live></span></div></div></div>
-<div class="cc-design"><h3>为什么把场景和会话分开选？</h3><p><span lang="en">agent-cast</span> 把独立提案、方案复核、委派、审阅改动和临时咨询写成可选场景，成员登记与底层工具分开配置。我把这个思路用在入口上。方案会诊只读简报，审改动要带变更和验收条件，联合交付才需要固定执行者和独立复核。切换场景能直接看到材料与权限随之变化。<a href="https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast" target="_blank" rel="noopener noreferrer">场景定义与成员配置 ↗</a></p></div></section>
+<label data-level>编码档位<select name="effort"><option value="max">max　默认</option><option value="xhigh">xhigh</option><option value="ultra">ultra</option></select></label><label data-existing>项目内的对话<select name="existing"></select></label><label data-new hidden>新对话名称<input name="newTitle" type="text" maxlength="52" autocomplete="off"></label><div data-link hidden><label>示例原生链接<input name="targetLink" type="text" autocomplete="off" spellcheck="false" placeholder="codex://threads/…"></label><button class="cc-text" data-fill type="button">填入本项目的示例链接</button></div><p class="cc-error" data-error role="alert"></p></fieldset><button class="cc-primary" type="submit">绑定对话</button></form>
+<div class="cc-receipt" data-trace hidden><h4>交接记录</h4><ol data-timeline></ol><div class="cc-actions"><button type="button" class="cc-primary" data-next></button><button type="button" data-revise hidden>退回原会话</button><button type="button" data-keep hidden>只保留候选</button><button type="button" class="cc-text" data-again>重新选择</button></div></div><span class="cc-live" role="status" data-live></span></div></div></div>
+<div class="cc-design"><h3>为什么把场景和会话分开选？</h3><p><span lang="en">agent-cast</span> 把独立提案、方案复核、委派、审阅改动和临时咨询写成可选场景，成员登记与底层工具分开配置。我把这个思路用在入口上。方案会诊只读简报，审改动要带变更和验收条件，联合交付才需要固定执行者和独立复核。切换场景能直接看到材料与权限随之变化。<a href="https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast" target="_blank" rel="noopener noreferrer">场景定义与成员配置</a></p></div></section>
+<section id="recovery"><h2>一时没收到回复，要不要再发一次？</h2>
+<p>我碰到过最难判断的一种情况。等了很久，主聊里没收到回执，另一边可能连任务都没领，也可能早已做完，只差最后一张截图。现在我会先查派单号和最后一次动作，按下面四种情况处理。</p>
+<dl class="desk-files desk-examples">
+<div><dt>额度用完，还没动手</dt><dd>查清是哪个模型受限、数据多久前读到的、何时重置。如果工作流还在等待，恢复后再核对原派单、目录、版本和档位，沿用原角色。读数过期时先刷新。</dd></div>
+<div><dt>桌面离线，任务没人领</dt><dd>保留工单。等值守对话上线，按原任务领取。相同编号再次送达，先交回已有状态，避免把同一件事排两次。</dd></div>
+<div><dt>改动做到一半断了</dt><dd>先核对进程、文件差异和界面上留下的结果。动作已生效就补证据，确认未生效再决定重试或取消。已经启动的实验要先查运行记录和检查点。</dd></div>
+<div><dt>在工作目录能跑，换个目录就报错</dt><dd>我会查是不是顺手用了试验目录里的临时配置。按正式交付清单重新组装后，少一个文件就能暴露出来。先退回执行对话，补齐依赖后再验收。若切换中断，按日志回滚。</dd></div>
+</dl></section>
 <section id="prompts"><h2>我怎么写提示词</h2><p>长期分工写进项目规则。每次开题，我只补充这次要解决的问题、能用的材料和交付要求。</p>
 <div class="desk-prompts">
 <article><h3>发起任务时，写清材料和交付物</h3><blockquote>/research-flow 比较这两份材料对同一问题的结论。请各给出一份独立研究方案，再合成一份，核对原文证据，由独立审核者复核后在本聊交付。范围限我提供的材料。</blockquote><p>我让两端读同一份材料，先约好最终要交回什么。</p></article>
@@ -52,6 +66,8 @@
 <div><dt><code>research.py</code><br><code>workflow/engine.py</code></dt><dd><strong>谁记得任务走到哪里？</strong> 前者是主控调用的本地入口。后者负责记录阶段、绑定角色对话、接收派单回执，并按当前状态决定下一步可以做什么。</dd></div>
 <div><dt><code>brief.md</code><br><code>decision.md</code></dt><dd><strong>为什么做，最终选哪条路？</strong> 简报保存给两边的相同问题和输入边界。定案记录合案后的选择、允许的改动与验收条件。执行和审核围绕同一份定案展开。</dd></div>
 <div><dt><code>task.json</code> · <code>handoff.md</code><br><code>results/round-…/</code></dt><dd><strong>从哪里接回上一轮？</strong> 状态文件记阶段和产物，交接索引指向已开放的材料，各轮目录保存提案、执行和审核原稿。要追问一句判断的来历，我可以从索引一路翻回原文。</dd></div>
+<div><dt><code>workflow/proof.py</code><br><code>workflow/ledger.py</code></dt><dd><strong>这次通过的是哪份成果？</strong> 记录审核者自己找到的证据，并把定案、候选、执行和复核的标识与文件摘要逐项对上。</dd></div>
+<div><dt><code>workflow/operations.py</code><br><code>workflow/quota.py</code><br><code>workflow/desktop.py</code></dt><dd><strong>什么时候可以继续？</strong> 三处分别检查版本能否切换、额度和原派单能否恢复、桌面请求是否已经动过手。</dd></div>
 </dl><figure class="desk-figure "><button type="button" class="desk-zoom" aria-haspopup="dialog" aria-label="放大查看Codex 桌面端的工作流设计对话，比较新建对话、续用既有对话与由主控拟名的三种选项。"><img src="../assets/research-desk/desktop-codex-handoff-detail.webp" width="1612" height="714" alt="Codex 桌面端的工作流设计对话，比较新建对话、续用既有对话与由主控拟名的三种选项。"></button><figcaption>Codex 可以新开对话，也可以接着上次的任务往下做。</figcaption></figure></section>
 
 <section id="audit"><span id="desk-run"></span><span id="second-day"></span><h2>搭起来以后，我处理过的几个问题</h2>

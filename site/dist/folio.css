@@ -20,21 +20,18 @@ button.folio-top {
 .field-shelf .folio-top .folio-portrait { background-image:url("assets/channel/acoustic.webp"); background-color:#fce6ac }
 .folio-top .folio-ring {inset:0;width:100%;height:100%}
 .folio-top .folio-up { width:47%;height:47%;right:-8%;bottom:-6%;color:#923e2a;filter:drop-shadow(0 1px 1px #592c183f) }
-.folio-top .folio-spark {width:36%; height:42%;top:-8%;left:-9%;opacity:0}
 .concert-page .folio-top .folio-up {color:#584392}
 @media (prefers-reduced-motion:no-preference) {
- .folio-top .folio-portrait,.folio-top .folio-up,.folio-top .folio-spark { transition:transform .32s cubic-bezier(.2,1.55,.4,1),opacity .2s }
+ .folio-top .folio-portrait,.folio-top .folio-up { transition:transform .32s cubic-bezier(.2,1.55,.4,1),opacity .2s }
  .folio-top:is(:hover,:focus-visible) .folio-portrait { transform:rotate(-9deg) }
  .folio-top:is(:hover,:focus-visible) .folio-up { transform:translateY(-3px) }
- .folio-top .folio-spark { transform:translate(3px,6px) scale(.6) }
- .folio-top:is(:hover,:focus-visible) .folio-spark { opacity:1;transform:rotate(-10deg) }
 }
 .folio-top .folio-track { stroke:#5b423022 }
 .folio-top .folio-ink { stroke-width:1.75; stroke-dasharray:1; stroke-dashoffset:1; stroke-linecap:round }
 .folio-top.is-visible { opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s }
 .folio-top.is-visible:focus-visible { outline:3px solid #9e442c; outline-offset:4px }
 body:has(dialog[open], .site-nav.is-open) .folio-top { visibility:hidden; pointer-events:none; opacity:0; transition:none }
-body :is(.filters button,.album-controls button,.cal-pager button,.cal-year button,.field-copy,.shelf-star,.cal-toggle,.cal-turn,.shelf-reset,.choices button,.draw-button) { overflow:hidden; position:relative }
+body :is(.album-controls button,.cal-pager button,.cal-year button,.field-copy,.shelf-star,.cal-toggle,.cal-turn,.shelf-reset,.choices button,.draw-button) { overflow:hidden; position:relative }
 .folio-drop { position:absolute; border-radius:50%; pointer-events:none; background:currentColor; transform:scale(0); opacity:0 }
 .folio-gloss { pointer-events:none; display:none }
 @media(max-width:620px) { button.folio-top { width:48px; height:48px; right:12px; bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px)) } }

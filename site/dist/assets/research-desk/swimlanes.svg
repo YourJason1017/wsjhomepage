@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="1224" height="1128" viewBox="0 0 1224 1128" role="img" aria-labelledby="chartTitle chartDesc">
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" width="1224" height="1546" viewBox="0 0 1224 1546" role="img" aria-labelledby="chartTitle chartDesc">
 <title id="chartTitle">双模型科研工作流</title>
-<desc id="chartDesc">四条泳道表示研究者、Antigravity 主控、Gemini 与 Codex。Neon 高写 A 并封存后，Astra 极高才依据同一简报独立写 B。Neon 高合并两案。研究分析默认由 Neon 高成稿。主控在指定的 Codex 项目中新建编码对话或沿用指定旧聊，将项目名、对话标题和链接交回原主聊。Astra max 在该对话编码、自测并完成同轮返修。Sol 极高独立复核。项目归档由你单独发起。</desc>
+<desc id="chartDesc">四条泳道为研究者、Antigravity 主控、Gemini 4 和 Codex。Neon 高先封存 A，GPT-6.3 Astra 极高在独立会话写 B。研究者拍板后，研究工作由 Neon 高主笔，代码由指定的 Astra 会话实现并自测，默认 max。在线值守的 Codex 桌面接单并回传证据，离线保留工单，操作中断先核实影响。独立审核先核原材料，再比对交付、复算或验测试，给出可定位证据。正式采纳须有授权，核对本轮账本与摘要，在干净目录独立验证最短命令，通过才切换。额度受限保存进度，额度和上次操作经核实后按原角色恢复。项目归档另行发起。</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L9 5L0 10Z" fill="#98988e"/></marker></defs>
-<style>text{font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;fill:#202522}.head{font-size:25px;font-weight:600}.main{font-size:22px;font-weight:600}.hint{font-size:17px;fill:#565952}.edgeLabel{font-size:16px;fill:#565952}.route{stroke:#98988e;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}.box{fill:#fff;stroke:#c0bdb2;stroke-width:1.6}.userBox{fill:#eaf3ff;stroke:#2872de;stroke-width:2.6}.lane{stroke:#e4e4df;stroke-width:1.2}.bandTitle{font-size:22px;font-weight:600}</style>
-<rect x=".5" y=".5" width="1223" height="1127" fill="#fff" stroke="#d9d9d4"/>
-<path class="lane" d="M240 15V902"/>
-<path class="lane" d="M600 15V902"/>
-<path class="lane" d="M905 15V902"/>
+<style>text{font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#202522}.head{font-size:25px;font-weight:600}.main{font-size:22px;font-weight:600}.hint{font-size:17px;fill:#565952}.edgeLabel{font-size:16px;fill:#565952}.route{stroke:#98988e;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}.box{fill:#fff;stroke:#c0bdb2;stroke-width:1.6}.userBox{fill:#eaf3ff;stroke:#2872de;stroke-width:2.6}.lane{stroke:#e4e4df;stroke-width:1.2}.bandTitle{font-size:22px;font-weight:600}</style>
+<rect x=".5" y=".5" width="1223" height="1545" fill="#fff" stroke="#d9d9d4"/>
+<path class="lane" d="M240 15V959"/>
+<path class="lane" d="M600 15V959"/>
+<path class="lane" d="M905 15V959"/>
 <path class="lane" d="M20 65H1204"/>
 <text x="120" y="45" text-anchor="middle" class="head">你</text>
 <text x="420" y="45" text-anchor="middle" class="head">Antigravity（主控）</text>
 <text x="752" y="45" text-anchor="middle" class="head">Gemini 4</text>
-<text x="1064" y="45" text-anchor="middle" class="head">Codex / GPT-6.2</text>
+<text x="1064" y="45" text-anchor="middle" class="head">Codex / GPT-6.3 Astra</text>
 
 <path d="M210 115H281" class="route" marker-end="url(#arrow)"/>
 <path d="M420 148V175H752V198" class="route" marker-end="url(#arrow)"/>
@@ -25,16 +25,19 @@
 <path d="M752 412V452" class="route" marker-end="url(#arrow)"/>
 <path d="M1064 412V452" class="route" marker-end="url(#arrow)"/>
 <text class="edgeLabel" x="897" y="402" text-anchor="middle">按工作内容</text>
+
 <path d="M752 523V550H1064V523" class="route"/>
-<path d="M900 550V683H936" class="route" marker-end="url(#arrow)"/>
+<path d="M900 550V676H936" class="route" marker-end="url(#arrow)"/>
 <path d="M903 595H936" class="route" marker-end="url(#arrow)" marker-start="url(#arrow)" stroke-dasharray="5 4"/>
-<path d="M938 702H420V733" class="route" marker-end="url(#arrow)"/>
-<text class="edgeLabel" x="721" y="693" text-anchor="middle">退回</text>
-<path d="M555 762H1064V722" class="route" marker-end="url(#arrow)"/>
-<text class="edgeLabel" x="786" y="753" text-anchor="middle">研究主笔修订｜同轮返修沿用编码对话</text>
-<path d="M1189 683H1200V849H558" class="route" marker-end="url(#arrow)"/>
-<text class="edgeLabel" x="856" y="840" text-anchor="middle">通过</text>
-<path d="M283 849H212" class="route" marker-end="url(#arrow)"/>
+<text x="747" y="591" class="edgeLabel" text-anchor="middle">离线留单 · 中断先核实</text>
+<path d="M1064 724V754" class="route" marker-end="url(#arrow)"/>
+<path d="M938 796H558" class="route" marker-end="url(#arrow)"/>
+<text x="754" y="786" class="edgeLabel" text-anchor="middle">退回或证据不足</text>
+<path d="M420 759V708H936" class="route" marker-end="url(#arrow)"/>
+<text x="698" y="699" class="edgeLabel" text-anchor="middle">补齐后回原审核会话</text>
+<path d="M1189 794H1200V918H558" class="route" marker-end="url(#arrow)"/>
+<text x="857" y="909" class="edgeLabel" text-anchor="middle">审核通过</text>
+<path d="M283 918H212" class="route" marker-end="url(#arrow)"/>
 <g><rect x="30" y="89" width="180" height="52" rx="8" class="userBox"/>
 <text class="main" x="120" y="123" text-anchor="middle">提出研究问题</text>
 </g>
@@ -67,25 +70,36 @@
 </g>
 <g><rect x="939" y="454" width="250" height="68" rx="8" class="box"/>
 <text class="main" x="1064" y="484" text-anchor="middle">新建或复用编码对话</text>
-<text class="hint" x="1064" y="509" text-anchor="middle">指定项目 · Astra max 编码自测</text>
+<text class="hint" x="1064" y="509" text-anchor="middle">编码与自测 · 默认 max</text>
 </g>
-<g><rect x="939" y="561" width="250" height="68" rx="8" class="box"/>
-<text class="main" x="1064" y="591" text-anchor="middle">按需操作电脑</text>
-<text class="hint" x="1064" y="616" text-anchor="middle">桌面或浏览器取证</text>
-</g>
-<g><rect x="939" y="649" width="250" height="68" rx="8" class="box"/>
-<text class="main" x="1064" y="679" text-anchor="middle">独立审核</text>
-<text class="hint" x="1064" y="704" text-anchor="middle">Sol · 极高</text>
-</g>
-<g><rect x="285" y="734" width="270" height="56" rx="8" class="box"/>
-<text class="main" x="420" y="770" text-anchor="middle">退回原执行会话</text>
-</g>
-<g><rect x="285" y="819" width="270" height="60" rx="8" class="box"/>
-<text class="main" x="420" y="857" text-anchor="middle">在主聊交付结论</text>
-</g>
-<g><rect x="30" y="823" width="180" height="52" rx="8" class="userBox"/>
-<text class="main" x="120" y="857" text-anchor="middle">查收结果</text>
-</g>
+
+<g><rect x="939" y="561" width="250" height="68" rx="8" class="box"/><text x="1064" y="592" class="main" text-anchor="middle">桌面值守自动接单</text><text x="1064" y="615" class="hint" text-anchor="middle">Astra 高 · 取证回原会话</text></g>
+<g><rect x="939" y="650" width="250" height="73" rx="8" class="box"/><text x="1064" y="683" class="main" text-anchor="middle">独立核对原始材料</text><text x="1064" y="706" class="hint" text-anchor="middle">Astra 极高 · 记录证据位置</text></g>
+<g><rect x="939" y="757" width="250" height="73" rx="8" class="box"/><text x="1064" y="790" class="main" text-anchor="middle">比对交付与证据</text><text x="1064" y="813" class="hint" text-anchor="middle">复算关键结果或核对测试</text></g>
+<g><rect x="285" y="762" width="270" height="68" rx="8" class="box"/><text x="420" y="793" class="main" text-anchor="middle">退回原执行会话</text><text x="420" y="816" class="hint" text-anchor="middle">返修或等待补证</text></g>
+<g><rect x="285" y="887" width="270" height="62" rx="8" class="box"/><text x="420" y="925" class="main" text-anchor="middle">在主聊交付结论</text></g>
+<g><rect x="30" y="892" width="180" height="52" rx="8" class="userBox"/><text x="120" y="925" class="main" text-anchor="middle">查收结果</text></g>
+<rect x="20" y="974" width="1184" height="160" rx="12" fill="#f4f3f0" stroke="#c8c5bb" stroke-width="1.5"/>
+<text x="39" y="1006" class="bandTitle">正式采纳</text>
+<path d="M225 1055H261" class="route" marker-end="url(#arrow)"/>
+<path d="M534 1055H567" class="route" marker-end="url(#arrow)"/>
+<path d="M860 1055H907" class="route" marker-end="url(#arrow)"/>
+<g><rect x="38" y="1024" width="187" height="62" rx="8" class="userBox"/><text x="131" y="1052" class="main" text-anchor="middle">确认采纳授权</text><text x="131" y="1075" class="hint" text-anchor="middle">人工或预先授权</text></g>
+<g><rect x="264" y="1024" width="270" height="62" rx="8" class="box"/><text x="399" y="1052" class="main" text-anchor="middle">核实审核账本</text><text x="399" y="1075" class="hint" text-anchor="middle">匹配任务、轮次和摘要</text></g>
+<g><rect x="570" y="1024" width="290" height="62" rx="8" class="box"/><text x="715" y="1052" class="main" text-anchor="middle">在空目录组装</text><text x="715" y="1075" class="hint" text-anchor="middle">独立验证最短命令</text></g>
+<g><rect x="910" y="1024" width="270" height="62" rx="8" class="box"/><text x="1045" y="1052" class="main" text-anchor="middle">通过后切换</text><text x="1045" y="1075" class="hint" text-anchor="middle">备份原版，保留回滚依据</text></g>
+<text x="613" y="1117" class="hint" text-anchor="middle">账本不符或入口验证失败 → 保留原定版，补证或返修</text>
+<rect x="20" y="1148" width="1184" height="162" rx="12" fill="#f4f3f0" stroke="#c8c5bb" stroke-width="1.5"/>
+<text x="39" y="1180" class="bandTitle">额度受限</text>
+<path d="M225 1229H261" class="route" marker-end="url(#arrow)"/>
+<path d="M534 1229H567" class="route" marker-end="url(#arrow)"/>
+<path d="M860 1229H907" class="route" marker-end="url(#arrow)"/>
+<g><rect x="38" y="1198" width="187" height="62" rx="8" class="box"/><text x="131" y="1226" class="main" text-anchor="middle">保存进度</text><text x="131" y="1249" class="hint" text-anchor="middle">任务、阶段和派单</text></g>
+<g><rect x="264" y="1198" width="270" height="62" rx="8" class="box"/><text x="399" y="1226" class="main" text-anchor="middle">核实本端额度</text><text x="399" y="1249" class="hint" text-anchor="middle">记录来源和观测时间</text></g>
+<g><rect x="570" y="1198" width="290" height="62" rx="8" class="box"/><text x="715" y="1226" class="main" text-anchor="middle">核对上次调用</text><text x="715" y="1249" class="hint" text-anchor="middle">确认作业结果与实际影响</text></g>
+<g><rect x="910" y="1198" width="270" height="62" rx="8" class="box"/><text x="1045" y="1226" class="main" text-anchor="middle">按原角色恢复</text><text x="1045" y="1249" class="hint" text-anchor="middle">保留原模型和档位</text></g>
+<text x="613" y="1293" class="hint" text-anchor="middle">额度仍不足或上次操作待核实 → 保留任务，等待续办</text>
+<g transform="translate(0 418)">
 <rect x="20" y="910" width="1184" height="196" rx="12" fill="#f4f3f0" stroke="#c8c5bb" stroke-width="1.5"/>
 <text class="bandTitle" x="89" y="945" text-anchor="middle">项目归档</text>
 <path d="M210 984H282" class="route" marker-end="url(#arrow)"/>
@@ -101,17 +115,19 @@
 <text class="main" x="420" y="992" text-anchor="middle">明确归档范围</text>
 </g>
 <g><rect x="939" y="953" width="250" height="62" rx="8" class="box"/>
-<text class="main" x="1064" y="980" text-anchor="middle">全项目清理</text>
-<text class="hint" x="1064" y="1005" text-anchor="middle">Sol · 极高</text>
+<text class="main" x="1064" y="980" text-anchor="middle">盘点并清理项目</text>
+<text class="hint" x="1064" y="1005" text-anchor="middle">Astra · 极高</text>
 </g>
 <g><rect x="939" y="1029" width="250" height="62" rx="8" class="box"/>
-<text class="main" x="1064" y="1056" text-anchor="middle">独立审核改动</text>
-<text class="hint" x="1064" y="1081" text-anchor="middle">Sol · 极高</text>
+<text class="main" x="1064" y="1056" text-anchor="middle">另开会话复核</text>
+<text class="hint" x="1064" y="1081" text-anchor="middle">Astra · 极高</text>
 </g>
 <g><rect x="285" y="1035" width="270" height="50" rx="8" class="box"/>
 <text class="main" x="420" y="1068" text-anchor="middle">交付清单与待定项</text>
 </g>
 <g><rect x="30" y="1035" width="180" height="50" rx="8" class="userBox"/>
 <text class="main" x="120" y="1068" text-anchor="middle">查收报告</text>
+</g>
+
 </g>
 </svg>

@@ -48,3 +48,36 @@ html:has(.image-view[open]) { overflow:hidden; scrollbar-gutter:stable }
   @keyframes iv-in { from { opacity:0 } }
 }
 @media print { .image-view { display:none!important } }
+
+/* Contrast stays outside the picture. The loupe tracks the source at native resolution. */
+.image-view .view-loupe {
+  position:absolute;left:0;top:0;z-index:3;pointer-events:none;box-sizing:border-box;border-radius:50%;
+  width:clamp(134px,23vmin,246px);aspect-ratio:1;border:3px solid #fffbef;
+  background-color:#fffdf8;background-repeat:no-repeat;box-shadow:0 0 0 1px #3d362b77,0 9px 28px #211b1244;
+}
+.image-view .view-loupe[hidden] {display:none}
+.image-view button[data-lens] {width:auto;padding:0 .7rem;border-radius:2em;font-size:.93rem;min-height:40px}
+.image-view button[data-lens][aria-pressed=true] {color:#3c302b;background:#fff7e3}
+.image-view .image-view-canvas img {-webkit-touch-callout:none}
+.image-view.with-glass .image-view-canvas img {touch-action:none;cursor:none}
+@media (hover:hover) and (pointer:fine) {
+  .image-view:not(.natural-size,.with-glass) .image-view-canvas img,.image-preview-trigger {
+    cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2730%27%20height=%2730%27%20viewBox=%270%200%2030%2030%27%3E%3Ccircle%20cx=%2713%27%20cy=%2713%27%20r=%279.5%27%20fill=%27%23fffbef%27%20stroke=%27%23523127%27%20stroke-width=%271.6%27/%3E%3Cpath%20d=%27M20%2020L26%2026M9%2013H17M13%209V17%27%20stroke=%27%23873f2d%27%20stroke-linecap=%27round%27%20stroke-width=%272%27/%3E%3C/svg%3E") 13 13,zoom-in
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .image-view .image-view-canvas img:not(.is-panning) {transition:translate .32s cubic-bezier(.22,1.26,.35,1)}
+  .image-view .view-loupe:not([hidden]) {animation:loupe-in .18s ease-out}
+  @keyframes loupe-in {from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+}
+@media(max-width:580px){
+ .image-view-tools span {font-size:.86rem}
+ .image-view button[data-lens] {padding:0 .52em;font-size:.85rem}
+ .image-view button[data-size] {font-size:.86rem;padding:0 .19em}
+}
+@media(max-width:359px){
+ .image-view-tools{gap:2px}
+ .image-view button {height:36px;width:36px;min-width:36px}
+ .image-view button[data-size],.image-view button[data-lens] {font-size:.77rem}
+ .image-view-tools span {font-size:.8rem}
+}

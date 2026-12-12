@@ -262,28 +262,6 @@
     status.textContent = chosen.alt + '，' + (outfit + 1) + ' / ' + figures.length;
   });
 
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const cards = [...document.querySelectorAll('.work-card')];
-  for (const filter of filters) {
-    filter.addEventListener('click',() => {
-      if (filter.getAttribute('aria-pressed') === 'true') return;
-      const start = new Map(cards.filter(card=>!card.hidden).map(card=>[card,card.getBoundingClientRect()]));
-      filters.forEach(item=>item.setAttribute('aria-pressed',String(item===filter)));
-      cards.forEach(card=>{card.hidden=filter.dataset.filter!=='全部' && filter.dataset.filter!==card.dataset.category;});
-      if (!reducedMotion.matches) {
-        const visible = cards.filter(card=>!card.hidden);
-        for (const card of cards) card.getAnimations().forEach(a=>a.cancel());
-        const end = visible.map(card=>card.getBoundingClientRect());
-        visible.forEach((card,i)=>{
-          const from = start.get(card);
-          const translate = from ? 'translate('+(from.left-end[i].left)+'px,'+(from.top-end[i].top)+'px)' : 'translateY(14px) scale(.97)';
-          card.animate([{transform:translate,opacity:from?1:0},{transform:'none',opacity:1}],
-            {duration:410,easing:'cubic-bezier(.18,.8,.25,1)',delay:from?0:i*32,fill:'backwards'});
-        });
-      }
-      byId('filter-status').textContent = filter.dataset.filter+'，显示 '+cards.filter(card=>!card.hidden).length+' 件作品。';
-    });
-  }
   const stage = byId('screening-room').querySelector('.room-stage');
   stage.addEventListener('pointermove',e=>{
     if (reducedMotion.matches || e.pointerType !== 'mouse') return;
@@ -291,4 +269,34 @@
     stage.style.setProperty('--lamp-x', (e.clientX-rect.left)+'px');
     stage.style.setProperty('--lamp-y', (e.clientY-rect.top)+'px');
   });
+
+  // Let the three words follow the pointer without breaking letter spacing.
+  const line = byId('home-title');
+  const words = Array.from(line.children);
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  let last = -1;
+  function wave(i) {
+    if(reducedMotion.matches||!line.animate)return;
+    words.forEach((word,k)=>{
+      word.getAnimations().forEach(a=>a.cancel());
+      const distance=Math.abs(k-i);
+      const bob=distance===0?-5:-2.2;
+      word.animate([
+        {transform:'none'},
+        {transform:'translateY('+bob+'%) rotate('+(k===2?1.15:-.68)+'deg)',offset:.36},
+        {transform:'translateY(1%) rotate(-.1deg)',offset:.76},
+        {transform:'none'}
+      ],{duration:535,delay:distance*68,easing:'ease-out'});
+    });
+  }
+  line.addEventListener('pointermove',e=>{
+    if(!fine.matches || e.pointerType!=='mouse')return;
+    const i=words.indexOf(e.target);
+    if(i>=0 && i!==last){last=i;wave(i);}
+  });
+  line.addEventListener('pointerleave',()=>{last=-1;});
+  byId('outfit-button').addEventListener('click',()=>wave(2));
+  const theatre = byId('screening-room');
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(([entry])=>theatre.classList.toggle('projecting',entry.isIntersecting)).observe(theatre);
 })();

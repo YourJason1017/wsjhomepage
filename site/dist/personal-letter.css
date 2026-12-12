@@ -37,3 +37,51 @@
 @media (max-width: 560px) {
   .about-hero .about-portrait { width: min(85%,310px); aspect-ratio: 1.24; }
 }
+
+/* Three prints sharing a single, transparent original. */
+#personality {text-align:center;position:relative;margin:clamp(36px,4.2vw,72px) auto clamp(56px,8.5vw,124px);scroll-margin-top:24px}
+#personality header p,#personality .who-stories p {font-size:clamp(1rem,1.33vw,1.15rem);line-height:1.95}
+#personality header p {margin:1.15em auto 0;text-wrap:pretty}
+#main #personality header p {text-align:center;text-align-last:center;text-wrap:balance}
+#personality .who-choices {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,2.3vw,35px);max-width:760px;position:relative;isolation:isolate;margin:clamp(6px,1vw,20px) auto 0}
+#who-t1 {--ink:#983e26;--spot:#f1bb84;--piece:0%}
+#who-t2 {--ink:#336451;--spot:#accaaa;--piece:50%}
+#who-t3 {--ink:#375984;--spot:#afccdf;--piece:100%}
+#personality [role=tab] {position:relative;isolation:isolate;color:#554e43;background:none;border:0;padding:0 0 12px;cursor:pointer;display:grid;justify-items:center;width:100%;font:inherit;font-size:clamp(1rem,1.48vw,1.2rem);line-height:1.55}
+#personality [role=tab][aria-selected=true] {color:var(--ink);font-weight:750}
+#personality .who-print {width:min(85%,158px);aspect-ratio:1/2;position:relative;transform-origin:50% 80%;background:url("assets/channel/personality.png") var(--piece) center / 300% 100% no-repeat;transform:scale(.9);display:block}
+#personality [role=tab]::before {content:'';position:absolute;z-index:-1;width:min(92%,218px);aspect-ratio:1;top:43%;left:50%;border-radius:55% 45% 41% 59% / 51% 53% 47% 49%;background:radial-gradient(ellipse at 56% 25%,color-mix(in srgb,var(--spot) 38%,transparent), color-mix(in srgb,var(--spot) 65%,transparent));opacity:0;transform:translate(-50%,-50%) scale(.72)}
+#personality [role=tab][aria-selected=true]::before {opacity:1;transform:translate(-50%,-50%) scale(1)}
+#personality [role=tab][aria-selected=true] .who-print {transform:translateY(-2%) scale(1.032)}
+#personality .who-stories {display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(22px,2.4vw,35px) auto 0;max-width:42em;touch-action:pan-y pinch-zoom}
+#personality .who-stories article {margin:0 0 1.8rem}
+#personality .who-stories article h3 {font-weight:600;letter-spacing:.005em;line-height:1.46;font-size:clamp(1.22rem,2.05vw,1.78rem);text-wrap:balance}
+#personality .who-stories p {text-align:justify;margin-top:.87em}
+#personality.is-ready [role=tabpanel] {grid-area:1/1;margin:0;align-self:start}
+#personality [aria-hidden=true][role=tabpanel] {visibility:hidden;pointer-events:none}
+#personality .who-view {font:inherit;color:#80402d;cursor:zoom-in;margin:1.45rem 0 0;padding:.55rem 1rem;font-size:.95rem;border:0;border-radius:3px;background:transparent}
+#personality .who-view img {display:none}
+#personality .who-view:hover {background:#f0e8d6}
+@media(max-width:600px){
+  #personality {margin-top:18px}
+  #personality .who-print {width:99%}
+  #personality .who-stories {margin-top:13px}
+  #personality .who-view {margin-top:.95rem}
+  #personality [role=tab] {padding-bottom:.6rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  #personality [role=tab] {transition:font-weight .45s ease,color .28s}
+  #personality [role=tab]::before {transition:opacity .32s,transform .46s cubic-bezier(.24,.82,.28,1.22)}
+  #personality .who-print {transition:transform .44s cubic-bezier(.23,1.25,.38,1)}
+  #personality [role=tab]:focus-visible .who-print {transform:scale(1.03)}
+  #personality.is-here [role=tab][aria-selected=true]::before {animation:paper-bloom 7s ease-in-out alternate infinite}
+  @keyframes paper-bloom {
+    35% {border-radius:48% 52% 53% 47% / 43% 57% 43% 57%}
+    75% {border-radius:48% 52% 38% 62% / 62% 56% 44% 38%}
+    to {border-radius:63% 37% 48% 52% / 55% 38% 62% 45%}
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #personality [role=tab][aria-selected=false]:hover .who-print {transform:translateY(-2.5%) rotate(-3deg) scale(.985)}
+ #personality [role=tab]:hover {font-weight:700;color:var(--ink)}
+}

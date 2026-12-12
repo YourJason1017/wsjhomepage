@@ -45,8 +45,7 @@ button, a, summary { touch-action:manipulation; -webkit-tap-highlight-color:tran
   -webkit-backdrop-filter:blur(18px) saturate(1.3); backdrop-filter:blur(18px) saturate(1.3);
   box-shadow:0 1px 0 #45351414,0 8px 24px -12px #443a2015;
 }
-.head-inner { display:flex; align-items:center; gap:clamp(14px,2vw,32px); min-height:var(--mast); border-bottom:1px solid var(--line) }
-.is-reading .head-inner { border-color:transparent }
+.head-inner { display:flex; align-items:center; gap:clamp(14px,2vw,32px); min-height:var(--mast) }
 .reading-line {
   position:absolute; left:0; right:0; bottom:-1px; height:2px; transform-origin:left;
   transform:scaleX(var(--progress,0)); background:var(--accent); pointer-events:none;
@@ -57,14 +56,8 @@ button, a, summary { touch-action:manipulation; -webkit-tap-highlight-color:tran
 .brand:hover .brand-mark { transform:rotate(-8deg) scale(1.08) }
 .site-nav { display:flex; gap:clamp(14px,2vw,32px); align-items:center }
 .site-nav a { color:inherit; text-decoration:none; white-space:nowrap; padding:10px 0; position:relative; font-size:.94rem; transition:color .18s }
-.site-nav a::after {
-  content:""; position:absolute; height:1px; bottom:4px; left:0; right:0;
-  background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .34s var(--ease-out)
-}
 .site-nav :is(a:hover,a[aria-current]) { color:var(--accent) }
-.site-nav :is(a:hover,a[aria-current])::after { transform:scaleX(1); transform-origin:left }
 .head-tools { display:flex; gap:4px; position:relative; align-items:center; padding-left:clamp(8px,1.2vw,18px) }
-.head-tools::before { content:""; position:absolute; left:0; height:20px; border-left:1px solid var(--line) }
 .head-tools button, .sheet-close {
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
   height:40px; min-width:40px; padding:0; border:0; background:none; border-radius:50%; font-size:1.07rem;
@@ -79,7 +72,6 @@ button, a, summary { touch-action:manipulation; -webkit-tap-highlight-color:tran
 .footer-inner { display:flex; align-items:center; justify-content:space-between; min-height:108px; gap:20px; flex-wrap:wrap; padding-block:24px; font-size:.91rem }
 .footer-inner .brand { font-size:1.27rem }
 .footer-return { text-decoration:none }
-.footer-return::after { content:"↑"; padding-left:.5em }
 .footer-return:hover { color:var(--accent) }
 
 /* Both navigators are native dialogs. Their links remain ordinary page anchors. */
@@ -135,7 +127,6 @@ html:has(.site-sheet[open]) { scrollbar-gutter:stable }
   :root { --mast:60px }
   .head-inner { gap:4px }
   .head-tools { gap:0; padding:0; margin-right:-9px }
-  .head-tools::before { display:none }
   .head-tools .menu-toggle { display:inline-flex; order:3 }
   .site-nav {
     display:none; position:absolute; top:100%; left:0; right:0;
@@ -145,8 +136,6 @@ html:has(.site-sheet[open]) { scrollbar-gutter:stable }
   }
   .site-nav.is-open { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; animation:sheet-open .28s var(--ease-out) }
   .site-nav a,.home .site-nav a { font-size:1rem; padding:16px 0; border-bottom:1px solid var(--line) }
-  .site-nav a::after { display:none }
-  .site-nav a::before { content:"↗"; float:right; color:var(--accent) }
   .footer-inner { gap:14px }
 }
 @media (max-width:640px) {
@@ -183,18 +172,4 @@ html:has(.site-sheet[open]) { scrollbar-gutter:stable }
 }
 @media print { .site-header,.site-sheet, .site-footer { display:none!important } }
 
-/* Small project illustrations are shared between the contents and the opening title. */
-:root {
-  --mark-map:url("assets/channel/lumi-sketch.svg");
-  --mark-road:url("assets/channel/planning-sketch.svg");
-  --mark-bench:url("assets/channel/bench-sketch.svg");
-  --mark-vehicle:url("assets/channel/vehicle-sketch.svg");
-  --mark-job:url("assets/channel/career-sketch.svg");
-  --mark-quiz:url("assets/channel/grti-sketch.svg");
-}
-.map, .work-card:has(a[href*="map-review"]) { --drawing:var(--mark-map) }
-.rf-page, .work-card:has(a[href*="planning"]) { --drawing:var(--mark-road) }
-.desk-page, .work-card:has(a[href*="workbench"]) { --drawing:var(--mark-bench) }
-.vehicle-study, .work-card:has(a[href*="developer-assistant"]) { --drawing:var(--mark-vehicle) }
-.career-case, .work-card:has(a[href*="interview"]) { --drawing:var(--mark-job) }
-[data-case="grti"], .work-card:has(a[href*="grti"]) { --drawing:var(--mark-quiz) }
+.site-nav a[aria-current] { color:var(--accent); font-weight:650 }

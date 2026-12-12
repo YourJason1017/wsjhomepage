@@ -73,7 +73,7 @@
     const p=g.shots.find(x=>x.w>x.h && /焰火|纸屑|手写/.test(x.alt))||g.shots.find(x=>x.w>x.h)||g.shots[0];
     still.src=p.src;
     still.alt=p.alt;
-    printLabel.textContent=g.short+'　↗';
+    printLabel.textContent=g.short;
     print.setAttribute('aria-label','打开相册，'+g.title);
     animate(still,{opacity:.36,transform:'scale(.985)'},260);
     print.dataset.date=g.date;
@@ -116,8 +116,7 @@
     const label=el('span','cal-row-text');
     label.append(el('span','',g.short));
     if(bill && g.bill)label.append(el('small','',g.bill));
-    const arrow=el('span','cal-row-arrow','↗');arrow.setAttribute('aria-hidden','true');
-    row.append(stamp,label,arrow);
+    row.append(stamp,label);
     if(!bill)highlight(row,g);
     return row;
   }
@@ -187,7 +186,7 @@
       const near=catalog.find(g=>g.year*12+g.month>year*12+month);
       const next=near||catalog.at(-1);
       const jump=control('cal-near','跳至'+next.date,()=>setMonth(next.year,next.month));
-      jump.textContent=(near?'下一场':'上一场')+'　'+next.date+'　'+next.short+' →';
+      jump.textContent=(near?'下一场':'上一场')+'　'+next.date+'　'+next.short;
       cards.append(el('p','cal-quiet','这个月没有留下现场照片。'),jump);
     }
     root.dispatchEvent(new CustomEvent('gig:month',{detail:{year,month,init,dir}}));

@@ -14,9 +14,6 @@
   display: flex; align-items: center; justify-content: center; gap: 13px;
   margin: 0 0 6px; color: var(--room-gold); font-size: .89rem; letter-spacing: .11em;
 }
-#screening-room .room-kicker::before, #screening-room .room-kicker::after {
-  content: ""; width: 35px; border-top: 1px solid #947d58;
-}
 #screening-room h2 {
   color: var(--room-ink); font-size: clamp(2.4rem, 5.2vw, 4.75rem);
   font-weight: 500; letter-spacing: -.045em; margin: 0; line-height: 1.2;
@@ -99,11 +96,6 @@
   position:relative; overflow:clip; isolation:isolate;
   background:radial-gradient(ellipse at 50% 0,#563634 0,transparent 46rem),#1c1a1c
 }
-#screening-room::before {
-  content:""; position:absolute; top:0; right:0; width:100%; height:560px; z-index:-1;
-  background:linear-gradient(123deg,transparent 20%,#ffc9660a 20.1%,transparent 54%),linear-gradient(237deg,transparent 20%,#ffc9660a 20.1%,transparent 54%);
-  pointer-events:none
-}
 #screening-room .room-intro { margin-bottom:35px }
 #screening-room .room-intro>p:last-of-type { line-height:1.85; margin:18px auto }
 #screening-room .room-stage { position:relative; box-shadow:0 20px 68px -20px #040101ad }
@@ -117,8 +109,6 @@
 #screening-room .room-screen h3 { font-size:clamp(1.8rem,3vw,2.9rem); margin-block:.38em; line-height:1.35 }
 #screening-room .room-wish { font-size:1.06rem; line-height:1.78; margin-bottom:24px }
 #screening-room .draw-button { color:#332322; border-radius:4px; transition:transform .38s var(--spring),background .3s }
-#screening-room .draw-button span:last-child { transition:transform .45s var(--spring) }
-#screening-room .draw-button:hover span:last-child { transform:rotate(95deg) scale(1.18) }
 #screening-room .draw-button:active { transform:scale(.96) }
 #screening-room .riddle { background:linear-gradient(102deg,#f5e6c7,#efdebc); border-radius:5px }
 #screening-room .choices button { transition:background .2s; min-height:44px; border-radius:4px }
@@ -133,4 +123,21 @@
   #screening-room .room-screen>img { width:100%; aspect-ratio:4/3; max-height:410px }
   #screening-room .screen-copy { padding:24px 20px }
   #screening-room .room-wish { font-size:1rem }
+}
+
+/* Behind the projection, a slow wash of light. The cards themselves stay still. */
+#screening-room::before {
+  pointer-events:none;content:"";position:absolute;z-index:-1;inset:-8% -26% auto;height:min(900px,92%);
+  background:
+    radial-gradient(ellipse 32% 55% at 27% 12%,#aa58496b,transparent 81%),
+    radial-gradient(ellipse 29% 52% at 60% 15%,#b5752e47,transparent 85%),
+    radial-gradient(ellipse 40% 46% at 82% 30%,#51628863,transparent 82%);
+}
+@media(prefers-reduced-motion:no-preference){
+  #screening-room.projecting::before {animation:projection 17s ease-in-out infinite alternate}
+  @keyframes projection {
+    0% {transform:translate3d(-7%,0,0) rotate(-7deg)}
+    48% {transform:translate3d(7%,6%,0) scale(1.08,1.28) rotate(3deg)}
+    100% {transform:translate3d(-2%,1%,0) scale(1.12,.96) rotate(10deg)}
+  }
 }

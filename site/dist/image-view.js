@@ -9,6 +9,105 @@
   };
   let viewer, canvas, picture, caption, counter, fit, close, prev, next, zoomIn, zoomOut;
   let photos = [], index = 0, opener, afterClose, start, dragging, width = 0;
+  // A loupe is a second view of the same source, never a rasterized copy.
+  let glass, loupe, hold, probe, pinned=false, tracing=false, px=.5, py=.5;
+  const clamp=(val,low,high)=>Math.max(low,Math.min(high,val));
+  function placeLens(offset=false) {
+    if((!pinned&&!tracing)||!picture.naturalWidth||!viewer.open||width)return;
+    const img=picture.getBoundingClientRect(), view=viewer.getBoundingClientRect(), frame=canvas.getBoundingClientRect();
+    if(!img.width || !img.height)return;
+    glass.hidden=false;
+    const d=glass.offsetWidth, r=d/2;
+    const x=px*img.width+img.left-view.left,y=py*img.height+img.top-view.top;
+    const cx=clamp(x,r+7,view.width-7-r);
+    const high=frame.top-view.top+r,low=frame.bottom-view.top-r;
+    const cy=clamp(y-(offset?(y-r-32>high?r+32:-r-32):0),high,Math.max(high,low));
+    const k=clamp(picture.naturalWidth/img.width,2.25,3.6);
+    const uri=picture.currentSrc||picture.src;
+    if(glass.source!==uri){
+      glass.style.backgroundImage='url('+JSON.stringify(uri)+')';
+      glass.source=uri;
+    }
+    glass.style.backgroundSize=img.width*k+'px '+img.height*k+'px';
+    glass.style.backgroundPosition=(glass.clientWidth/2-px*img.width*k)+'px '+(glass.clientHeight/2-py*img.height*k)+'px';
+    glass.style.transform='translate3d('+(cx-r)+'px,'+(cy-r)+'px,0)';
+  }
+  function aim(e) {
+    const rect=picture.getBoundingClientRect();
+    px=clamp((e.clientX-rect.left)/rect.width,0,1);
+    py=clamp((e.clientY-rect.top)/rect.height,0,1);
+    placeLens(e.pointerType==='touch');
+  }
+  function dismissGlass() {
+    clearTimeout(hold);
+    pinned=tracing=false;
+    probe=null;
+    glass.hidden=true;
+    glass.source=null;
+    glass.style.backgroundImage='';
+    loupe.setAttribute('aria-pressed','false');
+    viewer.classList.remove('with-glass');
+  }
+  function toggleGlass() {
+    if (pinned) { dismissGlass();return; }
+    if (width) setWidth(0);
+    pinned=true;
+    px=py=.5;
+    start=null;
+    viewer.classList.add('with-glass');
+    loupe.setAttribute('aria-pressed','true');
+    placeLens();
+  }
+  function installLoupe(action) {
+    loupe=action('lens','放大镜',toggleGlass);
+    loupe.setAttribute('aria-pressed','false');
+    loupe.setAttribute('aria-keyshortcuts','L');
+    loupe.title='开关放大镜 (L)，用方向键移动。也可以直接按住图片';
+    glass=document.createElement('div');
+    glass.className='view-loupe';
+    glass.setAttribute('aria-hidden','true');
+    glass.hidden=true;
+    viewer.append(glass);
+    picture.addEventListener('load',()=>placeLens());
+    window.addEventListener('resize',()=>{if(pinned)placeLens()},{passive:true});
+    picture.addEventListener('contextmenu',e=>{ if(probe||tracing||pinned)e.preventDefault(); });
+    picture.addEventListener('pointerdown',e=>{
+      if(width || e.button!==0 || !e.isPrimary) return;
+      if(pinned){picture.setPointerCapture(e.pointerId);aim(e);return;}
+      probe={x:e.clientX,y:e.clientY,id:e.pointerId};
+      hold=setTimeout(()=>{
+        if(!probe||!viewer.open||width||pinned)return;
+        tracing=true;
+        start=null;
+        if(picture.hasPointerCapture(e.pointerId) || e.buttons){
+          try{picture.setPointerCapture(e.pointerId)}catch{}
+        }
+        aim(e);
+      },390);
+    });
+    picture.addEventListener('pointermove',e=>{
+      if(pinned||tracing) aim(e);
+      else if(probe && Math.hypot(probe.x-e.clientX,probe.y-e.clientY)>9) {
+        clearTimeout(hold);probe=null;
+      }
+    });
+    function finish(){
+      clearTimeout(hold);probe=null;
+      if(tracing){tracing=false;glass.hidden=true;}
+    }
+    picture.addEventListener('pointerleave',e=>{if(!picture.hasPointerCapture(e.pointerId))finish();});
+    for (const ev of ['pointercancel','pointerup','lostpointercapture']) picture.addEventListener(ev,finish);
+    picture.addEventListener('touchmove',e=>{if((pinned||tracing)&&e.touches.length===1 && e.cancelable)e.preventDefault();},{passive:false});
+    viewer.addEventListener('cancel',e=>{if(pinned||tracing){e.preventDefault();dismissGlass();}});
+  }
+  function rubber(delta) {
+    return Math.sign(delta)*32*(1-Math.exp(-Math.abs(delta)/132));
+  }
+  function settlePhoto(){
+    dragging=null;
+    picture.style.translate='';
+    picture.classList.remove('is-panning');
+  }
   function createViewer() {
     viewer = document.createElement('dialog');
     viewer.className = 'image-view';
@@ -32,6 +131,7 @@
       parent.append(btn);
       return btn;
     }
+    installLoupe(action);
     zoomOut = action('minus','缩小',()=>zoom(.67));
     fit = action('size','原始尺寸',()=>setWidth(width ? 0 : picture.naturalWidth));
     zoomIn = action('plus','放大',()=>zoom(1.5));
@@ -42,9 +142,20 @@
     viewer.addEventListener('click',e=>{
       if (e.target === viewer || e.target === canvas && !width && !start) viewer.close();
     });
-    picture.addEventListener('dblclick',e=>width ? setWidth(0) : zoom(2,e));
+    picture.addEventListener('dblclick',e=>{if(!pinned){if(width)setWidth(0);else zoom(2,e);}});
     viewer.addEventListener('keydown',e=>{
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if(e.key.toLowerCase()==='l' && !e.repeat){e.preventDefault(); toggleGlass();return;}
+      if(pinned && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+        e.preventDefault();
+        const step=e.shiftKey ? .16 : .045;
+        if(e.key==='ArrowRight')px=clamp(px+step,0,1);
+        if(e.key==='ArrowLeft')px=clamp(px-step,0,1);
+        if(e.key==='ArrowDown')py=clamp(py+step,0,1);
+        if(e.key==='ArrowUp')py=clamp(py-step,0,1);
+        placeLens();
+        return;
+      }
       if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
         if (photos.length < 2) return;
         e.preventDefault();
@@ -55,7 +166,7 @@
       if (e.key==='0') setWidth(0);
     });
     canvas.addEventListener('touchstart',e=>{
-      start = !width && e.touches.length===1 ? e.touches[0] : null;
+      start = !pinned && !tracing && !width && e.touches.length===1 ? e.touches[0] : null;
     },{passive:true});
     canvas.addEventListener('touchcancel',()=>{start=null;});
     canvas.addEventListener('touchend',e=>{
@@ -66,14 +177,21 @@
     },{passive:true});
     canvas.addEventListener('pointerdown',e=>{
       if (!width || e.pointerType!=='mouse' || e.button!==0 || e.target!==picture) return;
-      dragging={x:canvas.scrollLeft+e.clientX,y:canvas.scrollTop+e.clientY};
+      picture.classList.add('is-panning');
+      dragging={x:canvas.scrollLeft+e.clientX,y:canvas.scrollTop+e.clientY,maxX:canvas.scrollWidth-canvas.clientWidth,maxY:canvas.scrollHeight-canvas.clientHeight};
       picture.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove',e=>{
-      if (dragging) canvas.scrollTo(dragging.x-e.clientX,dragging.y-e.clientY);
+      if (!dragging) return;
+      const x=dragging.x-e.clientX, y=dragging.y-e.clientY;
+      const left=clamp(x,0,dragging.maxX);
+      const top=clamp(y,0,dragging.maxY);
+      canvas.scrollTo(left,top);
+      if(motion.matches) picture.style.translate=rubber(left-x)+'px '+rubber(top-y)+'px';
     });
-    picture.addEventListener('lostpointercapture',()=>{dragging=null;});
+    picture.addEventListener('lostpointercapture',settlePhoto);
     viewer.addEventListener('close',()=>{
+      dismissGlass();settlePhoto();
       picture.removeAttribute('src');
       const anchor=photos[index]?.closest?.('[data-gallery="roll"]');
       if (anchor) {
@@ -86,6 +204,7 @@
     });
   }
   function setWidth(size, point) {
+    dismissGlass();settlePhoto();
     const old = picture.getBoundingClientRect(), box = canvas.getBoundingClientRect();
     const x = point?.clientX ?? box.left+box.width/2, y=point?.clientY ?? box.top+box.height/2;
     const fx=(x-old.left)/old.width, fy=(y-old.top)/old.height;

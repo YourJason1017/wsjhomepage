@@ -35,7 +35,6 @@
 .quiz-page a { color:var(--plum); text-underline-offset:.25em }
 .quiz-top { padding-bottom:15px; border-bottom:1px solid #6b4c773c }
 .quiz-top .quiz-return { text-decoration:none }
-.quiz-top .quiz-return::before { content:"← "; margin-right:4px }
 .quiz-shell h1 {
   margin:clamp(28px,4vw,45px) 0 10px; color:#302537; line-height:1.2;
   font-size:clamp(1.8rem,7.2vw,3.2rem); letter-spacing:-.04em
@@ -66,8 +65,6 @@
 .quiz-shell .quiz-controls { align-items:center; margin:24px 0 0 }
 .quiz-shell .quiz-controls button { min-height:46px; border-radius:5px }
 .quiz-shell #quiz-prev,.quiz-shell #quiz-restart { background:transparent; color:var(--plum); border:1px solid #6f537664 }
-.quiz-shell #quiz-next::after { content:" →"; margin-left:6px }
-.quiz-shell #quiz-prev::before { content:"← "; margin-right:6px }
 .quiz-shell #quiz-restart { background:#f6eef7 }
 .quiz-shell .quiz-atlas { padding-top:28px; border-top:1px solid #60356538 }
 .quiz-shell .quiz-atlas h2 { margin:0; font-size:clamp(1.6rem,4vw,2.1rem) }

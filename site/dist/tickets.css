@@ -68,7 +68,6 @@
 .stub-auto[aria-pressed=true] .stub-go,.stub-auto[aria-pressed=false] .stub-hold { display:none }
 .stub-controls .stub-auto[aria-pressed=true] { color:#fff6e9; background:#403833; border-color:#403833 }
 .stub-controls .stub-name { display:flex; flex:1 0 auto; justify-content:center; align-items:center; gap:.44em; min-height:41px; border-radius:7px; padding:5px 12px; font-size:clamp(.95rem,1.24vw,1.1rem); scroll-snap-align:center; position:relative }
-.stub-controls .stub-name::before { content:""; display:block; flex:none; width:10px; height:10px; border:1px solid #57330e36; border-radius:50%; background:var(--stub-dot) }
 .stub-controls .stub-name[aria-pressed=true] { box-shadow:0 2px 0 var(--stub-dot); border-color:var(--stub-dot); background:color-mix(in srgb,var(--stub-dot) 14%,#fffdf7); color:#33231a; font-weight:650 }
 .stub-menu .stub-name { flex:0 0 var(--artist-width,auto); min-width:0; scroll-snap-align:start; white-space:nowrap; padding-inline:3px }
 .stub-menu { scroll-padding-inline:3px }
@@ -99,7 +98,6 @@
  .stub-holder .stub-controls { gap:6px; margin-top:12px }
  .stub-controls .stub-shift,.stub-controls .stub-auto { width:35px; height:35px }
  .stub-controls .stub-name { min-height:38px; font-size:.92rem; padding:5px 2px; gap:.31em }
- .stub-controls .stub-name::before {width:8px;height:8px}
 }
 @media(max-width:420px) {
  .music-shell .stub-letter .stub-line { min-height:5.16em }

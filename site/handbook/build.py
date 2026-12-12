@@ -58,6 +58,10 @@ def inline(text):
     def atom(match):
         name, url, strong, code = match.groups()
         if url:
+            if url == 'favorites.html':
+                url = '#collection'
+            elif url.startswith('favorites.html#'):
+                url = url[len('favorites.html'):]
             external = url.startswith("https://")
             if not external and not re.fullmatch(r"(?:[a-z/-]+\.html)?(?:#[\w-]+)?", url):
                 raise ValueError("Check the link "+url)
@@ -96,6 +100,9 @@ def prose(text):
         elif line.startswith("> ") or line.startswith("```"):
             if line.startswith("> "):
                 kind, value = "提示词", line[2:]
+                while i < len(lines) and lines[i].startswith('> '):
+                    value += '\n' + lines[i][2:]
+                    i += 1
                 child = f'<p data-copy-text>{E(value)}</p>'
             else:
                 kind = line[3:].strip() or "命令"
@@ -132,11 +139,6 @@ def prose(text):
             out.append('<p>'+inline(line)+'</p>')
     return '\n'.join(out)
 
-def group_nav(active):
-    return '<nav class="field-tabs" aria-label="百宝箱分篇"><a class="all-notes" href="#start">← 百宝箱</a>'+''.join(
-        f'<a href="#{key}"'+(' aria-current="true"' if key==active else '')+f'>{name}</a>'
-        for key,(name,_,_) in GROUPS.items())+'</nav>'
-
 def chapters():
     books = {}
     ids = set()
@@ -150,67 +152,66 @@ def chapters():
                 raise ValueError(slug)
             ids.add(slug)
             books[key].append(('#'+slug,title,tags,body))
-    books['daily'].append(('favorites.html','我的 AI 收藏夹','AI 博主 收藏 原帖 员工 X 工具 搜索 分享',None))
     return books
+
+SHORT = {
+    'keywords':'从关键词找论文', 'papers':'读完论文以后', 'code':'选仓库，改代码',
+    'experiments':'设计对照实验', 'figures':'画科研图，转成 PPT', 'writing':'和 AI 讲清科研任务',
+    'jd':'读岗位要求', 'resume':'改简历', 'recap':'面试后的复盘', 'product':'拆解一款 AI 产品',
+    'team':'让几个 AI 一起干活', 'office':'怎么给 AI 交代工作', 'schedule':'定时任务', 'website':'从零做个人网站',
+    'tools':'你需要的工具', 'assistants':'AI 使用指南', 'accounts':'地区、币种和订阅',
+    'skills':'Skill 工具箱', 'prompt':'如何让 AI 更好用', 'computer':'折腾电脑的日子',
+    'collection':'我的 AI 收藏夹'
+}
 
 def handbook(index):
     books = chapters()
     index.append([TITLE,'百宝箱','handbook.html','科研 工作 生活 实用指南 服务器 AI 提示词 网站 收藏 论文 文献 科研 绘图 编程 工具 笔记'])
-    panels = ['''<section data-field="start" class="field-panel field-cover">
-<header class="box-hero">
-  <div class="box-intro"><h1 tabindex="-1"><span>杰因斯坦的</span>百宝箱</h1>
-    <p class="chapter-deck">同一个问题，第一次解决花了半天，过两个月再碰上，还得花半天想自己上次是怎么解决的。</p>
-    <p class="chapter-deck">于是我开始给以后的自己写说明书。这里有我读论文、做产品、折腾电脑时留下的笔记。你刚好也碰到的话，拿去用。</p>
-  </div>
-  <div class="box-illustration"><div class="box-card card-back"></div><div class="box-card card-front"></div>
-    <img src="assets/channel/notebook.webp" alt="抱着笔记的杰因斯坦" class="box-character" width="200" height="240">
-    <div class="box-pocket"><span>杰因斯坦的小窝</span></div>
-  </div>
+    toc, pages = [], []
+    links = []
+    for key,(label,_,summary) in GROUPS.items():
+        index.append([label,'百宝箱','handbook.html#'+key,summary])
+        links.append(f'<a class="field-{key}" href="#{key}">{label}</a>')
+        toc.append(f'<div class="guide-group field-{key}"><a class="guide-name" href="#{key}">{label}</a>')
+        pages.append(f'<section id="{key}" class="field-{key} guide-volume" data-field="{key}" aria-labelledby="vol-{key}"><h2 id="vol-{key}">{label}</h2>')
+        for num,(url,title,tags,body) in enumerate(books[key],1):
+            slug = url[1:]
+            index.append([title,label,'handbook.html'+url,tags])
+            toc.append(f'<a href="{url}" title="{E(title)}" data-index="{slug}"><em>{num:02}</em>{E(SHORT[slug])}</a>')
+            article = outlined(slug,prose(body))
+            article = article.replace('<h2','<h4').replace('</h2>','</h4>')
+            pages.append(f"""<article id="{slug}" data-field="{slug}" class="field-essay guide-article" aria-labelledby="head-{slug}">
+<header><h3 id="head-{slug}" tabindex="-1">{E(title)}</h3></header>
+{article}</article>""")
+        pages.append('</section>')
+        toc.append('</div>')
+    links.append('<a class="field-daily" href="#collection">AI 收藏夹</a>')
+    toc.append('<div class="guide-group field-daily"><a class="guide-name" data-index="collection" href="#collection">我的 AI 收藏夹</a></div>')
+    shelf = favorites(index)
+    pages.append(f"""<section id="collection" class="guide-volume guide-shelf field-daily field-shelf" data-field="collection" aria-labelledby="head-collection"><header>
+<h2 id="head-collection" tabindex="-1">我的 AI 收藏夹</h2>
+{shelf}</section>""")
+    body = f"""<header class="guide-intro" data-field="start" id="start">
+  <h1 tabindex="-1">杰因斯坦的百宝箱</h1>
+  <p>同一个问题，第一次解决花了半天，过两个月再碰上，还得花半天想自己上次是怎么解决的。于是我开始给以后的自己写说明书。你刚好也碰到的话，拿去用。</p>
+  <nav aria-label="按篇跳转">{''.join(links)}</nav>
 </header>
-<nav class="field-index" aria-label="选择一篇">''']
-    for key, (label, teaser, _) in GROUPS.items():
-        panels.append(f'<a href="#{key}" class="field-{key}">{icon(key)}<strong>{label}</strong><span>{teaser}</span><i aria-hidden="true">↗</i></a>')
-    panels.append('</nav></section>')
-    for key, (label, _, summary) in GROUPS.items():
-        index.append([label, '百宝箱', 'handbook.html#'+key, summary])
-        items = books[key]
-        cls = f'field-panel field-{key}'
-        rows = [f'<a href="{url}"><em>{num:02}</em><span>{E(title)}</span><i aria-hidden="true">↗</i></a>' for num,(url,title,_,_) in enumerate(items,1)]
-        panels.append(f'''<section data-field="{key}" class="{cls}" hidden>
-{group_nav(key)}
-<div class="field-contents"><header>{icon(key)}<h1 tabindex="-1">{label}</h1><p>{summary}</p></header>
-<nav class="field-rows" aria-label="{label}目录">{''.join(rows)}</nav></div>
-</section>''')
-        for num,(url,title,tags,body) in enumerate(items,1):
-            if body is None:
-                continue
-            index.append([title, label, 'handbook.html'+url, tags])
-            links = []
-            for ix,(href,name,_,_) in enumerate(items,1):
-                attr = ' aria-current="page"' if ix==num else ''
-                links.append(f'<a href="{href}"{attr}><em>{ix:02}</em>{E(name)}</a>')
-            prev = items[num-2][:2] if num>1 else ('#'+key,label+'目录')
-            following = items[num][:2] if num<len(items) else ('#'+key,label+'目录')
-            panels.append(f'''<section data-field="{url[1:]}" class="{cls} field-entry" hidden>
-{group_nav(key)}
-<div class="field-reading">
-<aside><details class="field-aside" open><summary>{label}目录</summary><nav aria-label="{label}目录">{''.join(links)}</nav></details></aside>
-<article class="field-essay">
-<header><div class="field-folio">{icon(key)}<a href="#{key}">{label}</a><em>{num:02} / {len(items):02}</em></div>
-<h1 tabindex="-1">{E(title)}</h1></header>
-{outlined(url[1:],prose(body))}
-<nav class="turn-leaf" aria-label="前后章节"><a rel="prev" href="{prev[0]}"><span>← 上一页</span>{E(prev[1])}</a><a rel="next" href="{following[0]}"><span>下一页 →</span>{E(following[1])}</a></nav>
-</article></div>
-</section>''')
-    panels.append(manual_reader(''.join(panels),prose))
-    write('handbook.html',shell(TITLE,'科研、工作和生活。读论文，改开源代码，实习与求职，AI 工具，网络排障与我的收藏夹。','field-notes','\n'.join(panels)))
+<div class="guide-layout">
+  <aside class="guide-rail">
+    <button type="button" class="guide-menu" aria-expanded="false" aria-controls="all-chapters"><span>目录</span><b>科研篇</b></button>
+    <nav id="all-chapters" aria-label="百宝箱全篇目录">{''.join(toc)}</nav>
+  </aside>
+  <div class="guide-stream">{''.join(pages)}</div>
+</div>"""
+    body += manual_reader(body,prose)
+    write('handbook.html',shell(TITLE,'从关键词找论文、和 AI 做科研，到改简历、做产品、配电脑，三篇笔记和一份收藏夹。','field-notes',body))
 
 def favorites(index):
     md = read(BOOK/'favorites.md')
     blocks = re.split(r'^## [^\n]+\n',md,flags=re.M)
     assert len(blocks) == len(TOPICS)+1
     intro = prose(blocks[0].partition('\n')[2])
-    index.append(["我的 AI 收藏夹", "生活篇", "favorites.html", "AI 收藏夹 X 提示词 省额度 博主 工具 原文"])
+    index.append(["我的 AI 收藏夹", "生活篇", "handbook.html#collection", "AI 收藏夹 X 提示词 省额度 博主 工具 原文"])
     cards = []
     authors, teams = [], []
     for group, chunk in enumerate(blocks[1:]):
@@ -227,7 +228,7 @@ def favorites(index):
             label = ' · '.join(dict.fromkeys(t for _,t in matches))
             meta = E(json.dumps(matches,ensure_ascii=False))
             topic = TOPICS[group]
-            index.append([title,"AI 收藏夹","favorites.html#"+slug,' '.join([topic,people,label,tags])])
+            index.append([title,"AI 收藏夹","handbook.html#"+slug,' '.join([topic,people,label,tags])])
             cards.append(f'''<article id="{slug}" tabindex="-1" class="shelf-card" data-topic="{group}" data-tags="{E(tags)}" data-credits="{meta}">
 <header><a class="shelf-topic" href="#{slug}"><em>{seq+1:02}</em>{topic}</a>
 <button class="shelf-star" type="button" aria-label="收藏这篇「{E(title)}」" aria-pressed="false">{icon('star')}</button></header>
@@ -241,10 +242,8 @@ def favorites(index):
     def dropdown(key,label,values):
         items = ''.join(f'<option>{E(v)}</option>' for v in values)
         return f'<select aria-label="{label}" id="shelf-{key}"><option value="">全部{label}</option>{items}</select>'
-    content = f'''<header class="shelf-hero">
-<a href="handbook.html#daily">← 生活篇</a><h1>我的 AI 收藏夹</h1>
-<div class="shelf-lead">{intro}</div></header>
-<div class="shelf-layout">
+    lead = f'<div class="shelf-lead">{intro}</div></header>'
+    layout = f'''<div class="shelf-layout">
 <aside class="shelf-filters">
 <label class="shelf-find"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
 <input id="shelf-query" type="search" aria-label="搜索收藏夹" placeholder="找一篇笔记" autocomplete="off"></label>
@@ -255,16 +254,22 @@ def favorites(index):
 <div class="shelf-status"><span aria-live="polite" role="status">共 {len(cards)} 篇</span><button class="shelf-reset" type="button">清除筛选</button></div>
 </aside>
 <div class="shelf-results">
+<details class="shelf-order" hidden><summary>我的阅读顺序<span>拖动标题或用上移、下移调整</span></summary><ol aria-label="调整已收藏笔记的顺序"></ol></details>
 <div class="shelf-empty" hidden><h2>没找到匹配的笔记</h2><button class="shelf-reset" type="button">查看全部</button></div>
 {''.join(cards)}
-<nav class="turn-leaf"><a href="handbook.html#computer"><span>← 上一页</span>那些折腾电脑的日子</a><a href="handbook.html#daily"><span>生活篇 →</span>返回目录</a></nav>
+'''
+    leaf = '<nav class="turn-leaf"><a href="handbook.html#computer"><span>阅读笔记</span>那些折腾电脑的日子</a><a href="handbook.html#daily"><span>生活篇</span>返回目录</a></nav>'
+    heading = '<header class="shelf-hero"><a href="handbook.html#daily">生活篇</a><h1>我的 AI 收藏夹</h1>'
+    content = heading + lead + layout + leaf + '''
 </div></div>'''
     write('favorites.html',shell('我的 AI 收藏夹','按问题、作者和团队查找实用的 AI 使用笔记、提示词和原帖。','field-shelf',content))
+
+    embedded = layout.replace('<h2>', '<h3>').replace('</h2>', '</h3>')
+    return lead + embedded + '</div></div>'
 
 def main():
     index = []
     handbook(index)
-    favorites(index)
     start, end = "    // BEGIN fieldbook search", "    // END fieldbook search"
     site = read(DIST/'site.js')
     if site.count(start) != 1 or site.count(end)!=1:

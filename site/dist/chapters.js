@@ -154,3 +154,53 @@
     show('1');
   }
 })();
+
+(() => {
+  const box=document.getElementById('personality');
+  if(!box)return;
+  const tabs=Array.from(box.querySelectorAll('[role=tab]'));
+  const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  const slides=box.querySelector('.who-stories');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  let current=0;
+  function read(i,focus=false,first=false) {
+    const next=(i+tabs.length)%tabs.length, dir=Math.sign(i-current);
+    tabs.forEach((tab,n)=>{
+      tab.tabIndex=next===n?0:-1;
+      tab.setAttribute('aria-selected', String(n===next));
+      panels[n].setAttribute('aria-hidden',String(n!==next));
+      panels[n].inert=n!==next;
+      panels[n].tabIndex=next===n?0:-1;
+    });
+    if(focus)tabs[next].focus({preventScroll:true});
+    if(!first && next!==current && !calm.matches && panels[next].animate) {
+      panels[next].getAnimations().forEach(a=>a.cancel());
+      panels[next].animate([{opacity:0,transform:'translateX('+dir*18+'px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.21,.74,.35,1)'});
+    }
+    current=next;
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>read(i));
+    tab.addEventListener('keydown',e=>{
+      const n=({Home:0,End:tabs.length-1,ArrowRight:i+1,ArrowLeft:i-1})[e.key];
+      if(n==null)return;
+      e.preventDefault();
+      read(n,true);
+    });
+  });
+  let start;
+  slides.addEventListener('pointerdown',e=>{
+    if (e.isPrimary && e.pointerType!=='mouse')start=[e.clientX,e.clientY];
+  });
+  slides.addEventListener('pointercancel',()=>{start=null});
+  slides.addEventListener('pointerup',e=>{
+    if (!start || !e.isPrimary)return;
+    const dx=e.clientX-start[0],dy=e.clientY-start[1];
+    start=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))read(current-Math.sign(dx));
+  });
+  box.classList.add('is-ready');
+  read(0,false,true);
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(([s])=>box.classList.toggle('is-here',s.isIntersecting)).observe(box);
+})();

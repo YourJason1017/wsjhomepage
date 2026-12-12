@@ -1,4 +1,4 @@
-/* Three endpapers and a long-form reader, sharing the site's type and paper. */
+/* Editorial type, reading components and the saved reading list. */
 .fieldbook-page { --accent:#853d2c; --wash:#f3e6d7; --mark:#b07448; --line:#d7cdbd; --tint:#fffdf6; }
 .fieldbook-page .chapter-main { min-height: calc(100svh - 190px); padding:0 0 clamp(3rem,7vw,6rem); }
 .fieldbook-page .chapter-main :where(a,button,summary,select) { touch-action:manipulation }
@@ -75,7 +75,7 @@
 .field-list { list-style:none; padding:0; margin:1.8em 0 0;border-block:1px solid var(--line); }
 .field-list li { padding:.77em .1em; font-size:.95em; }
 .field-list li+li { border-top:1px dashed var(--line) }
-.field-list li::before { content:"↗";color:var(--accent); margin-right:.64em }
+
 .field-table { width:100%;table-layout:fixed; border-collapse:collapse; margin:1.55em 0 1.8em;font-size:.95em; }
 .field-table :is(td,th) { padding:.85em .7em; border-bottom:1px solid var(--line); text-align:left;vertical-align:top;line-height:1.8; }
 .field-table thead { background:var(--wash); color:var(--accent) }
@@ -105,8 +105,8 @@
 .fieldbook-page .shelf-find input:focus-visible { outline:0; }
 .shelf-cats {display:grid; gap:.2rem;margin:1.2rem 0; }
 .fieldbook-page .shelf-cats button, .fieldbook-page .shelf-saved { display:flex; color:var(--ch-soft); align-items:center; gap:.75em; line-height:1.5;text-align:left;padding:.52em .7em; width:100% }
-.fieldbook-page .shelf-cats button:before {content:'';height:.42em;width:.42em;border-radius:50%; border:1px solid var(--mark); }
-.fieldbook-page .shelf-cats button[aria-pressed=true]:before { background:var(--accent);border-color:var(--accent); }
+
+
 .fieldbook-page .shelf-filters button[aria-pressed=true], .fieldbook-page .shelf-filters button[aria-pressed]:hover { background:var(--wash); color:var(--accent); }
 .fieldbook-page .shelf-filters button[aria-pressed=true] { font-weight:650; }
 .shelf-selects { display:grid; grid-template-columns:minmax(0,1fr);gap:.7em; }
@@ -172,7 +172,7 @@
   .fieldbook-page .shelf-filters .shelf-saved {grid-row:1;grid-column:2/3;margin:0;padding:.35rem .65rem;gap:.36rem;border:1px solid var(--line);font-size:1rem; border-radius:3px; }
   .shelf-cats { display:flex;flex-wrap:wrap;gap:.46rem;margin:0; }
   .fieldbook-page .shelf-cats button { padding:.39rem .65rem; font-size:.97rem; width:auto; border:1px solid var(--line); border-radius:3px; }
-  .fieldbook-page .shelf-cats button:before { display:none; }
+
   .fieldbook-page .shelf-cats button[aria-pressed=true] { border-color:var(--accent); }
   .shelf-status {border:0;padding:0}
 }
@@ -321,4 +321,114 @@
  .note-view[open] {animation:field-open .22s ease-out}
  .tool-tour figure:not([hidden]) {animation:field-open .22s ease-out}
  @keyframes field-open {from{opacity:.3;transform:translateY(6px)} to{opacity:1;transform:none}}
+}
+
+/* The complete notebook is one document. Anchors are also the public links. */
+.field-notes {--guide-header:70px;--guide-margin:96px}
+.field-notes :is([data-field],.shelf-card,h4[id],#skill-library,.shelf-layout) {scroll-margin-top:max(0px,calc(var(--guide-margin) - var(--mast) - 18px))}
+.field-notes :is([data-field],h4[tabindex],h3[tabindex],h2[tabindex]):focus{outline:none}
+.field-notes .chapter-shell {max-width:1216px;}
+.guide-intro {padding:clamp(2.3rem,5vw,4.8rem) 0 clamp(2rem,4.3vw,4rem)}
+.guide-intro h1 {margin:0;font-size:clamp(2.4rem,5vw,5.08rem);line-height:1.32;font-weight:620}
+.guide-intro p {font-size:clamp(1.08rem,1.35vw,1.29rem);line-height:1.95;max-width:42em;margin:1.2em 0 1.3em;text-wrap:pretty}
+.guide-intro nav {display:flex;gap:clamp(.75rem,3.1vw,3rem);flex-wrap:wrap}
+.guide-intro nav a {text-underline-offset:.34em;text-decoration-color:color-mix(in srgb,currentColor 52%,transparent);font-size:clamp(1.04rem,1.24vw,1.22rem);padding:.35em 0;font-weight:620}
+.guide-layout {display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,3.56fr);gap:clamp(2.8rem,6vw,6.3rem);align-items:start}
+.guide-stream,.guide-rail,.guide-volume,.guide-article {min-width:0}
+.guide-rail {position:sticky;top:calc(var(--guide-header) + 16px);z-index:3;}
+.fieldbook-page button.guide-menu {display:none}
+#all-chapters {overflow:auto;max-height:calc(100svh - var(--guide-header) - 42px);scrollbar-width:thin;scrollbar-color:#c6bcab transparent;overscroll-behavior:contain;padding:.15rem .38rem .25rem .1rem}
+.guide-group + .guide-group {margin-top:1em}
+.guide-group a {display:block;text-decoration:none;font-size:clamp(.96rem,1.13vw,1.08rem);line-height:1.55;padding:.36em .45em;font-weight:445;border-radius:4px}
+.guide-group .guide-name {font-size:1.21rem;font-weight:660;margin-bottom:.15rem}
+.fieldbook-page .guide-group a[data-index]:not(.guide-name){display:grid;grid-template-columns:1.52em minmax(0,1fr);gap:.13em;color:var(--ch-soft)}
+.guide-group a[data-index] em {color:var(--accent);font-size:.82em;align-self:center;font-weight:450}
+.fieldbook-page .guide-group a:is(:hover,[aria-current],[data-index][aria-current]:not(.guide-name),[data-index]:focus-visible){background:var(--wash);font-weight:650;color:var(--accent)}
+.fieldbook-page .guide-group a[data-index][aria-current]:not(.guide-name) {color:var(--accent)}
+.fieldbook-page .guide-article header>h3 {font-size:clamp(2rem,3.04vw,3rem);line-height:1.33;margin:0 0 .92em;letter-spacing:-.045em;font-weight:630;text-wrap:pretty}
+.guide-volume>h2,.guide-shelf>header>h2 {font-size:clamp(1.1rem,1.38vw,1.38rem);line-height:1.55;color:var(--accent);margin:0 0 .56em;font-weight:620;}
+.guide-shelf>header>h2 {font-size:clamp(2rem,3.41vw,3.4rem);color:var(--ch-ink)}
+.guide-article h4 {font-size:clamp(1.39rem,2vw,1.94rem);line-height:1.48;margin:1.96em 0 .65em;letter-spacing:-.028em;text-wrap:pretty;font-weight:610}
+.guide-article {max-width:none;}
+.guide-article+.guide-article,.guide-volume+.guide-volume {margin-top:clamp(4.35rem,8.7vw,8.1rem)}
+.guide-volume+.guide-volume {margin-top:clamp(5.6rem,9.6vw,9.25rem)}
+.fieldbook-page .field-list {border-block:0;margin:1.1em 0}
+.fieldbook-page .field-list li {padding:.48em 0;border:0;line-height:1.91;text-align:justify}
+.fieldbook-page .field-quote {border:0;border-radius:.35rem}
+.field-quote p[data-copy-text] {white-space:pre-wrap;overflow-wrap:anywhere}
+:is(.guide-article,.shelf-card) .field-quote>div {justify-content:flex-start;gap:.42em;flex-wrap:wrap}
+:is(.guide-article,.shelf-card) .field-quote>div b {margin-right:auto}
+.fieldbook-page .field-quote button:is(.guide-edit,.guide-restore,.field-copy){min-width:0;padding:.18em .62em}
+.fieldbook-page .field-quote button:is(.guide-edit,.guide-restore){border-color:transparent;}
+.guide-draft {display:block;width:100%;padding:.64em .8em;margin:.76em 0 0;resize:vertical;max-height:55vh;min-height:5.2em;color:inherit;border:1px solid var(--mark);border-radius:.25em;background:var(--tint);font:inherit;font-size:.965em;line-height:1.91}
+.guide-draft[hidden],:is(.guide-article,.shelf-card) .field-quote [hidden]{display:none!important}
+.guide-shelf .shelf-layout {display:block;padding-top:.85rem;}
+.guide-shelf .shelf-filters {display:grid;position:static;grid-template-columns:minmax(10em,1fr) minmax(15em,1.15fr) auto;gap:.62em .75em;overflow:visible;max-height:none;margin:0 0 1rem;padding:0;}
+.guide-shelf .shelf-cats {grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:.3em;}
+.fieldbook-page .guide-shelf .shelf-cats button {width:auto;border:0;border-radius:3px;padding:.44em .74em}
+.fieldbook-page .guide-shelf .shelf-selects {grid-column:2;grid-row:1;display:grid;margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.58em}
+.fieldbook-page .guide-shelf :is(.shelf-selects select,.shelf-find){min-width:0;width:100%;margin:0;height:2.83em;}
+.fieldbook-page .guide-shelf .shelf-saved {grid-column:3;grid-row:1;width:auto;margin:0;border:0;border-radius:3px;white-space:nowrap}
+.guide-shelf .shelf-storage,.guide-shelf .shelf-status {grid-column:1/-1}
+.guide-shelf .shelf-status {margin-top:0}
+.guide-shelf .shelf-card h3 {margin:.4em 0; font-size:clamp(1.56rem,2.45vw,2.34rem); line-height:1.4}
+@media(max-width:880px) {
+ .field-notes {--guide-header:58px;--guide-margin:126px}
+ .guide-layout{display:block}
+ .guide-intro {padding-bottom:1.65rem}
+ .guide-rail {top:var(--guide-header);margin:0 calc(-1 * min(4vw,1rem)) 1.75rem;z-index:22;background:#f8f6ed;}
+ .fieldbook-page button.guide-menu{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;padding:.7rem min(4vw,1rem);gap:.8em;color:#713a26;min-height:50px;line-height:1.38;box-shadow:0 4px 8px -8px #493a1a99}
+ .guide-menu b {font-weight:500;color:var(--ch-soft);white-space:nowrap;min-width:0;text-overflow:ellipsis;overflow:hidden}
+ .guide-menu span {white-space:nowrap;font-weight:660}
+ .guide-menu[aria-expanded=true] span {font-size:0}
+ .guide-menu[aria-expanded=true] span::after {content:"收起目录";font-size:1rem}
+ #all-chapters {display:none;position:absolute;inset:100% 0 auto;max-height:calc(88svh - var(--guide-margin));background:#fffdf6;box-shadow:0 19px 28px #432f1426;border-radius:0 0 .55rem .55rem;padding:.5em .74em 1.1em;}
+ .is-open #all-chapters{display:block}
+ .guide-group a{min-height:42px;padding:.54em .38em;font-size:1.04rem}
+ .guide-group{margin:0}
+ .guide-volume > h2 {font-size:1rem;margin:0 0 .5rem}
+ .guide-article {font-size:1.08rem;line-height:1.96}
+ .guide-article h4{margin-top:1.65em}
+}
+@media(max-width:720px){
+ .guide-shelf .shelf-filters {grid-template-columns:minmax(0,1fr) auto}
+ .fieldbook-page .guide-shelf .shelf-selects {grid-row:2;grid-column:1/-1}
+ .fieldbook-page .guide-shelf .shelf-saved {grid-column:2}
+ .guide-shelf .shelf-cats{grid-row:3}
+}
+@media(max-width:610px){
+ .fieldbook-page .guide-article header>h3 {font-size:clamp(1.73rem,7vw,2.35rem);line-height:1.35;margin:0 0 .81em}
+ .guide-intro h1 {font-size:clamp(2rem,8.6vw,3.2rem)}
+ .guide-intro nav {justify-content:space-between;gap:.54em}
+ .guide-intro nav a {font-size:1rem}
+ :is(.guide-article,.shelf-card) .field-quote>div {gap:.13em}
+ .fieldbook-page :is(.guide-article,.shelf-card) .field-quote button:is(.guide-edit,.guide-restore,.field-copy){padding:.24em .48em}
+ :is(.guide-article,.shelf-card) .field-quote p {text-align:left}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .is-open #all-chapters {animation:guide-slide .22s ease-out both}
+ @keyframes guide-slide {from{opacity:0;transform:translateY(-10px)}}
+ .guide-group a {transition:color .18s,background-color .18s,font-weight .28s}
+}
+
+/* The reader can keep a short list in their preferred order. */
+.fieldbook-page .shelf-order {margin:0 0 1.55rem;background:#f2ecdf;padding:.76rem 1.16rem;border-radius:.35rem}
+.fieldbook-page .shelf-order summary {padding:.32rem 0;cursor:pointer;font-size:1rem;color:#733d31;font-weight:650}
+.fieldbook-page .shelf-order summary span {margin-left:.68em;color:var(--ch-soft);font-weight:400;font-size:.94rem}
+.fieldbook-page .shelf-order ol {list-style:none;margin:.65em 0 .24em;padding:0;counter-reset:queue}
+.fieldbook-page .shelf-order li {display:grid;grid-template-columns:1.5em 1fr auto auto;gap:.42em;margin:.13em 0;align-items:center;counter-increment:queue;font-size:.96rem;line-height:1.6;cursor:grab;border-radius:3px;padding:.36em .2em;transition:background-color .15s}
+.fieldbook-page .shelf-order li::before {content:counter(queue,decimal-leading-zero);font-style:italic;color:#905640}
+.fieldbook-page .shelf-order li a {color:var(--ink);text-decoration:none;cursor:grab}
+.fieldbook-page .shelf-order li a:hover {color:var(--accent);text-decoration:underline}
+.fieldbook-page .shelf-order li button {font-size:.9rem;padding:.24rem .58rem;color:#754532;border-radius:.3rem}
+.fieldbook-page .shelf-order li button:not(:disabled):hover {background:#fcfaf2}
+.fieldbook-page .shelf-order li button:disabled {color:#897d70;opacity:.54}
+.fieldbook-page .shelf-order li.drop-here {background:#fff9ed;box-shadow:inset 0 0 0 1px #c79f6d}
+.fieldbook-page .shelf-order li.moving {opacity:.55}
+.fieldbook-page .shelf-status [aria-hidden=true],.fieldbook-page .skill-library [role=status] [aria-hidden=true] {font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .fieldbook-page .shelf-order {padding:.6rem}
+ .fieldbook-page .shelf-order li {grid-template-columns:1.1em 1fr auto auto;gap:.4em}
+ .fieldbook-page .shelf-order summary span {display:none}
+ .fieldbook-page .shelf-order li button {min-width:40px;min-height:44px;padding:.3rem .24rem}
 }

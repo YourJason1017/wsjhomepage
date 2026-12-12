@@ -95,7 +95,6 @@ html:has(.photo-dialog[open]) { overflow: hidden; }
 .life-intro>div:first-child { align-self:end }
 .life-shell .life-intro h1 { font-size:clamp(2.6rem,5.55vw,4.85rem); letter-spacing:-.05em; font-weight:620 }
 .life-intro h1 span { position:relative; display:inline-block }
-.life-intro h1 span::after { content:""; background:#e0c48d80; width:112%; height:.17em; position:absolute; bottom:.03em; left:-4%; transform:rotate(-2deg); z-index:-1 }
 .life-intro .life-overline { color:var(--accent); font-weight:500; letter-spacing:.13em; margin-bottom:18px }
 .life-shell .life-deck { max-width:31em; margin:23px 0 0; color:#474c3f }
 .life-intro .life-contents { gap:8px 20px; flex-wrap:wrap; margin:0; align-self:start }

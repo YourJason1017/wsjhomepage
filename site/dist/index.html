@@ -14,22 +14,16 @@
 <main id="main">
 <section class="channel-cover" aria-labelledby="home-title">
 <div class="cover-title">
-    <svg class="cover-flight" aria-hidden="true" viewBox="0 0 212 166" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path class="flight-path" stroke-width="1.5" stroke-dasharray="4 6" d="M-17 149C34 155 88 116 67 92C50 75 29 105 57 117C90 132 125 96 134 65"/>
-      <g class="flight-plane" stroke-width="2.5">
-        <path d="M98 49 187 10 153 77 139 56l-9 8-3-14Z" fill="var(--paper)"/>
-        <path d="m127 50 60-40-48 46m-9 8 6-14 49-38"/>
-      </g>
-    </svg>
+
   <div class="cover-wordmark">
-    <p class="signature-line"><span></span>一个庸俗的普通灵魂<span></span></p>
-    <h1 id="home-title">Jason Wu’s <em>Channel<svg class="sweep" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 23Q135 -2 314 9Q206 5 111 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" pathLength="1"/></svg></em></h1>
+    <p class="signature-line">一个庸俗的普通灵魂</p>
+    <h1 id="home-title"><span>Jason</span> <span>Wu’s</span> <em>Channel</em></h1>
   </div>
   <div class="outfit-picker"><button type="button" id="outfit-preview" data-image-button aria-label="查看完整造型 · 摄影夹克">
     <img src="assets/channel/camera.webp" id="doll-image" alt="摄影夹克" width="175" height="480" draggable="false">
     </button><button id="outfit-button" type="button" class="outfit-details" aria-label="换造型，当前为摄影夹克，第 1 款，共 7 款">
       <span id="outfit-name">摄影夹克</span>
-      <span class="outfit-action">换造型 <span aria-hidden="true">↻</span><span id="outfit-count">1/7</span></span>
+      <span class="outfit-action">换造型 <span id="outfit-count">1/7</span></span>
     </button></div>
 </div>
 <div class="album-window">
@@ -98,7 +92,7 @@
 <img src="assets/channel/notebook.webp" loading="lazy" alt="抱着研究笔记的我" width="145" height="286">
 <div>
 <h2 id="book-title"><a href="handbook.html">杰因斯坦的百宝箱</a></h2>
-<a class="inline-arrow" href="handbook.html">打开百宝箱 <span aria-hidden="true">↗</span></a>
+<a class="inline-arrow" href="handbook.html">打开百宝箱</a>
 </div></div>
 <div class="notes-contents">
 <a href="handbook.html#research">科研篇　从几个关键词读到能动手的代码</a>
@@ -106,13 +100,13 @@
 <a href="handbook.html#daily">生活篇　常用工具、AI 收藏夹和电脑急救</a>
 </div>
 </section>
-<section class="work-section" id="works" aria-labelledby="works-title"><div class="section-head"><h2 id="works-title">精选作品</h2><div class="filters" role="group" aria-label="按类别筛选作品"><button type="button" data-filter="全部" aria-pressed="true">全部</button><button type="button" data-filter="产品" aria-pressed="false">产品</button><button type="button" data-filter="研究" aria-pressed="false">研究</button><button type="button" data-filter="工具" aria-pressed="false">工具</button></div></div>
-<p class="sr-only" id="filter-status" role="status"></p><div class="work-grid"><article class="work-card" data-category="产品" style="--order:0"><div class="art-frame"><img src="work/covers/map-review.webp" alt="Lumi 地图评测对话首页" width="960" height="540" loading="lazy" decoding="async"></div><a href="work/map-review.html"><div class="work-info"><div class="work-title"><h3>Lumi 地图评测 Agent</h3><span class="work-category">产品</span></div><p>从一句评测需求出发，看 Lumi 怎样选样、计算指标，再把异常样本交回给人核查。</p></div></a></article>
-<article class="work-card" data-category="研究" style="--order:1"><div class="art-frame"><img src="work/assets/research/neurosymbolic-project.svg" alt="交通事件预测、通行规则和轨迹规划的神经符号联合框架" width="980" height="603" loading="lazy" decoding="async"></div><a href="work/planning.html"><div class="work-info"><div class="work-title"><h3>可解释自动驾驶决策与规划</h3><span class="work-category">研究</span></div><p>邻车正从匝道汇入，我研究自车怎样结合它可能占据的位置和现场通行规则，决定保持车速还是提前留出间隙。</p></div></a></article>
-<article class="work-card" data-category="工具" style="--order:2"><div class="art-frame"><img src="assets/research-desk/swimlanes.svg" alt="双模型协作的提案、定案、执行和独立审核流程" width="1224" height="1128" loading="lazy" decoding="async"></div><a href="work/workbench.html"><div class="work-info"><div class="work-title"><h3>双模型协作工作台</h3><span class="work-category">工具</span></div><p>我怎样给 Antigravity 和 Codex 写提示词，让两份方案各自成稿，并把最后的决定留给人。</p></div></a></article>
-<article class="work-card" data-category="产品" style="--order:3"><div class="art-frame"><img src="work/product-figures/vehicle-coze-readable.svg" alt="改制车 AI 助手的 Coze 节点与分支" width="2100" height="1552" loading="lazy" decoding="async"></div><a href="work/developer-assistant.html"><div class="work-info"><div class="work-title"><h3>改制车 AI 助手</h3><span class="work-category">产品</span></div><p>从扣子里的第一张工作流开始，看一条车型咨询怎样分流、查资料、生成答复，再回到人工评测。</p></div></a></article>
-<article class="work-card" data-category="工具" style="--order:4"><div class="art-frame"><img src="work/covers/interview.webp" alt="面试题本内页，列有泊车项目职责和评测方法的实际问题" width="1340" height="695" loading="lazy" decoding="async"></div><a href="work/interview.html"><div class="work-info"><div class="work-title"><h3>求职与面试工具</h3><span class="work-category">工具</span></div><p>从岗位推送到投递状态核对，再按真实题库复盘面试。</p></div></a></article>
-<article class="work-card" data-category="工具" style="--order:5"><div class="art-frame"><img src="work/assets/grti-cards/three-cards.webp" alt="GRTI 原版结果卡中的文献看不懂选手、论文裁缝和科研工具人" width="1980" height="660" loading="lazy" decoding="async"></div><a href="work/grti.html"><div class="work-info"><div class="work-title"><h3>GRTI 科研趣味测试</h3><span class="work-category">工具</span></div><p>回答 31 道科研日常题，看看自己的科研趣味画像。</p></div></a></article></div></section>
+<section class="work-section" id="works" aria-labelledby="works-title"><div class="section-head"><h2 id="works-title">精选作品</h2></div>
+<div class="work-grid"><article class="work-card"><div class="art-frame"><img src="work/covers/map-review.webp" alt="Lumi 地图评测对话首页" width="960" height="540" loading="lazy" decoding="async"></div><a href="work/map-review.html"><div class="work-info"><div class="work-title"><h3>Lumi 地图评测 Agent</h3></div><p>从一句评测需求出发，看 Lumi 怎样选样、计算指标，再把异常样本交回给人核查。</p></div></a></article>
+<article class="work-card"><div class="art-frame"><img src="work/assets/research/neurosymbolic-project.svg" alt="交通事件预测、通行规则和轨迹规划的神经符号联合框架" width="980" height="603" loading="lazy" decoding="async"></div><a href="work/planning.html"><div class="work-info"><div class="work-title"><h3>可解释自动驾驶决策与规划</h3></div><p>邻车从匝道汇入时，怎样根据它的动向和通行规则，判断该保持车速还是提前减速？</p></div></a></article>
+<article class="work-card"><div class="art-frame"><img src="assets/research-desk/swimlanes.svg" alt="双模型科研工作流，包含独立提案、审查、验收与归档" width="1224" height="1546" loading="lazy" decoding="async"></div><a href="work/workbench.html"><div class="work-info"><div class="work-title"><h3>双模型科研工作台</h3></div><p>我让 Gemini 4 Neon 和 GPT-6.3 Astra 分头提案，再用同一个实验检验两种判断。</p></div></a></article>
+<article class="work-card"><div class="art-frame"><img src="work/product-figures/vehicle-coze-readable.svg" alt="改制车 AI 助手的 Coze 节点与分支" width="2100" height="1552" loading="lazy" decoding="async"></div><a href="work/developer-assistant.html"><div class="work-info"><div class="work-title"><h3>改制车 AI 助手</h3></div><p>从扣子里的第一张工作流开始，看一条车型咨询怎样分流、查资料、生成答复，再回到人工评测。</p></div></a></article>
+<article class="work-card"><div class="art-frame"><img src="work/covers/interview.webp" alt="面试题本内页，列有泊车项目职责和评测方法的实际问题" width="1340" height="695" loading="lazy" decoding="async"></div><a href="work/interview.html"><div class="work-info"><div class="work-title"><h3>求职与面试工具</h3></div><p>从岗位推送到投递状态核对，再按真实题库复盘面试。</p></div></a></article>
+<article class="work-card"><div class="art-frame"><img src="work/assets/grti-cards/three-cards.webp" alt="GRTI 原版结果卡中的文献看不懂选手、论文裁缝和科研工具人" width="1980" height="660" loading="lazy" decoding="async"></div><a href="work/grti.html"><div class="work-info"><div class="work-title"><h3>GRTI 科研趣味测试</h3></div><p>回答 31 道科研日常题，看看自己的科研趣味画像。</p></div></a></article></div></section>
 <section class="life-strip" aria-labelledby="life-title"><div class="section-head"><h2 id="life-title">杰因斯坦的小窝</h2><a class="text-link" href="life.html">翻阅生活手记</a></div><div class="life-grid">
 <figure class="life-main-photo"><img src="assets/life-roll/frame-01.webp" width="1080" height="608" loading="lazy" alt="双紫支渠边，开花的山桃枝垂向水面"><figcaption><a href="life.html#album">双紫支渠的山桃</a></figcaption></figure>
 <div class="life-copy"><blockquote>从给自己写简历，<br>到给自己做专访。</blockquote><a class="text-link" href="life.html#weekday-letter">读读这几年的我</a></div>
@@ -132,7 +126,7 @@
         <div class="room-screen"><img id="still" src="assets/concerts/live-fa742bbb6bf.webp" alt="一排暖黄色光束落在乐队身上，台下伸起许多手。" loading="lazy">
           <div class="screen-copy"><p class="room-stamp" id="label">今日心情签</p>
             <h3 id="card-title">把今天交给哪一束光？</h3><p class="room-wish" id="wish">抽一张，给今天留件小事。</p>
-            <button class="draw-button" id="draw-card" type="button"><span id="draw-label">抽一张心情签</span><span aria-hidden="true">✦</span></button>
+            <button class="draw-button" id="draw-card" type="button"><span id="draw-label">抽一张心情签</span></button>
           </div>
         </div><div class="perfs" aria-hidden="true"></div>
       </div>

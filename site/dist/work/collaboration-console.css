@@ -17,7 +17,6 @@
 .cc-mast div { gap: .7rem; }
 .cc-mast strong { font-size: 1.18rem; letter-spacing: .05em; }
 .cc-mast > span { color: #d6e7d6; font-size: .85rem; }
-.cc-symbol { font-size: 1.55rem; line-height: 1; }
 .cc-layout { display: grid; grid-template-columns: minmax(145px, 21%) minmax(0, 1fr); }
 .cc-rail { background: #edf1e7; border-right: 1px solid var(--cc-rule); padding: 1.5rem 1rem; }
 .desk-page .cc-rail p, .desk-page .cc-kicker { color: #47665b; font-size: .85rem; margin: 0 0 .7rem; }
@@ -84,3 +83,45 @@
 .cc-proposals dt { font-weight: bold; font-size: .92rem; }
 .cc-proposals dd { margin: .2rem 0 0; font-size: .92rem; line-height: 1.55; }
 @media (max-width: 540px) { .cc-proposals dl { grid-template-columns: 1fr; } }
+
+/* Read the six passages beside the original workflow at larger widths. */
+#roles .desk-story {margin-top:clamp(18px,3vw,42px)}
+#roles .desk-flow {margin:0 auto 30px}
+#roles .desk-script {list-style:none;padding:0;margin:0;counter-reset:passage}
+#roles .desk-script li {counter-increment:passage;position:relative;padding:0 0 clamp(20px,3.4vw,54px)}
+#roles .desk-script li:last-child {padding-bottom:0}
+#roles .desk-script h3 {display:flex;align-items:baseline;gap:.6em;margin:0 0 .85em;text-wrap:pretty}
+#roles .desk-script h3::before {content:counter(passage,decimal-leading-zero);color:#956249;font-weight:500;font-size:.77em;font-style:italic;letter-spacing:.02em}
+#roles .desk-script p {margin:0 0 .73em}
+#roles .desk-script p:last-child {margin-bottom:0}
+#roles code {color:#815438;font:600 .93em/1 var(--serif,serif)}
+@media (min-width:940px) and (min-height:680px) {
+  #roles .desk-story {display:grid;align-items:start;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(35px,4.4vw,80px)}
+  #roles .desk-flow {position:sticky;top:calc(var(--mast,72px) + 22px);width:min(100%,calc(79svh - 132px));align-self:start;margin:0 auto}
+  #roles .desk-script li {padding-bottom:clamp(44px,7vh,90px)}
+  #roles .desk-script li:last-child {padding-bottom:3rem}
+  #roles .desk-script h3 {transition:color .28s}
+  #roles .is-reading li.here h3 {color:#85432d}
+  #roles .is-reading .desk-zoom:not(:hover,:focus) img {
+    mask-image:linear-gradient(#0008, #0008 calc(var(--focus-a,0%) - 2.4%),#000 var(--focus-a,0%),#000 var(--focus-b,100%),#0008 calc(var(--focus-b,100%) + 2.4%),#0008);
+  }
+}
+#console .cc-actions {flex-wrap:wrap;row-gap:10px}
+#console .cc-crew li span {font-variant-numeric:tabular-nums;line-height:1.65}
+#console .cc-crew b {font-size:1rem}
+#console [data-work-id] {font-variant-numeric:tabular-nums}
+#console .cc-kicker {flex-wrap:wrap}
+#console .cc-purpose-motion {display:inline-block;white-space:nowrap}
+#console .cc-receipt li:last-child {color:#24493e}
+#console .cc-receipt li {padding-bottom:.82em}
+#console [data-stage] {max-width:100%}
+#console .cc-board :is(select,input){max-width:100%}
+@media (max-width:680px) {
+  #console .cc-crew ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  #console .cc-crew b,#console .cc-crew li span {display:block;font-size:.82rem}
+  #console .cc-crew li span::before {content:none}
+  #console .cc-crew li {min-width:0}
+  #console .cc-bind :is(input,select) {font-size:16px}
+  #console .cc-mast {flex-wrap:wrap}
+  #console .cc-actions button {min-height:44px}
+}

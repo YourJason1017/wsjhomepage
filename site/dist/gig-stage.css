@@ -10,8 +10,6 @@
 .live-calendar[data-yr="2021"] { --sticky:#ffd6a1; --sticky-line:#7a4127; --cal-edge:#bd9584 }
 .gig-hand-title { display:flex; align-items:center; min-width:0; gap:clamp(7px,1.15vw,22px) }
 .gig-hand-title h2 { position:relative; isolation:isolate; white-space:nowrap }
-.gig-hand-title h2 svg { position:absolute; width:102%; left:-1%; height:.38em; bottom:-.24em; z-index:-1; overflow:visible }
-.gig-star { width:clamp(33px,3.8vw,52px); height:auto; transform:rotate(12deg) translateY(-15%); overflow:visible }
 .gig-buddy { position:relative; flex:none; display:grid; place-items:center; width:clamp(84px,8.2vw,115px); height:clamp(124px,11vw,155px) }
 .gig-buddy::before { content:""; position:absolute; top:21%; left:0; width:100%; aspect-ratio:1; background:radial-gradient(#fffcf5b0 .9px,transparent 1.35px) 0 0/7px 7px,var(--sticky); border-radius:47% 52% 51% 49%; transform:rotate(20deg); transition:background-color .4s }
 .gig-pal { display:grid; place-items:center; position:absolute; inset:0; transform-origin:center 88% }
@@ -105,7 +103,6 @@
  .gig-buddy i+i { font-size:1rem }
  .gig-hand-title { gap:12px }
  .music-shell .gig-hand-title h2 { font-size:clamp(1.45rem,7.7vw,2rem) }
- .gig-star { width:30px }
  .cal-year button { padding-inline:0; font-size:clamp(.91rem,4.25vw,1.12rem) }
  .cal-desk { padding:24px 8px 8px }
  .cal-rings i { width:7px; height:23px }
@@ -119,7 +116,6 @@
 }
 @media(max-width:370px) {
  .gig-hand-title { gap:8px }
- .gig-star { width:24px }
  .gig-buddy { width:53px; height:88px }
  .gig-wave { display:none }
  .gig-punch { display:none }
@@ -134,8 +130,6 @@
  @keyframes live-spill { from { rotate:-13deg; opacity:.25 } to { rotate:24deg; opacity:.95 } }
  .live-calendar.in-stage .gig-hand-title h2 path { stroke-dasharray:1; animation:music-pen .88s ease-out both }
  @keyframes music-pen { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
- .live-calendar.in-stage .gig-star { animation:live-star 1.75s ease-in-out 2 alternate }
- @keyframes live-star { 0%,100% { rotate:-8deg } 50% { rotate:12deg; scale:1.08 } }
  .live-calendar.in-stage .gig-buddy i { animation:note-in 2.1s ease-in-out 2 both }
  .live-calendar.in-stage .gig-buddy i+i { animation-delay:.52s }
  @keyframes note-in { from { translate:0 8px; opacity:.3 } 65% { translate:4px -5px; opacity:1 } to { translate:0 } }
@@ -159,5 +153,5 @@
  }
 }
 @media(prefers-reduced-motion:reduce) {
- .concert-page :is(.gig-wave,.gig-lights,.gig-star,.cal-marker,.cal-ticket,.gig-buddy,.cal-feature,.poster-enlarge,.album-print,.year-switch,.cal-desk) { animation:none!important; transition:none!important }
+ .concert-page :is(.gig-wave,.gig-lights,.cal-marker,.cal-ticket,.gig-buddy,.cal-feature,.poster-enlarge,.album-print,.year-switch,.cal-desk) { animation:none!important; transition:none!important }
 }

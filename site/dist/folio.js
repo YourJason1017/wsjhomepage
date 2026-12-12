@@ -10,8 +10,7 @@
   top.title = '回到顶部';
   top.innerHTML = '<span class="folio-portrait" aria-hidden="true"></span>'
     + '<svg class="folio-ring" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor"><circle class="folio-track" cx="28" cy="28" r="26"/><circle class="folio-ink" cx="28" cy="28" r="26" pathLength="1" transform="rotate(-90 28 28)"/></svg>'
-    + '<svg class="folio-up" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor" stroke="#fffbee" stroke-width="2"/><path d="M13 18.3V7.8m-4.8 4.8 4.8-4.8 4.8 4.8" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/></svg>'
-    + '<svg class="folio-spark" viewBox="0 0 22 26" aria-hidden="true"><path d="M9 0Q10 9 17 10Q10 11 9 20Q8 11 1 10Q8 9 9 0Z" fill="#f9c757" stroke="#904724"/><path d="M17 16Q18 20 21 21Q18 22 17 26Q16 22 13 21Q16 20 17 16Z" fill="#a64725"/></svg>';
+    + '<svg class="folio-up" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor" stroke="#fffbee" stroke-width="2"/><path d="M13 18.3V7.8m-4.8 4.8 4.8-4.8 4.8 4.8" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/></svg>';
   top.inert = true;
   document.body.append(top);
   const ring = top.querySelector('.folio-ink');
@@ -46,7 +45,7 @@
   });
 
   // Ink blooms only for deliberate actions. Keep text links and image controls clean.
-  const targets = '.filters button,.album-controls button,.cal-pager button,.cal-year button,.field-copy,.shelf-star,.cal-toggle,.cal-turn,.shelf-reset,.quiz-next,.choices button,.draw-button';
+  const targets = '.album-controls button,.cal-pager button,.cal-year button,.field-copy,.shelf-star,.cal-toggle,.cal-turn,.shelf-reset,.quiz-next,.choices button,.draw-button';
   document.addEventListener('click', e => {
     if (reduce.matches || !(e.target instanceof Element)) return;
     const btn=e.target.closest(targets);
