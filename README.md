@@ -12,7 +12,9 @@
 
 ## 编辑与构建
 
-网页源码和素材位于 `site/dist/`。百宝箱的科研篇、工作篇、生活篇和收藏夹在 `site/handbook/` 下的四份 Markdown 文件里。编辑后在仓库根目录使用 Python 3 依次运行以下命令。构建只用标准库。
+网页源码和素材位于 `site/dist/`。百宝箱的科研篇、工作篇、生活篇和收藏夹在 `site/handbook/` 下的四份 Markdown 文件里。生活篇的附件放在 `site/handbook/manuals/`，Skill 目录来自 `site/handbook/skills.json`，常用推荐、插图和附件阅读器由 `site/handbook/field_parts.py` 生成。附件会随网页一同公开，添加前请先检查账号、密钥与个人路径。
+
+编辑后在仓库根目录使用 Python 3.9 或更高版本依次运行以下命令。构建只用标准库。
 
 ```sh
 python site/handbook/build.py

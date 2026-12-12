@@ -4,15 +4,17 @@ import json
 import re
 from pathlib import Path
 
+from field_parts import illustration, manual_cards, manual_reader, outlined, skill_shelf
+
 BOOK = Path(__file__).resolve().parent
 DIST = BOOK.parent / "dist"
 E = html.escape
 TITLE = "杰因斯坦的百宝箱"
 TOPICS = ["怎么开口", "上下文和额度", "多助手协作", "网络排查"]
 GROUPS = {
-    "research": ("科研篇", "读论文、改代码，验证一个想法。", "从几个关键词聊起，一直聊到怎么把图讲明白。"),
-    "work": ("工作篇", "找工作、拆产品，搭起这个网站。", "面试、做产品、和人交接，还有你正在看的这个网站。"),
-    "daily": ("生活篇", "装工具、调电脑，翻翻 AI 收藏夹。", "换一台新电脑，我还想找回来的工具、设置和帖子。"),
+    "research": ("科研篇", "读论文，改代码，和 AI 一起做实验。", "从几个关键词聊起，到改图、查实验、和 AI 讨论下一步。"),
+    "work": ("工作篇", "找工作、拆产品，搭起这个网站。", "从找岗位到做作品集，还有我怎么向 AI 提要求、设定时任务。"),
+    "daily": ("生活篇", "装工具、调电脑，翻翻 AI 收藏夹。", "工具和教程、账号订阅、我常用的 Skill，还有那些电脑出毛病的夜晚。"),
 }
 # One record per short essay. Pairs preserve the author/team relation for joint credits.
 CREDITS = [
@@ -81,7 +83,15 @@ def prose(text):
         i += 1
         if not line:
             continue
-        if line.startswith("## "):
+        if line in ('[[skill-favorites]]','[[skill-library]]'):
+            out.append(skill_shelf(line=='[[skill-favorites]]'))
+        elif line.startswith('[[manuals:') and line.endswith(']]'):
+            out.append(manual_cards(line[10:-2]))
+        elif line.startswith('[[illustration:') and line.endswith(']]'):
+            out.append(illustration(line[15:-2]))
+        elif line.startswith('>> '):
+            out.append('<blockquote class="chat-line"><p>'+E(line[3:])+'</p></blockquote>')
+        elif line.startswith("## "):
             out.append(f'<h2>{inline(line[3:])}</h2>')
         elif line.startswith("> ") or line.startswith("```"):
             if line.startswith("> "):
@@ -100,6 +110,8 @@ def prose(text):
                 rows.append(lines[i])
                 i += 1
             parts = [[td.strip() for td in row.strip("|").split("|")] for row in rows]
+            if len(parts)>1 and all(re.fullmatch(r":?-{3,}:?", cell) for cell in parts[1]):
+                del parts[1]
             head = parts[0]
             assert all(len(row)==len(head) for row in parts)
             out.append(f'<table class="field-table cols-{len(head)}"><thead><tr>'+''.join('<th scope="col">'+E(v)+'</th>' for v in head)+'</tr></thead><tbody>')
@@ -186,10 +198,11 @@ def handbook(index):
 <article class="field-essay">
 <header><div class="field-folio">{icon(key)}<a href="#{key}">{label}</a><em>{num:02} / {len(items):02}</em></div>
 <h1 tabindex="-1">{E(title)}</h1></header>
-{prose(body)}
+{outlined(url[1:],prose(body))}
 <nav class="turn-leaf" aria-label="前后章节"><a rel="prev" href="{prev[0]}"><span>← 上一页</span>{E(prev[1])}</a><a rel="next" href="{following[0]}"><span>下一页 →</span>{E(following[1])}</a></nav>
 </article></div>
 </section>''')
+    panels.append(manual_reader(''.join(panels),prose))
     write('handbook.html',shell(TITLE,'科研、工作和生活。读论文，改开源代码，实习与求职，AI 工具，网络排障与我的收藏夹。','field-notes','\n'.join(panels)))
 
 def favorites(index):
