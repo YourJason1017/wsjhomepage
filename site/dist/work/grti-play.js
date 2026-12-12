@@ -3,6 +3,7 @@
   const {questions,dimNames,score}=window.QuizData;
   const answers=Array(questions.length).fill(null);
   let position=0;
+  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
   const id=x=>document.getElementById(x);
   function focusHeading(el){el.focus({preventScroll:true});el.scrollIntoView({block:"nearest"});}
   function render(focus=false) {
@@ -13,7 +14,12 @@
     const choices=id("quiz-choices");choices.replaceChildren();
     question.a.forEach((text,index)=>{
       const option=document.createElement("button");
-      option.type="button";option.className="quiz-choice";option.textContent=String.fromCharCode(65+index)+"．"+text;
+      option.type="button";option.className="quiz-choice";
+      const key=String.fromCharCode(65+index);
+      const letter=document.createElement("span");
+      letter.textContent=key;
+      option.setAttribute("aria-keyshortcuts",key);
+      option.append(letter,text);
       option.setAttribute("aria-pressed",String(answers[position]===index));
       option.addEventListener("click",()=>{
         answers[position]=index;
@@ -24,7 +30,14 @@
     id("quiz-prev").disabled=position===0;
     id("quiz-next").disabled=answers[position]===null;
     id("quiz-next").textContent=position===questions.length-1?"查看科研人格":"下一题";
-    if(focus)focusHeading(id("quiz-question"));
+    if(focus){
+      focusHeading(id("quiz-question"));
+      if (motion.matches) {
+        [id("quiz-question"),...choices.children].forEach((el,i)=>{
+          el.animate([{opacity:.15,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:200,delay:i*28,fill:"backwards",easing:"ease-out"});
+        });
+      }
+    }
   }
   function svgElement(name,attrs) {
     const node=document.createElementNS("http://www.w3.org/2000/svg",name);
@@ -73,6 +86,22 @@
   });
   id("quiz-restart").addEventListener("click",()=>{
     answers.fill(null);position=0;id("quiz-result").hidden=true;id("quiz-stage").hidden=false;render(true);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.isComposing || e.repeat || e.altKey || e.metaKey || e.ctrlKey || id('quiz-stage').hidden ||
+       document.querySelector('dialog[open]') || e.target.closest('input,textarea,select,[contenteditable=true]')) return;
+    if (e.target!==document.body && !id('quiz-stage').contains(e.target)) return;
+    const box = id('quiz-stage').getBoundingClientRect();
+    if (box.bottom<100 || box.top>innerHeight) return;
+    const choice='abcd'.indexOf(e.key.toLowerCase());
+    if(choice>=0){
+      const btn=id('quiz-choices').children[choice];
+      btn?.click();
+      btn?.focus({preventScroll:true});
+    } else if (e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      id(e.key==='ArrowLeft'?'quiz-prev':'quiz-next').click();
+    }
   });
   render();
 })();

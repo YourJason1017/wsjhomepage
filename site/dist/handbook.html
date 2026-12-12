@@ -1,41 +1,519 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7ef"><title>杰因斯坦的百宝箱 · Jason Wu’s Channel</title><meta name="description" content="杰因斯坦收藏的工具、浏览器插件和科研生活笔记。查找教程、挑选 AI 工具，或翻看实验和组会上遇到的问题。"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="chapters.css"><link rel="stylesheet" href="toolbox.css"><script src="site.js" defer></script><script src="chapters.js" defer></script><link rel="stylesheet" href="channel-type.css"><link rel="stylesheet" href="image-view.css"><script defer src="image-view.js"></script><link rel="icon" type="image/png" href="assets/channel/jw-mark.png"><link rel="stylesheet" href="reading-layout.css"></head><body class="chapter-page toolbox-page"><a class="chapter-skip" href="#main">跳到正文</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="index.html#works">精选作品</a><a href="research.html">科研</a><a href="handbook.html" aria-current="page">百宝箱</a><a href="concerts.html#annual-posters">音乐现场</a><a href="life.html">生活手记</a><a href="about.html">关于我</a></nav></div></header><main id="main" class="chapter-main"><div class="chapter-shell"><header class="box-hero">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7ef"><title>杰因斯坦的百宝箱 · Jason Wu’s Channel</title><meta name="description" content="吴世杰的实用笔记和常用工具。按问题查阅 SSH 排障、AI 订阅、建站备案、文献精读、科研绘图和代码调试。"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="chapters.css"><link rel="stylesheet" href="toolbox.css"><script src="site.js" defer></script><script src="chapters.js" defer></script><link rel="stylesheet" href="channel-type.css"><link rel="stylesheet" href="image-view.css"><script defer src="image-view.js"></script><link rel="icon" type="image/png" href="assets/channel/jw-mark.png"><link rel="stylesheet" href="reading-layout.css"></head><body class="chapter-page toolbox-page"><a class="chapter-skip" href="#main">跳到正文</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="index.html#works">精选作品</a><a href="research.html">科研</a><a href="handbook.html" aria-current="page">百宝箱</a><a href="concerts.html">音乐现场</a><a href="life.html">生活手记</a><a href="index.html#screening-room">天秤放映室</a><a href="about.html">关于我</a></nav></div></header><main id="main" class="chapter-main"><div class="chapter-shell">
+<header class="box-hero">
   <div class="box-intro"><h1><span>杰因斯坦的</span>百宝箱</h1>
-    <p class="chapter-deck">收藏夹里有些链接，我总会回来找。读论文时顺着引用往前翻，发公众号前把图重新排一遍，这些顺手的小工具都放在这儿。再往下翻，还有我做实验时给自己留的笔记。</p>
-    <div class="box-actions"><a class="box-button" href="#tool-drawer">打开工具抽屉</a><a href="https://aa724em66l9.feishu.cn/docx/TG6Vdqxzhoc61xxTMrWcLelynXg" target="_blank" rel="noopener noreferrer">读飞书里的《百宝箱》</a></div>
+    <p class="chapter-deck">上次 SSH 连不上，我是怎么修好的？论文里的图，又是用什么画的？</p>
+    <div class="box-actions"><a class="box-button" href="#notes">翻我的笔记</a><a href="#tool-drawer">找工具与教程</a><a href="https://aa724em66l9.feishu.cn/docx/TG6Vdqxzhoc61xxTMrWcLelynXg" target="_blank" rel="noopener noreferrer">飞书原文 ↗</a></div>
   </div>
   <div class="box-illustration"><div class="box-card card-back"></div><div class="box-card card-front"></div>
     <img src="assets/channel/notebook.webp" alt="抱着研究笔记的杰因斯坦" class="box-character" width="200" height="240">
     <div class="box-pocket"><span>杰因斯坦的小窝</span></div></div>
-</header><div class="reader-layout"><aside class="reader-sidebar"><nav class="reader-nav" aria-label="百宝箱目录"><p class="chapter-kicker">箱子里有什么</p><details class="reader-details"><summary>你需要的工具</summary><div><a href="#tools-network">网络工具</a><a href="#tool-accounts">Google 账号和 Google Play</a><a href="#tool-extensions">Chrome 插件</a><a href="#tool-ai">AI 工具与编程</a><a href="#tool-research">查文献、找数据和实验示例</a><a href="#tool-diagrams">论文画图与排版</a><a href="#tool-writing">写公众号、改文件</a></div></details><details class="reader-details"><summary>网络与工作站<span>3 问</span></summary><div><a href="#q01">工作站连不上校园网，该先看哪里？</a><a href="#q02">拿到单位提供的代理配置，怎样导入并保留 SSH？</a><a href="#q03">在终端能连的服务器，换到 WorkBuddy、Codex 或 Claude Code 怎么查？</a></div></details><details class="reader-details"><summary>账号与日常工具<span>3 问</span></summary><div><a href="#q04">ChatGPT 登录后还是免费版，怎样先确认账号？</a><a href="#q05">学校账号登录不了 Gemini，是没开通还是登错了？</a><a href="#q06">论文 PDF 已经下载，Zotero 里怎么没有作者和年份？</a></div></details><details class="reader-details"><summary>科研与组会<span>7 问</span></summary><div><a href="#q07">读完一篇论文，怎么留下一条下次还值得查的问题？</a><a href="#q08">一个想法太大，怎样设计第一轮对照实验？</a><a href="#q09">复现代码出错，怎样确定是单个项目的问题还是两个项目接不上？</a><a href="#q10">两种方法放在一张图里，怎样让别人看得懂？</a><a href="#q11">审稿人问“为什么失败”，怎样写出能复核的回复？</a><a href="#q12">做了一周还没跑通，组会上怎么讲、会后怎么接着做？</a><a href="#q13">几周后再打开旧实验，怎么找回那张图和下一步？</a></div></details><details class="reader-details"><summary>使用 AI 的核对方法<span>1 问</span></summary><div><a href="#q14">让 AI 整理一份材料，怎样核对来源、数字和本人贡献？</a></div></details></nav></aside><div class="reader-body"><div class="reader-controls"><form class="reader-search" role="search"><label for="question-search">在百宝箱里找一找</label><div><input type="search" id="question-search" placeholder="试试 Zotero、公众号、组会…"><button type="reset" aria-label="清空搜索" hidden>清空</button></div></form><p class="reader-results" id="reader-results" aria-live="polite">29 个工具条目 · 14 篇问题笔记</p></div><div class="reader-empty" hidden><h2>没找到这个关键词</h2><p>换个词试试，比如“排版”“文献”或“组会”。</p></div><div class="box-section-intro" id="tool-drawer"><h2>你需要的工具</h2></div>
-<section class="tool-group" id="tools-network" data-reader-section><h2>网络工具</h2><ul><li class="tool-entry" data-tool><h3>Clash Verge Rev</h3><div class="tool-links"><a href="https://www.clashverge.dev/guide/quickstart.html" target="_blank" rel="noopener noreferrer">桌面端快速入门</a></div></li>
-<li class="tool-entry" data-tool><h3>FlClash</h3><div class="tool-links"><a href="https://github.com/concord-net/FlClash/blob/main/README_zh_CN.md" target="_blank" rel="noopener noreferrer">中文安装说明</a></div></li>
-<li class="tool-entry" data-tool><h3>Clash for Android</h3><div class="tool-links"><a href="https://clashapp.org/zh-CN/clash-client/clash-for-android.html" target="_blank" rel="noopener noreferrer">旧版客户端使用说明</a></div></li></ul></section>
-<section class="tool-group" id="tool-accounts" data-reader-section><h2>Google 账号和 Google Play</h2><ul><li class="tool-entry" data-tool><h3>Google 账号</h3><div class="tool-links"><a href="https://support.google.com/accounts/answer/27441?hl=zh-Hans" target="_blank" rel="noopener noreferrer">创建账号</a><span aria-hidden="true"> · </span><a href="https://support.google.com/accounts/answer/114129?hl=zh-Hans" target="_blank" rel="noopener noreferrer">验证手机号</a><span aria-hidden="true"> · </span><a href="https://support.google.com/accounts/answer/10071085?hl=zh-Hans" target="_blank" rel="noopener noreferrer">收到年龄验证提示</a></div></li>
-<li class="tool-entry" data-tool><h3>Google Play</h3><div class="tool-links"><a href="https://support.google.com/googleplay/answer/190860?hl=zh-Hans" target="_blank" rel="noopener noreferrer">找回手机上的 Play 商店</a><span aria-hidden="true"> · </span><a href="https://support.google.com/googleplay/answer/113409?hl=zh-Hans" target="_blank" rel="noopener noreferrer">下载安装应用</a></div></li></ul></section>
-<section class="tool-group" id="tool-extensions" data-reader-section><h2>Chrome 插件</h2><ul><li class="tool-entry" data-tool><h3>Google 学术搜索按钮</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/google-scholar-button/ldipcbpaocekfooobnbcddclnhejkcpn?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://scholar.googleblog.com/2020/09/scholar-button-browser-extension-update.html" target="_blank" rel="noopener noreferrer">选中论文标题，找全文和引用</a></div></li>
+
+</header>
+<div class="reader-layout">
+<aside class="reader-sidebar"><nav class="reader-nav" aria-label="百宝箱目录">
+<details class="reader-details"><summary>SSH 与网络排查</summary><div><a href="#q01">在学校连得上，回家 SSH 就超时了</a><a href="#q02">网页正常，桌面端却一直在重连</a><a href="#q03">为什么 AI 客户端连不上我的服务器？</a><a href="#addr-change">换了 Wi-Fi，原来可用的 SSH 配置突然报错</a><a href="#remote-screen">Ubuntu 只剩下 1024 × 768，还能从哪里查？</a></div></details>
+<details class="reader-details"><summary>AI 充值与账号</summary><div><a href="#chatgpt-jp">在电脑上订阅 ChatGPT，日区在哪里选？</a><a href="#mobile-billing">通过手机订阅，换地区要去哪个商店？</a><a href="#q04">付过款，打开 ChatGPT 还是免费版</a><a href="#q05">Google AI Pro 开通以后，Gemini 为什么还没变？</a></div></details>
+<details class="reader-details"><summary>个人网站与备案</summary><div><a href="#icp">给自己的域名办腾讯云备案</a><a href="#dns-https">预览链接能打开，自己的域名却不能访问</a><a href="#site-update">更新作品集，先把本地版和网页版各点一遍</a></div></details>
+<details class="reader-details"><summary>找论文与精读</summary><div><a href="#trace-paper">手上只有一篇论文，怎么找下一篇？</a><a href="#q06">存进 Zotero 的只有 PDF，作者和年份去哪了？</a><a href="#q07">用 AI 读论文，怎样把一句结论对回原页？</a><a href="#zotero-note">读过几十篇，怎么把散落的批注串起来？</a><a href="#zotero-sync">换台电脑，能搜到标题却打不开全文</a></div></details>
+<details class="reader-details"><summary>绘图与排版</summary><div><a href="#figure-plan">流程图、模型图、实验图，各用什么画？</a><a href="#figure-prompt">让 AI 画架构图前，先把箭头核一遍</a><a href="#q10">同一张曲线图，投影很漂亮，贴进论文却看不清</a><a href="#latex-pic">往双栏论文里插图，怎么让它刚好放进一栏？</a></div></details>
+<details class="reader-details"><summary>写代码与问 AI</summary><div><a href="#brief">把「帮我优化一下」改成能验收的要求</a><a href="#q09">代码跑不通，我先让 AI 找出第一处分歧</a><a href="#agent-rules">项目说明写多长，编程助手才用得上？</a><a href="#second-read">两个编程助手一起用，第二个该看什么？</a><a href="#q14">要 AI 帮忙写作，怎么留住自己的口吻？</a></div></details>
+<details class="reader-details"><summary>实验、论文与组会</summary><div><a href="#q08">两次结果差了几个点，先别急着夸新模型</a><a href="#q13">几周后再打开一张图，怎么找到当时的实验？</a><a href="#q11">审稿人追问失败原因，我怎样组织一段回复？</a><a href="#q12">组会只有五分钟，没跑通的实验怎么讲？</a></div></details>
+<details class="reader-details"><summary>换电脑与整理文件</summary><div><a href="#keep-session">只有一条 Antigravity 会话打不开，先保住什么？</a><a href="#move-files">C 盘快满，哪些东西适合先搬？</a><a href="#wechat-layout">公众号发出去才发现换行很怪，怎么提前看？</a></div></details>
+<details class="reader-details"><summary>工具与教程</summary><div><a href="#tools-network">网络工具</a><a href="#tool-accounts">Google 账号和 Google Play</a><a href="#tool-extensions">Chrome 插件</a><a href="#tool-ai">AI 工具与编程</a><a href="#tool-research">查文献、找数据和实验示例</a><a href="#tool-diagrams">论文画图与排版</a><a href="#tool-writing">写公众号、改文件</a><a href="#tool-web">网站上线</a></div></details>
+</nav></aside>
+<div class="reader-body">
+  <div class="reader-controls">
+    <form class="reader-search" role="search">
+      <label for="question-search" class="sr-only">查找笔记或工具</label>
+      <div><input type="search" id="question-search" placeholder="搜 SSH、AI 充值、读论文、备案…" autocomplete="off" enterkeyhint="search"><button type="reset" aria-label="清空搜索" hidden>清空</button></div>
+    </form>
+    <p class="reader-results" id="reader-results" aria-live="polite">33 篇笔记 · 42 个工具</p>
+  </div>
+  <div class="reader-empty" hidden><h2>没找到这个关键词</h2><p>试着搜「图表」「订阅」或「代码」，也可以清空后按目录翻阅。</p></div>
+  <div class="box-section-intro notes-heading" id="notes" data-chapter="我的笔记"><h2>我的笔记</h2></div>
+  <section class="reader-section" id="network" data-reader-section><h2>SSH 与网络排查</h2>
+<details class="reader-question" id="q01" data-question data-keywords="服务器 校园网 访问超时 端口 ping IPv6 Windows 登录">
+<summary><h3>在学校连得上，回家 SSH 就超时了</h3></summary>
+<div class="note-text"><p>我在家里遇到过一台能响应 ping、却迟迟不让我登录的服务器。把结果和在学校时的记录对照，才看出两条网络路径的区别。</p>
+<ol class="note-steps">
+<li><h4>认准地址</h4><p>在能连接的环境里运行 ssh -G lab-server，记下实际的 HostName、User 和 Port。这里的 lab-server 代表你给服务器起的别名。</p></li>
+<li><h4>只测自己的服务器</h4><p>在两处网络分别检查同一个地址和端口。能 ping 通只说明有回包，还得看 TcpTestSucceeded。仅在校外失败，先确认学校提供的远程接入方式和机房访问范围。</p></li>
+<li><h4>看错误停在哪儿</h4><p>超时先查网络。Connection refused 时请管理员核对监听端口。看到 Permission denied 时，连接已到认证环节，转查用户名和所用密钥。主机指纹变了，先向管理员核对。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>PowerShell · 使用自己的 SSH 别名</strong></div>
+<pre><code>$server = "lab-server"
+$cfg = ssh -G $server
+$addr = ($cfg | Select-String '^hostname ').Line -replace '^hostname ', ''
+$port = ($cfg | Select-String '^port ').Line -replace '^port ', ''
+Test-NetConnection -ComputerName $addr -Port $port</code></pre></div>
+<div class="note-links"><a href="https://learn.microsoft.com/zh-cn/powershell/module/nettcpip/test-netconnection" target="_blank" rel="noopener noreferrer">检查指定端口</a><a href="https://man.openbsd.org/ssh_config" target="_blank" rel="noopener noreferrer">OpenSSH 配置</a></div>
+</div></details>
+<details class="reader-question" id="q02" data-question data-keywords="断网 修复网络 TUN 分流 代理 Codex reconnecting 连不上 WiFi 网络诊断">
+<summary><h3>网页正常，桌面端却一直在重连</h3></summary>
+<div class="note-text"><p>测速很快，飞书却一直打不开。我排查校园网时发现，桌面应用和网页走哪条路径，光看测速结果根本猜不出来。</p>
+<ol class="note-steps">
+<li><h4>一次只跑一项</h4><p>先停下大文件传输，记下当前 Wi-Fi 的信号和频段。用同一个能公开访问的地址，依次试浏览器、终端和桌面端。再用手机热点复测同一组，记录哪一步变了。</p></li>
+<li><h4>把解析和连接分开看</h4><p>Resolve-DnsName 查域名能否解析。能解析时，继续看目标服务端口能否连接。网页能开而桌面端失败，再核对系统代理、应用自己的代理和终端环境变量。</p></li>
+<li><h4>检查实际命中的规则</h4><p>我在 FlClash 里遇到过全局和规则模式选中不同策略组。先备份配置，观察失败请求命中了哪一条。一次只改一项，重开应用后把网页、桌面端和服务器都试一遍。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>PowerShell · 以公开网页为例</strong></div>
+<pre><code>netsh wlan show interfaces
+Resolve-DnsName www.microsoft.com
+Test-NetConnection www.microsoft.com -Port 443</code></pre></div>
+<div class="note-links"><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan" target="_blank" rel="noopener noreferrer">Windows 无线诊断</a><a href="https://learn.microsoft.com/zh-cn/powershell/module/dnsclient/resolve-dnsname" target="_blank" rel="noopener noreferrer">检查域名解析</a><a href="https://x.com/zuozizhen/status/2126993033778315418" target="_blank" rel="noopener noreferrer">网络排查提问示例</a></div>
+</div></details>
+<details class="reader-question" id="q03" data-question data-keywords="AI 连接服务器 PowerShell SSH WSL Codex Antigravity WorkBuddy Claude Code 终端 config 身份验证">
+<summary><h3>为什么 AI 客户端连不上我的服务器？</h3></summary>
+<div class="note-text"><p>我会先问一句，刚才这条命令究竟在哪台机器上跑的？同一个窗口里，本机 PowerShell、WSL 和远程终端可能各读各的配置。</p>
+<ol class="note-steps">
+<li><h4>在两端对照</h4><p>分别确认当前用户、主目录和 SSH 程序位置。比较 ssh -G 输出里的主机、端口、用户名和身份文件。若别名仍原样出现在 hostname 后面，就回头看配置文件是否被读取。</p></li>
+<li><h4>先由本人连一次</h4><p>核对服务器指纹，在自己的终端完成首次连接。私钥和口令留在本机。只有获准使用终端的工具才能接着试，把权限限制在本次任务需要的范围。</p></li>
+<li><h4>只取回主机名</h4><p>再让工具用非交互方式连接。成功时核对回传的主机名。若普通登录要输入口令，而这一步直接失败，就检查密钥代理和执行账号，先别启动训练。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>换成已配置的别名后执行</strong></div>
+<pre><code>ssh -G lab-server
+ssh -o BatchMode=yes -o ConnectTimeout=10 lab-server hostname</code></pre></div>
+<div class="note-links"><a href="https://learn.microsoft.com/zh-cn/windows-server/administration/openssh/openssh_keymanagement" target="_blank" rel="noopener noreferrer">Windows 密钥管理</a><a href="https://ubuntu.com/server/docs/openssh-server/" target="_blank" rel="noopener noreferrer">Ubuntu 的 SSH 设置</a></div>
+</div></details>
+<details class="reader-question" id="addr-change" data-question data-keywords="IPv6 BindAddress WLAN 移动网络 FlClash SSH 绑定网卡">
+<summary><h3>换了 Wi-Fi，原来可用的 SSH 配置突然报错</h3></summary>
+<div class="note-text"><p>如果报错里有 Cannot assign requested address，我会先检查本机。之前为了指定校园网出口，我给一台服务器固定过本机 IPv6 地址。换网以后，这个地址已经不在网卡上了。</p>
+<ol class="note-steps">
+<li><h4>核对本机</h4><p>用 ipconfig 查看当前网卡，再对照 ssh -G 输出里的 bindaddress。HostName 是要去的地方，BindAddress 是自己从哪里出发。</p></li>
+<li><h4>先做一次可撤回的验证</h4><p>备份个人配置，只检查受影响的那一段 Host。对已经失效的本机绑定，先在配置副本里注释掉该行，再用 ssh -F 指定副本试连。</p></li>
+<li><h4>复查两边</h4><p>确认需要的学校网络或官方远程接入已经连接。重新连一次服务器，再开平时使用的网页。只在当前网络有效的临时地址别写进通用模板。</p></li>
+</ol>
+<div class="note-links"><a href="https://man.openbsd.org/ssh_config" target="_blank" rel="noopener noreferrer">OpenSSH 配置</a><a href="https://learn.microsoft.com/zh-cn/powershell/module/nettcpip/test-netconnection" target="_blank" rel="noopener noreferrer">检查指定端口</a></div>
+</div></details>
+<details class="reader-question" id="remote-screen" data-question data-keywords="Ubuntu 分辨率 显卡 驱动 内核 服务器 低分辨率 屏幕">
+<summary><h3>Ubuntu 只剩下 1024 × 768，还能从哪里查？</h3></summary>
+<div class="note-text"><p>我遇到的那次故障，屏幕还能亮，系统却没加载与当前内核匹配的显卡驱动。分辨率下拉框里当然找不到原来的选项。</p>
+<ol class="note-steps">
+<li><h4>先确认是哪一层</h4><p>如果只有远程桌面变小，先查客户端的缩放与分辨率。若本地显示器也一样，就把当前内核、驱动模块和显卡识别情况放在一起看。</p></li>
+<li><h4>把结果交给维护者</h4><p>模块文件找不到、模块存在但没有加载、驱动正常但显示器识别失败，分别记录。共享机器上先确认有没有训练在跑，再由管理员选择维护时间。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>Ubuntu · 四条只读检查</strong></div>
+<pre><code>uname -r
+dkms status
+modinfo -F filename nvidia
+nvidia-smi</code></pre></div>
+<div class="note-links"><a href="https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/" target="_blank" rel="noopener noreferrer">Ubuntu 驱动文档</a></div>
+</div></details>
+</section>
+<section class="reader-section" id="tools" data-reader-section><h2>AI 充值与账号</h2>
+<details class="reader-question" id="chatgpt-jp" data-question data-keywords="AI 充值 ChatGPT Plus Pro 日区 日本区 切换 付款 换区 JPY 网页 订阅 价格">
+<summary><h3>在电脑上订阅 ChatGPT，日区在哪里选？</h3></summary>
+<div class="note-text"><p>我用过日区，最容易看混的是页面语言、定价地区和已有订阅的扣款渠道。先看准备从哪里付款。</p>
+<ol class="note-steps">
+<li><h4>网页新订阅</h4><p>用准备长期使用的账号登录 ChatGPT，从头像菜单打开升级方案，也可以直接进定价页。拉到页面底部找到国家或地区。实际在日本且符合使用和付款条件时，选择 Japan／日本，再回到个人方案。</p></li>
+<li><h4>到结账页再核一遍</h4><p>确认实际币种是 JPY。人民币和日元都可能用 ¥，单看符号很容易弄错。再核对方案、税费、续费周期和账单地址，使用与实际情况相符的付款资料。</p></li>
+<li><h4>已经在扣款</h4><p>查原订单和订阅管理页。换定价页显示地区，不会替你迁移已有订单。在原渠道确认续费安排和到期时间，需要变更时按该渠道提示操作，避免再开一份。</p></li>
+<li><h4>没有对应选项</h4><p>先看所在地是否在服务支持范围内。即使页面显示了日元，也不代表账号和支付方式一定符合条件。若看不到选择器，直接查官方说明或联系支持。</p></li>
+</ol>
+<div class="note-links"><a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener noreferrer">查看方案</a><a href="https://help.openai.com/zh-hans-cn/articles/7905739-chatgpt-ios-app-upgrading-to-a-paid-subscription" target="_blank" rel="noopener noreferrer">定价页如何选地区</a><a href="https://help.openai.com/en/articles/10421635-multicurrency-billing" target="_blank" rel="noopener noreferrer">网页计费与币种</a><a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" target="_blank" rel="noopener noreferrer">ChatGPT 支持地区</a></div>
+</div></details>
+<details class="reader-question" id="mobile-billing" data-question data-keywords="日本区 日区 切换地区 AI 充值 苹果手机 安卓 谷歌 Play 订阅 Apple ID">
+<summary><h3>通过手机订阅，换地区要去哪个商店？</h3></summary>
+<div class="note-text"><p>先去收据上写的商店看。网页、App Store 和 Google Play 分开管理，手机系统语言不会改变订阅渠道。</p>
+<ol class="note-steps">
+<li><h4>iPhone</h4><p>实际迁居后，进入「设置 → 姓名 → 媒体与购买项目 → 查看账户 → 国家或地区」。按提示处理余额、未到期的订阅和家庭共享，再选择新地区，填写对应的真实付款信息和账单地址。</p></li>
+<li><h4>Android</h4><p>在新的国家或地区，打开 Play 商店，依次看「头像 → 设置 → 常规 → 账号和设备偏好设置 → 国家/地区和个人资料」。需要当地付款方式。Google 对更改间隔和家庭组有要求，先看下方最新说明。</p></li>
+<li><h4>原来的订单</h4><p>换区前先查订阅列表，在原渠道确认剩余权益和下次扣费。换区可能影响旧余额和部分应用的使用，别为了试一个价格贸然改整套商店设置。</p></li>
+</ol>
+<div class="note-links"><a href="https://support.apple.com/zh-cn/118283" target="_blank" rel="noopener noreferrer">更改 Apple 账户地区</a><a href="https://support.google.com/googleplay/answer/7431675?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Google Play 地区设置</a><a href="https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web" target="_blank" rel="noopener noreferrer">避免重复订阅</a></div>
+</div></details>
+<details class="reader-question" id="q04" data-question data-keywords="续费 重复扣费 支付 ChatGPT 订阅失败 恢复 账号 Apple ChatGPT Plus 充值">
+<summary><h3>付过款，打开 ChatGPT 还是免费版</h3></summary>
+<div class="note-text"><p>先别再点一次购买。我要找的是哪一个账号，在什么地方，买了什么。</p>
+<ol class="note-steps">
+<li><h4>对订单</h4><p>找到最近一次成功收据，分清网页订阅、手机应用内购买和 API 账单。回到原订阅页面确认有效期。</p></li>
+<li><h4>对账号</h4><p>用购买时相同的登录方式进入原 ChatGPT 账号。检查是否切到另一个账号或工作区。苹果登录还要留意当时有没有隐藏邮箱。</p></li>
+<li><h4>恢复权益</h4><p>若通过苹果付款，确认 App Store 使用购买时的 Apple 账户，再从 ChatGPT 设置或账户页选择「恢复购买」。仍未恢复时，从官方帮助中心提交必要的订单信息，别在公开截图里露出账单。</p></li>
+</ol>
+<div class="note-links"><a href="https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes" target="_blank" rel="noopener noreferrer">找回订阅</a><a href="https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web" target="_blank" rel="noopener noreferrer">避免重复订阅</a></div>
+</div></details>
+<details class="reader-question" id="q05" data-question data-keywords="AI 充值 Google One Gemini 订阅 Play 付款 学校 账号 会员">
+<summary><h3>Google AI Pro 开通以后，Gemini 为什么还没变？</h3></summary>
+<div class="note-text"><p>我开通时先后收到了商店收据和 Google One 欢迎信。前一封能查订单，后一封能帮我确认权益对应哪个账号。</p>
+<ol class="note-steps">
+<li><h4>回到购买账号</h4><p>在浏览器里单独打开一个用户配置，只登录购买时用的 Google 账号。先去 Google One 看当前方案，再从 Gemini 头像核对两边的邮箱。</p></li>
+<li><h4>区分账号类型</h4><p>个人账号的订阅与学校或单位的 Workspace 权限分开管理。学校账号受限时，先确认管理员是否开放了相应服务。</p></li>
+<li><h4>留下复查入口</h4><p>把管理订阅的入口和下一次扣费日期记在自己的日历里。若商店里已有有效订单，先从原渠道查询状态。</p></li>
+</ol>
+<div class="note-links"><a href="https://one.google.com/" target="_blank" rel="noopener noreferrer">查看 Google One</a><a href="https://support.google.com/googleone/answer/16476811?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Google AI Pro 订阅</a></div>
+</div></details>
+</section>
+<section class="reader-section" id="publish" data-reader-section><h2>个人网站与备案</h2>
+<details class="reader-question" id="icp" data-question data-keywords="腾讯云 ICP 备案 网站申请 个人主页 注册域名 公安备案 短信核验 网站上线 服务器">
+<summary><h3>给自己的域名办腾讯云备案</h3></summary>
+<div class="note-text"><p>我给 wushijie1017.cn 准备上线时，把域名、接入资源和备案进度分开记。买到域名后，先弄清网站将由哪一项服务接入。</p>
+<ol class="note-steps">
+<li><h4>准备</h4><p>如果使用中国内地接入资源，先在腾讯云备案控制台校验资源资格和域名。核对域名持有人、实名信息和备案主体。域名注册和可备案的云资源是两件事。</p></li>
+<li><h4>填报</h4><p>首次办理个人网站，按实际情况选择备案类型，填写主体、联系方式、网站名称和用途。把作品集的栏目写清楚，按页面要求完成材料上传和本人核验。</p></li>
+<li><h4>盯住短信</h4><p>提交后先由接入商审核。收到工信部短信后，在规定的 24 小时内去工信部备案系统核验。验证码只在官方页面输入，之后回控制台看管局审核状态，留意退回原因。</p></li>
+<li><h4>收到备案号后</h4><p>按要求在网站底部展示备案号并链接至工信部备案系统。再做域名接入和证书检查，网站开通后按属地要求及时办理公安联网备案。</p></li>
+</ol>
+<div class="note-links"><a href="https://cloud.tencent.com/document/product/243/18909" target="_blank" rel="noopener noreferrer">腾讯云备案流程</a><a href="https://cloud.tencent.com/document/product/243/39038" target="_blank" rel="noopener noreferrer">首次备案指引</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">工信部备案系统</a><a href="https://cloud.tencent.com/document/product/243/76865" target="_blank" rel="noopener noreferrer">备案号的放置和链接</a></div>
+</div></details>
+<details class="reader-question" id="dns-https" data-question data-keywords="上线 腾讯云 DNS CNAME SSL HTTPS 证书 自定义域名 EdgeOne Pages 解析 www">
+<summary><h3>预览链接能打开，自己的域名却不能访问</h3></summary>
+<div class="note-text"><p>我会从托管平台给的预览地址开始，一次只查一个环节。这样不会为了一个证书问题反复改首页代码。</p>
+<ol class="note-steps">
+<li><h4>先验预览地址</h4><p>部署和本地一致的静态目录，入口文件放在目录根部。除了首页，还要直接打开一篇二级作品，看相对路径能否找到图、字体和脚本。</p></li>
+<li><h4>再对解析</h4><p>在 EdgeOne 项目里添加域名，按控制台给出的目标值配置 DNS。先核对现有记录，根域和 www 分别检查。根域有其他业务时，先确认解析商支持的方式，别覆盖邮箱使用的记录。</p></li>
+<li><h4>最后看 HTTPS</h4><p>域名验证完成后检查证书状态和覆盖范围。浏览器分别打开要使用的地址，检查跳转、图片和证书。再从国内移动网络和境外网络各试一次，记录具体失败的地址。</p></li>
+</ol>
+<div class="note-links"><a href="https://pages.edgeone.ai/document/custom-domain" target="_blank" rel="noopener noreferrer">绑定自定义域名</a><a href="https://pages.edgeone.ai/document/https-configuration-overview" target="_blank" rel="noopener noreferrer">配置 HTTPS</a><a href="https://learn.microsoft.com/zh-cn/powershell/module/dnsclient/resolve-dnsname" target="_blank" rel="noopener noreferrer">检查域名解析</a></div>
+</div></details>
+<details class="reader-question" id="site-update" data-question data-keywords="GitHub 本地 index.html 静态网站 作品集 更新 发布 构建 回退">
+<summary><h3>更新作品集，先把本地版和网页版各点一遍</h3></summary>
+<div class="note-text"><p>我的主页有两个入口。本地双击打开单文件，线上用拆开的静态页面。最容易漏掉的是改了其中一份，另一份还留在昨天。</p>
+<ol class="note-steps">
+<li><h4>改源文件</h4><p>先在静态目录里改正文和资源，用相对路径。新增图片先核对清晰度、体积和公开范围，再由源码重新生成单文件。</p></li>
+<li><h4>断网自查</h4><p>用浏览器离线打开单文件，从首页点进作品，在图片上放大、前后翻页。网页预览再试一次刷新子页和复制带章节的地址。</p></li>
+<li><h4>核对将要发布的文件</h4><p>看变更列表和差异，排除原始档案、带定位的照片、收据和私密配置。发布后看实际部署的提交号，留好上一版以便退回。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>提交前的只读检查</strong></div>
+<pre><code>git status --short
+git diff --stat
+git diff --cached --stat
+git diff --cached --check</code></pre></div>
+<div class="note-links"><a href="https://github.com/YourJason1017/wsjhomepage" target="_blank" rel="noopener noreferrer">我的主页仓库</a><a href="https://git-scm.com/docs/git-status" target="_blank" rel="noopener noreferrer">Git 状态检查</a><a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener noreferrer">查看变更</a></div>
+</div></details>
+</section>
+<section class="reader-section" id="reading" data-reader-section><h2>找论文与精读</h2>
+<details class="reader-question" id="trace-paper" data-question data-keywords="查文献 Google Scholar Litmaps 检索 DOI 引用 提醒 找论文">
+<summary><h3>手上只有一篇论文，怎么找下一篇？</h3></summary>
+<div class="note-text"><p>比如我想知道，一辆车准备切入时，后车怎样判断该不该让行。直接搜「自动驾驶」，很快就能把浏览器标签页开满。</p>
+<ol class="note-steps">
+<li><h4>先缩小问题</h4><p>把对象、动作和输出写成一小句。在 Google 学术搜索试试 "cut-in" "yielding" "motion planning"。记下真正相关的论文用哪些词描述同一件事。</p></li>
+<li><h4>沿引用走两次</h4><p>选一篇读得懂的方法论文，在 Litmaps 里用标题或 DOI 建图。向前找它借用了什么，向后看哪些作者换过数据、质疑过假设，再打开原文确认引用语境。</p></li>
+<li><h4>设一个停点</h4><p>留下三篇各有用途的论文，一篇解释问题，一篇有可复现的基线，一篇呈现失败条件。给最有用的检索式开提醒，新文献再来时就不用重找。</p></li>
+</ol>
+<div class="note-links"><a href="https://scholar.google.com/intl/us/scholar/help.html" target="_blank" rel="noopener noreferrer">检索技巧与订阅</a><a href="https://docs.litmaps.com/en/articles/9057179-create-a-litmap" target="_blank" rel="noopener noreferrer">用种子文献建图</a></div>
+</div></details>
+<details class="reader-question" id="q06" data-question data-keywords="Zotero Connector Chrome 插件 PDF 题录 中文 元数据 茉莉花 DOI">
+<summary><h3>存进 Zotero 的只有 PDF，作者和年份去哪了？</h3></summary>
+<div class="note-text"><p>在出版社的文章详情页点一次 Connector，比从下载目录里拖一个叫「最终版」的文件进去省事。</p>
+<ol class="note-steps">
+<li><h4>优先存条目</h4><p>先看浏览器里的图标是否识别为期刊文章。在文献库检查标题、作者顺序、年份和 DOI，再展开条目确认全文挂在下面。</p></li>
+<li><h4>补救孤立文件</h4><p>对已有的独立 PDF 尝试检索元数据。失败就拿 DOI 用魔杖添加条目，再把附件拖到正确条目下。中文文章可借助茉莉花补题录，作者和刊名仍要对照原页。</p></li>
+<li><h4>顺手去重</h4><p>同一版本出现两条，用「重复条目」比较并合并，检查附件和批注还在。预印本与正式版页码可能不同，引用前确认实际读的是哪一个版本。</p></li>
+</ol>
+<div class="note-links"><a href="https://www.zotero.org/download/" target="_blank" rel="noopener noreferrer">安装 Zotero Connector</a><a href="https://www.zotero.org/support/adding_items_to_zotero" target="_blank" rel="noopener noreferrer">导入文献</a><a href="https://github.com/zotero-chinese/wiki/blob/main/user-guide/plugins/jasminum.md" target="_blank" rel="noopener noreferrer">中文题录处理</a><a href="https://www.zotero.org/support/duplicate_detection" target="_blank" rel="noopener noreferrer">合并重复文献</a></div>
+</div></details>
+<details class="reader-question" id="q07" data-question data-keywords="AI 读论文 NotebookLM 精读 引用 来源 证据 页码 核对 组会 PDF">
+<summary><h3>用 AI 读论文，怎样把一句结论对回原页？</h3></summary>
+<div class="note-text"><p>我最怕读完一份很顺的总结，轮到组会讲图时，突然发现自己不知道那根柱子代表谁。</p>
+<ol class="note-steps">
+<li><h4>只放这次要读的材料</h4><p>先在 Zotero 保存论文版本，再把有权上传的正文和附录放进同一个 NotebookLM 笔记本。给不同版本改好名字，一次只选相关来源。</p></li>
+<li><h4>从表格问起</h4><p>挑一个你真想引用的结果。让 AI 按组别、样本范围、指标方向和表号拆开。打开回答里的来源，翻到原表，尤其看列标题、脚注和排除条件。</p></li>
+<li><h4>把证据带回去</h4><p>在 Zotero 标出原句或表格，把批注加入笔记，另写一行自己的判断。过几天只打开这条笔记，试试能否直接跳回当时的证据。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>可复制的精读提问</strong></div>
+<pre><span>只用我选中的正文和附录。关于「哪一组在什么条件下更好」，逐条写出原文结论、比较对象、样本范围、指标与单位、页码或图表号。找不到就填“未说明”。最后指出一项容易被误读的限制，区分作者原话和你的推断。</span></pre></div>
+<div class="note-links"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">打开 NotebookLM</a><a href="https://support.google.com/gemininotebook/answer/16215270?hl=zh-Hans" target="_blank" rel="noopener noreferrer">导入来源</a><a href="https://www.zotero.org/support/pdf_reader" target="_blank" rel="noopener noreferrer">PDF 阅读与批注</a></div>
+</div></details>
+<details class="reader-question" id="zotero-note" data-question data-keywords="Zotero 文献笔记 精读 Zotcard 翻译 语言 字段 标签 PDF 批注">
+<summary><h3>读过几十篇，怎么把散落的批注串起来？</h3></summary>
+<div class="note-text"><p>我会给每篇留一张小纸条。下次再打开时，第一眼要能找到“我当时为什么收它”。</p>
+<ol class="note-steps">
+<li><h4>颜色只分三种</h4><p>给问题、方法和疑点各留一种颜色。在高亮旁加一句自己的解释。碰到公式，把符号含义和它第一次出现的位置一起记下。</p></li>
+<li><h4>让笔记有层次</h4><p>单篇文献用子笔记保留图号和批注链接，跨文章用独立笔记按问题整理。比如把「是否使用未来信息」放在同一行比较，两种方法的差别会清楚很多。</p></li>
+<li><h4>翻译时留住原词</h4><p>在 PDF 翻译工具里排除不需要翻译的语言。中文仍反复被翻时，先检查文献条目里的语言字段。专业词第一次出现保留英文和符号。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>一张精读卡</strong></div>
+<pre><span>我为什么打开它？
+作者拿什么和什么比？
+最能支撑判断的图表和页码
+结论成立的条件
+我还不相信哪一步？下次用什么例子验证？</span></pre></div>
+<div class="note-links"><a href="https://www.zotero.org/support/notes" target="_blank" rel="noopener noreferrer">整理笔记</a><a href="https://www.zotero.org/support/pdf_reader" target="_blank" rel="noopener noreferrer">PDF 阅读与批注</a><a href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">PDF 翻译插件</a></div>
+</div></details>
+<details class="reader-question" id="zotero-sync" data-question data-keywords="Zotero 多设备 WebDAV 同步 附件 换电脑 文献管理">
+<summary><h3>换台电脑，能搜到标题却打不开全文</h3></summary>
+<div class="note-text"><p>题录和附件有各自的同步设置。先拿一篇小文件试，几分钟就能分清问题在哪一边。</p>
+<ol class="note-steps">
+<li><h4>只试一条</h4><p>在第一台电脑添加一条文献、一个小 PDF 和一处批注，等同步完成。第二台先查标题，再下载并打开附件，最后找那处批注。</p></li>
+<li><h4>看缺的是哪一层</h4><p>没有标题，核对账号和数据同步。只有标题没有全文，检查文件同步、存储空间和附件类型。链接文件还要确认另一台电脑能访问相同位置。</p></li>
+<li><h4>保护文献库</h4><p>不要让两个同步工具同时搬运正在使用的数据库。大批量改附件目录之前先退出程序，保留可还原的副本。</p></li>
+</ol>
+<div class="note-links"><a href="https://www.zotero.org/support/sync" target="_blank" rel="noopener noreferrer">题录与附件同步</a><a href="https://www.zotero.org/support/pdf_reader" target="_blank" rel="noopener noreferrer">PDF 阅读与批注</a></div>
+</div></details>
+</section>
+<section class="reader-section" id="drawing" data-reader-section><h2>绘图与排版</h2>
+<details class="reader-question" id="figure-plan" data-question data-keywords="AI 绘图 画图 论文架构图 PPT 方法图 Mermaid Graphviz drawio matplotlib">
+<summary><h3>流程图、模型图、实验图，各用什么画？</h3></summary>
+<div class="note-text"><p>一张图好不好改，往往在动笔前就决定了。下次临时要把“预测”换成“预测与推理”，我希望只改一个文字框。</p>
+<ol class="note-steps">
+<li><h4>理顺流程</h4><p>先用 Mermaid 写出谁把什么交给谁。节点多、依赖复杂时，试试 Graphviz 的 dot 层次布局。顺着箭头通读一遍，找出没人接收的输出。</p></li>
+<li><h4>细画框架</h4><p>在 draw.io 里建一条共享主线，分支对齐，训练专用的信息另用虚线。一个模块里的框、字、线保留为独立元素，另存可编辑源文件。</p></li>
+<li><h4>让数据自己画图</h4><p>实验曲线和柱状图从表格生成。把数据版本、筛选条件和绘图脚本放在一起。下一轮实验只换输入文件，坐标范围和图例还能沿用。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>粘进 Mermaid 编辑器看草图</strong></div>
+<pre><code>flowchart LR
+  A[历史轨迹] --&gt; B[事件预测]
+  C[地图与通行规则] --&gt; B
+  B --&gt;|事件概率| D[行为决策]
+  C --&gt; D
+  D --&gt; E[轨迹规划]</code></pre></div>
+<div class="note-links"><a href="https://mermaid.live/" target="_blank" rel="noopener noreferrer">文字画流程图</a><a href="https://www.graphviz.org/docs/layouts/dot/" target="_blank" rel="noopener noreferrer">Graphviz 层次布局</a><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">打开 draw.io</a><a href="https://www.bilibili.com/video/BV1DMxj6wEqA/" target="_blank" rel="noopener noreferrer">论文绘图视频</a></div>
+</div></details>
+<details class="reader-question" id="figure-prompt" data-question data-keywords="科研绘图 框架图 模型图 提示词 AI PPT SVG 可编辑 架构 箭头">
+<summary><h3>让 AI 画架构图前，先把箭头核一遍</h3></summary>
+<div class="note-text"><p>一根方向画反的箭头，能把整个方法讲成另一件事。我通常先看一张很朴素的连线表。</p>
+<ol class="note-steps">
+<li><h4>把模块钉住</h4><p>给出确定存在的输入、模块名称和输出。让 AI 逐条列出起点、终点、传递的对象和原文位置，缺依据的关系先别画。</p></li>
+<li><h4>单独查时间</h4><p>拿预测模型举例，历史轨迹在当前时刻可见，未来轨迹用于生成监督标签。沿每条线问，部署推理时这根线上的数据从哪里来？</p></li>
+<li><h4>最后才排版</h4><p>同类模块对齐，长名称分行。把图缩到论文单栏宽度，逐个检查标签、线头和图例。要做汇报，再单独排一份宽屏版。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>发给绘图助手</strong></div>
+<pre><span>先输出连线表，每行写起点、终点、传递的信息和原文依据。分别列出训练与推理阶段。标出原文没有定义的数据来源，等我确认后再画。保留可编辑文本与连线，图中只写模块名称，解释移到图注。</span></pre></div>
+<div class="note-links"><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">打开 draw.io</a><a href="https://www.drawio.com/docs/manual/export/export-to-svg/" target="_blank" rel="noopener noreferrer">导出矢量图</a></div>
+</div></details>
+<details class="reader-question" id="q10" data-question data-keywords="科研绘图 Matplotlib SVG PDF 排版 配色 图片分辨率 画图 实验图 论文">
+<summary><h3>同一张曲线图，投影很漂亮，贴进论文却看不清</h3></summary>
+<div class="note-text"><p>我会先把图缩到最终尺寸，再把颜色临时调成灰度。如果两条线在灰度下认不出来，换一组更鲜艳的颜色也没用。</p>
+<ol class="note-steps">
+<li><h4>固定视觉含义</h4><p>同一方法在所有子图里沿用同一种颜色和线型。实线配圆点，虚线配三角，图例顺序和正文一致。对比图尽量共用坐标范围，写全单位。</p></li>
+<li><h4>分开导出</h4><p>下面的代码接在已有 Matplotlib 图后。论文用矢量 PDF，预览用高分辨率 PNG。提高导出 DPI 不能补回原本模糊的截图细节。</p></li>
+<li><h4>看真正交出去的 PDF</h4><p>在 LaTeX 里按当前栏宽插图，编译后检查负号、中文字体、图例与边缘。再打开手机读一遍，确认缩小后依然能分清方法。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>Matplotlib · 已有图对象 fig</strong></div>
+<pre><code>fig.set_size_inches(3.45, 2.3)
+fig.tight_layout()
+fig.savefig("comparison.pdf", bbox_inches="tight")
+fig.savefig("comparison.png", dpi=320, bbox_inches="tight")</code></pre></div>
+<div class="note-links"><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html" target="_blank" rel="noopener noreferrer">Matplotlib 导出选项</a><a href="https://matplotlib.org/stable/users/explain/colors/colormaps.html" target="_blank" rel="noopener noreferrer">选择配色</a><a href="https://github.com/rougier/scientific-visualization-book" target="_blank" rel="noopener noreferrer">可视化实例与源码</a><a href="https://blog.csdn.net/Magnolia_He/article/details/147025979" target="_blank" rel="noopener noreferrer">图表配色示例</a></div>
+</div></details>
+<details class="reader-question" id="latex-pic" data-question data-keywords="LaTeX Overleaf 配图 宽度 双栏 论文排版 latex插图">
+<summary><h3>往双栏论文里插图，怎么让它刚好放进一栏？</h3></summary>
+<div class="note-text"><p>我给单栏图用当前行宽。这样同一张图换到另一套论文模板里，往往只要再检查一遍字的大小。</p>
+<ol class="note-steps">
+<li><h4>选对容器</h4><p>单栏图用 figure，需要跨栏时再按模板要求用 figure*。图片路径相对主文档写，文件名尽量简短，保留扩展名。</p></li>
+<li><h4>只指定一个尺寸</h4><p>把宽度设为当前环境的行宽，让高度随比例变化。图题后写标签，引用时就能拿到正确图号。</p></li>
+<li><h4>缩小检查</h4><p>把最终 PDF 按整页显示。如果图中文字小到需要放大才能看，优先合并重复的图例或拆图，别直接把字号再压一档。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>LaTeX · 导言区需加载 graphicx</strong></div>
+<pre><code>\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{comparison.pdf}
+  \caption{两种方法在相同样本上的表现}
+  \label{fig:comparison}
+\end{figure}</code></pre></div>
+<div class="note-links"><a href="https://www.overleaf.com/learn/latex/Inserting_Images" target="_blank" rel="noopener noreferrer">LaTeX 插图</a><a href="https://www.drawio.com/docs/manual/export/export-to-svg/" target="_blank" rel="noopener noreferrer">导出矢量图</a></div>
+</div></details>
+</section>
+<section class="reader-section" id="ai-check" data-reader-section><h2>写代码与问 AI</h2>
+<details class="reader-question" id="brief" data-question data-keywords="与 AI 沟通 提示词 如何提问 prompt 网页优化 需求 验收">
+<summary><h3>把「帮我优化一下」改成能验收的要求</h3></summary>
+<div class="note-text"><p>拿我的现场相册来说。只说“更好看”时，填满一面墙可能算完成。但我最想保留的那句歌词，偏偏在照片最下面。</p>
+<ol class="note-steps">
+<li><h4>先让它复述</h4><p>请 AI 用自己的话说清谁遇到了什么麻烦，什么变化才算解决。听到它把“看清字幕”说成“所有图片统一裁成方形”，就能在动手前纠正。</p></li>
+<li><h4>给出真实的反例</h4><p>挑一张歌手在左边的横图、一张字幕贴底的竖图、一个横屏录像片段。说明哪一处不能丢，哪一处可以让步。</p></li>
+<li><h4>定义可检查的结果</h4><p>横竖图保持比例。同一排上沿、下沿对齐。点图在当前页看大图。手机上看不全时允许减少每排张数。</p></li>
+<li><h4>交代边界</h4><p>告诉 AI 可以改哪些文件、哪些原稿不能动，交付时给出两种宽度的截图。有无法确认的地方，单列出来。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>带着样例提问</strong></div>
+<pre><span>先复述我的目标和你打算怎样证明它做到了。目标是让访客在手机上看清歌手和字幕。我提供 3∶4、4∶3、16∶9 各一张。请先指出旧版裁掉了哪里，再改排版，保留照片原比例。用 390 和 1440 像素宽度验证首尾两排、点图放大和关闭后的位置。列出实际测试结果。</span></pre></div>
+<div class="note-links"><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">提示词设计</a><a href="https://developers.openai.com/codex/learn/best-practices" target="_blank" rel="noopener noreferrer">Codex 实践建议</a><a href="https://x.com/boss_leo_liu/status/2130271276753457356" target="_blank" rel="noopener noreferrer">编程助手讨论</a></div>
+</div></details>
+<details class="reader-question" id="q09" data-question data-keywords="Python 虚拟环境 pip 依赖 Debug 调试 报错 复现 写代码 数据接口">
+<summary><h3>代码跑不通，我先让 AI 找出第一处分歧</h3></summary>
+<div class="note-text"><p>同一份脚本在终端能跑，在编辑器里却提示找不到包。遇到这种情况，第一件事是看看两边究竟用了哪一个 Python。</p>
+<ol class="note-steps">
+<li><h4>在报错位置取证</h4><p>分别在终端和编辑器实际运行的环境里查看解释器路径、当前工作目录和包版本。用同一条样本重试，保留第一处报错及其调用位置。</p></li>
+<li><h4>再查两个程序的交界处</h4><p>把前一段写出的一个结果文件交给下一段单独读取。对照字段名、类型、维度、单位和时间戳。例如一端以秒输出，另一端按帧号索引，格式合法也会读错样本。</p></li>
+<li><h4>改完仍用这一个例子</h4><p>先复测会出错的输入，再加一个原本正常的输入。能自动判断对错的地方写成测试，留给下一次修改。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>查看当前 Python 环境</strong></div>
+<pre><code>python -c "import sys, os; print(sys.executable); print(os.getcwd())"
+python -m pip --version
+python -m pip check</code></pre></div>
+<div class="note-links"><a href="https://docs.python.org/zh-cn/3/library/venv.html" target="_blank" rel="noopener noreferrer">Python 虚拟环境</a><a href="https://docs.pytest.org/en/stable/explanation/goodpractices.html" target="_blank" rel="noopener noreferrer">pytest 测试布局</a></div>
+</div></details>
+<details class="reader-question" id="agent-rules" data-question data-keywords="AGENTS.md Codex Antigravity learn AI 编程 coding agent 规则 上下文 提示词 沟通">
+<summary><h3>项目说明写多长，编程助手才用得上？</h3></summary>
+<div class="note-text"><p>我会用一个小问题筛选每一段说明。如果换一个人打开这个项目，读完这段以后，他会少犯哪一个具体错误？</p>
+<ol class="note-steps">
+<li><h4>只保留项目特有的事</h4><p>AGENTS.md 里写日常入口、能复现的检查命令、不能碰的原始数据，以及这个项目反常规的约定。目录树和经常变化的进度分开存放。</p></li>
+<li><h4>能验证就写成测试</h4><p>例如“历史窗口不能混入未来帧”。取一条记录只改未来部分，重新提取历史特征，检查输出是否仍然一致。把这条检查放到测试里。</p></li>
+<li><h4>对话结束再收拾</h4><p>在支持 /learn 的 Antigravity 版本里调出本轮经验提案。删掉一次性的报错、路径和临时要求，读过差异再选择是否保存。另开一次对话验证规则有没有帮到忙。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>让助手先提精简建议</strong></div>
+<pre><span>只阅读项目说明和已有测试。找出重复、已过期、缺少验证办法的说明。每处写清删掉它会损失什么、哪条测试可以替代。保留数据保护要求和项目特有命令。先交修改建议，暂时不要改文件。</span></pre></div>
+<div class="note-links"><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener noreferrer">Codex 项目指令</a><a href="https://antigravity.google/docs/commands/learn/" target="_blank" rel="noopener noreferrer">Antigravity 的 /learn</a><a href="https://github.com/agentsmd/agents.md" target="_blank" rel="noopener noreferrer">开源格式示例</a><a href="https://x.com/boss_leo_liu/status/2130271276753457356" target="_blank" rel="noopener noreferrer">编程助手讨论</a></div>
+</div></details>
+<details class="reader-question" id="second-read" data-question data-keywords="双模型 协作 代码审查 反例 提示词 Codex Antigravity 写代码 复核">
+<summary><h3>两个编程助手一起用，第二个该看什么？</h3></summary>
+<div class="note-text"><p>我会先藏起第一份答案。两边各自读同一份现象和材料，才容易看出到底是哪条假设让它们走向了不同的方案。</p>
+<ol class="note-steps">
+<li><h4>给同一份起点</h4><p>发给两边同一个输入、预期输出、允许改动的范围和失败样例。先只让它们分析，避免两个程序同时写一个文件。</p></li>
+<li><h4>拿分歧设计检查</h4><p>比如一个怀疑标签错，另一个怀疑数据加载错，就找一条样本沿完整链路对照。先在最便宜的一步证伪，再决定谁来改。</p></li>
+<li><h4>让另一边读差异</h4><p>给审核方任务原文、实际改动和测试输出。要求指出会回归的输入和没有覆盖的边界。能否合入由我根据证据决定。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>复核时我会这样问</strong></div>
+<pre><span>请独立检查本次改动。找一个修改前成立、修改后可能失败的输入，给出最短复现步骤。把已验证的问题和仍需验证的猜测分开。若没有发现问题，列出未覆盖的边界。</span></pre></div>
+<div class="note-links"><a href="https://developers.openai.com/codex/learn/best-practices" target="_blank" rel="noopener noreferrer">Codex 实践建议</a><a href="https://docs.github.com/en/copilot/get-started/best-practices" target="_blank" rel="noopener noreferrer">代码助手与审查</a><a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener noreferrer">查看变更</a></div>
+</div></details>
+<details class="reader-question" id="q14" data-question data-keywords="AI 沟通 提示词 写作 润色 公众号 个人风格 校对">
+<summary><h3>要 AI 帮忙写作，怎么留住自己的口吻？</h3></summary>
+<div class="note-text"><p>比如写一篇看完演出的日记，“散场后地铁里还有人唱副歌”已经是个好结尾。再接一段人生感悟，我自己都想跳过去。</p>
+<ol class="note-steps">
+<li><h4>先约定能改什么</h4><p>把一段自己满意的旧文和本次草稿分开，标出必须保留的原句。先让它只圈出重复、跳跃或含糊的地方，再逐处改。</p></li>
+<li><h4>把事实锁住</h4><p>论文里的数字、引用，日记里的时间、地点和人物，都要能回到原始材料。引用用原文核对，分开标清我亲历的、我推测的和助手建议的。</p></li>
+<li><h4>听一遍</h4><p>只看改动处，大声读一遍。平时不会这样说的句子就退回去。私人稿件在本机比对，公开版本再用网页工具。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>保留作者声音的改稿提示</strong></div>
+<pre><span>保留我的第一人称、具体动作和原有情绪。先标出读起来卡顿的三处，再给最小修改和理由。没有出现在草稿里的事实一律不补。结尾停在最后一件真实发生的事上。</span></pre></div>
+<div class="note-links"><a href="https://www.diffchecker.com/text-compare/" target="_blank" rel="noopener noreferrer">对照两版文稿</a><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">提示词设计</a></div>
+</div></details>
+</section>
+<section class="reader-section" id="research-notes" data-reader-section><h2>实验、论文与组会</h2>
+<details class="reader-question" id="q08" data-question data-keywords="科研应用 实验设计 数据集 控制变量 消融实验 AP 对照 测试 模型">
+<summary><h3>两次结果差了几个点，先别急着夸新模型</h3></summary>
+<div class="note-text"><p>做交通事件预测时，我会先问，两次考试用的是同一套题吗？哪怕模型名字没变，换过样本，结论也得重看。</p>
+<ol class="note-steps">
+<li><h4>锁定比较对象</h4><p>把训练数据版本、评估划分、有效样本、随机种子、训练预算和选模规则放在一起核对。先把相同和不同的列标出来。</p></li>
+<li><h4>从一条记录开始</h4><p>按录制编号、时间点和参与角色找到同一条样本。确认两边接收的历史窗口相同，未来轨迹仅用于生成标签。</p></li>
+<li><h4>把下降拆开</h4><p>同时报告总体、数据来源和具体场景的结果，再附样本量。对新增信息单独做一次去除对照，条件不一致的结论只写成观察。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>交给 AI 的实验核对表</strong></div>
+<pre><span>先只读两次实验记录，逐项比较代码版本、样本清单、数据划分、预处理、训练预算、选模规则和指标定义。缺失项写“未知”。若有多个变量同时发生变化，请提出一次成本最低、能区分两种解释的检查。</span></pre></div>
+</div></details>
+<details class="reader-question" id="q13" data-question data-keywords="科研 实验记录 复现 续训 checkpoint 版本 数据 手册 归档">
+<summary><h3>几周后再打开一张图，怎么找到当时的实验？</h3></summary>
+<div class="note-text"><p>如果文件夹里有“最终版”“最终版2”“真的最终版”，我多半已经记不住组会上放的是哪一张。</p>
+<ol class="note-steps">
+<li><h4>给结果一个固定名字</h4><p>每次实验单独建目录，记录日期、短名称和唯一编号。图跟着本次运行走，保留作图脚本和输入表，不把下一轮结果盖在上面。</p></li>
+<li><h4>把起点和终点写在一起</h4><p>保存实际命令、环境、代码版本、数据清单、检查点路径、评估输出和选模依据。命令中出现的令牌和私人地址先删掉。</p></li>
+<li><h4>做一次反向查找</h4><p>从汇报里任意一张图出发，找回数据表、脚本和生成命令。中间断在哪一步，就把那一步补进记录。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>一次实验的最短交接</strong></div>
+<pre><span>这轮只改变了什么
+与哪一轮对比，哪些条件固定
+代码版本、环境和数据版本
+执行入口、检查点、表格、图
+还不能下的结论
+下次打开先跑哪一个检查</span></pre></div>
+<div class="note-links"><a href="https://git-scm.com/docs/git-status" target="_blank" rel="noopener noreferrer">Git 状态检查</a><a href="https://matplotlib.org/stable/gallery/index.html" target="_blank" rel="noopener noreferrer">打开 Matplotlib 画廊</a></div>
+</div></details>
+<details class="reader-question" id="q11" data-question data-keywords="论文投稿 审稿 回复 返修 写论文 AI 校对 失败案例 反例">
+<summary><h3>审稿人追问失败原因，我怎样组织一段回复？</h3></summary>
+<div class="note-text"><p>我先把意见改写成一个能被回答的小问题。例如“模型不够稳定”，可能指换随机种子会变，也可能指换场景会变。</p>
+<ol class="note-steps">
+<li><h4>问清比较条件</h4><p>列出这条意见对应的原句、图表和实验设置。把两个可能解释拆开，确定当前证据能回答哪一个。</p></li>
+<li><h4>补一个能区分解释的例子</h4><p>选一条失败样本和一条相近的成功样本，沿输入、预测和后处理比较最早的差异。只有相关性时别把原因写死。</p></li>
+<li><h4>对照返修稿</h4><p>回复按问题、做了什么、观察到什么、稿件改在何处组织。最终版再核一次页码、图号和引用。保密稿件遵循期刊要求，仅用允许的工具。</p></li>
+</ol>
+<div class="excerpt"><div class="clip-head"><strong>审稿回复自查</strong></div>
+<pre><span>请列出这条回复中所有可核查的事实。每条对应到我给出的表格、段落或修改位置。标出回答偏题、将猜测写成因果、缺少对照或还不能验证的句子。只指出问题，别替我补数据。</span></pre></div>
+<div class="note-links"><a href="https://github.com/Kiteflyingee/academic_prompts" target="_blank" rel="noopener noreferrer">学术提示词示例</a></div>
+</div></details>
+<details class="reader-question" id="q12" data-question data-keywords="五分钟 组会 进展 科研 汇报 PPT presentation 报告">
+<summary><h3>组会只有五分钟，没跑通的实验怎么讲？</h3></summary>
+<div class="note-text"><p>如果我需要老师帮我选方向，最有用的一页往往是一条具体失败的样本。旁边放上我的预期，别人才能看出究竟差在哪儿。</p>
+<ol class="note-steps">
+<li><h4>第一分钟</h4><p>一句话写问题，旁边放预期和实际结果。把这次需要讨论的决定提前说出来。</p></li>
+<li><h4>中间三分钟</h4><p>只放一张能说明分歧的图，标清样本范围。讲我已经排除了哪些原因、还剩哪两个解释，补一项能推翻自己判断的证据。</p></li>
+<li><h4>最后一分钟</h4><p>说明接下来两个选择各自需要的时间和材料。会后记下决定、依据和下次核对的位置，让下一周能直接从这里开始。</p></li>
+</ol>
+</div></details>
+</section>
+<section class="reader-section" id="desktop" data-reader-section><h2>换电脑与整理文件</h2>
+<details class="reader-question" id="keep-session" data-question data-keywords="会话丢失 数据库 备份 sqlite 聊天恢复 Antigravity 存档">
+<summary><h3>只有一条 Antigravity 会话打不开，先保住什么？</h3></summary>
+<div class="note-text"><p>有一次其他对话都正常，只有一条历史记录点不开。整套重装之前，我更在意能不能找回那段讨论和最后一份能用的结果。</p>
+<ol class="note-steps">
+<li><h4>缩小范围</h4><p>先确认其他会话和新建对话都正常。记下出错时间和最后能读到的内容。能导出的文字、附件和工作文件，先用应用提供的方式导出。</p></li>
+<li><h4>保留恢复起点</h4><p>完全退出应用，确认没有后台写入后，备份相关会话的完整目录。SQLite 的主文件旁可能还有未合并的日志，别单独拷走一个数据库文件就清空原目录。</p></li>
+<li><h4>只对副本排查</h4><p>优先从可读转录里找回讨论和决定。在副本上核对消息顺序、最后一轮和附件。需要恢复时先试应用自己的导入或官方支持，保留原件。</p></li>
+</ol>
+<div class="note-links"><a href="https://sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite 的日志与备份</a></div>
+</div></details>
+<details class="reader-question" id="move-files" data-question data-keywords="C盘 D盘 存储空间 Windows 数据迁移 清理 缓存 换电脑">
+<summary><h3>C 盘快满，哪些东西适合先搬？</h3></summary>
+<div class="note-text"><p>我会优先搬能说清来源的项目输出和下载文件。遇到名字叫 Cache 的文件夹，也得先看看里面有没有正在用的东西。</p>
+<ol class="note-steps">
+<li><h4>先找应用里的路径设置</h4><p>把下载位置、渲染输出和项目工作目录分开改。改完新建一个小文件，确认写进了新盘。旧文件是否一起迁移，单独核对。</p></li>
+<li><h4>给原件留一段缓冲期</h4><p>复制后对照文件数量和大小，重要文件再核对哈希。重启应用，抽几份旧文件打开，确认最近项目和附件仍可访问。</p></li>
+<li><h4>单独对待会话和文献库</h4><p>能用应用内迁移或同步就先用。正在使用的数据库、账号配置和可重建的临时文件分开处理，确认新旧资料都能读写后再考虑清理。</p></li>
+</ol>
+<div class="note-links"><a href="https://sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite 的日志与备份</a><a href="https://www.zotero.org/support/sync" target="_blank" rel="noopener noreferrer">题录与附件同步</a></div>
+</div></details>
+<details class="reader-question" id="wechat-layout" data-question data-keywords="写公众号 排版 图文 预览 手机 秀米 公众号写作">
+<summary><h3>公众号发出去才发现换行很怪，怎么提前看？</h3></summary>
+<div class="note-text"><p>电脑上看着舒服的一张横图，挤到手机上可能只剩一排模糊的小字。我会给预览留一次专门的检查。</p>
+<ol class="note-steps">
+<li><h4>先整理文字</h4><p>在本地留一份纯文字稿。进秀米后先统一正文样式，再处理标题和引文。尽量别靠空格对齐，也别在每个句末强行换行。</p></li>
+<li><h4>检查图和链接</h4><p>长图按完整的意思拆开，表格太密就做一张单独的局部图，保留全图入口。检查截图里的头像、订单和定位。</p></li>
+<li><h4>真机预览</h4><p>在微信里用手机读一遍，留意段落开头、行尾、深色模式和二维码。用另一个阅读环境试链接，再存一份发布时用的文字和图片。</p></li>
+</ol>
+<div class="note-links"><a href="https://xiumi.us/" target="_blank" rel="noopener noreferrer">打开秀米</a></div>
+</div></details>
+</section>
+
+  <div class="box-section-intro" id="tool-drawer" data-chapter="工具与教程"><h2>你需要的工具</h2></div>
+  <section class="tool-group" id="tools-network" data-reader-section><h2>网络工具</h2><ul>
+<li class="tool-entry" data-tool><h3>Clash Verge Rev</h3><div class="tool-links"><a href="https://www.clashverge.dev/guide/quickstart.html" target="_blank" rel="noopener noreferrer">桌面端快速入门</a></div></li>
+<li class="tool-entry" data-tool><h3>FlClash</h3><div class="tool-links"><a href="https://github.com/concord-net/FlClash" target="_blank" rel="noopener noreferrer">项目与安装说明</a></div></li>
+<li class="tool-entry" data-tool><h3>Clash for Android</h3><div class="tool-links"><a href="https://clashapp.org/zh-CN/clash-client/clash-for-android.html" target="_blank" rel="noopener noreferrer">旧版客户端使用说明</a></div></li>
+<li class="tool-entry" data-tool><h3>Windows 联网检查</h3><div class="tool-links"><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan" target="_blank" rel="noopener noreferrer">Windows 无线诊断</a><span aria-hidden="true"> · </span><a href="https://learn.microsoft.com/zh-cn/powershell/module/nettcpip/test-netconnection" target="_blank" rel="noopener noreferrer">检查指定端口</a><span aria-hidden="true"> · </span><a href="https://learn.microsoft.com/zh-cn/powershell/module/dnsclient/resolve-dnsname" target="_blank" rel="noopener noreferrer">检查域名解析</a></div></li>
+<li class="tool-entry" data-tool><h3>OpenSSH</h3><div class="tool-links"><a href="https://man.openbsd.org/ssh_config" target="_blank" rel="noopener noreferrer">OpenSSH 配置</a><span aria-hidden="true"> · </span><a href="https://learn.microsoft.com/zh-cn/windows-server/administration/openssh/openssh_keymanagement" target="_blank" rel="noopener noreferrer">Windows 密钥管理</a></div></li>
+</ul></section>
+<section class="tool-group" id="tool-accounts" data-reader-section><h2>Google 账号和 Google Play</h2><ul>
+<li class="tool-entry" data-tool><h3>Google 账号</h3><div class="tool-links"><a href="https://support.google.com/accounts/answer/27441?hl=zh-Hans" target="_blank" rel="noopener noreferrer">创建账号</a><span aria-hidden="true"> · </span><a href="https://support.google.com/accounts/answer/114129?hl=zh-Hans" target="_blank" rel="noopener noreferrer">验证手机号</a><span aria-hidden="true"> · </span><a href="https://support.google.com/accounts/answer/10071085?hl=zh-Hans" target="_blank" rel="noopener noreferrer">收到年龄验证提示</a></div></li>
+<li class="tool-entry" data-tool><h3>Google Play</h3><div class="tool-links"><a href="https://support.google.com/googleplay/answer/190860?hl=zh-Hans" target="_blank" rel="noopener noreferrer">找回手机上的 Play 商店</a><span aria-hidden="true"> · </span><a href="https://support.google.com/googleplay/answer/113409?hl=zh-Hans" target="_blank" rel="noopener noreferrer">下载安装应用</a></div></li>
+<li class="tool-entry" data-tool><h3>订阅与扣款</h3><div class="tool-links"><a href="https://help.openai.com/en/articles/10421635-multicurrency-billing" target="_blank" rel="noopener noreferrer">网页计费与币种</a><span aria-hidden="true"> · </span><a href="https://support.apple.com/zh-cn/118283" target="_blank" rel="noopener noreferrer">更改 Apple 账户地区</a><span aria-hidden="true"> · </span><a href="https://support.google.com/googleplay/answer/7431675?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Google Play 地区设置</a></div></li>
+</ul></section>
+<section class="tool-group" id="tool-extensions" data-reader-section><h2>Chrome 插件</h2><ul>
+<li class="tool-entry" data-tool><h3>Google 学术搜索按钮</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/google-scholar-button/ldipcbpaocekfooobnbcddclnhejkcpn?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://scholar.googleblog.com/2020/09/scholar-button-browser-extension-update.html" target="_blank" rel="noopener noreferrer">选中论文标题，找全文和引用</a></div></li>
 <li class="tool-entry" id="use-zotero" data-tool><h3>Zotero Connector</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/zotero-connector/ekhagklcjbdpajgpjgmbionohlpdbjgc?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://www.zotero.org/support/connector" target="_blank" rel="noopener noreferrer">把论文存进自己的文献库</a></div></li>
 <li class="tool-entry" data-tool><h3>Google 翻译</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/google-translate/aapbdbdomjkkjkaonfhkkikfgjllcleb?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装划词翻译</a><span aria-hidden="true"> · </span><a href="https://support.google.com/chrome/answer/173424?hl=zh-Hans" target="_blank" rel="noopener noreferrer">在 Chrome 里翻译整个网页</a></div></li>
-<li class="tool-entry" data-tool><h3>Adobe Acrobat</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/adobe-acrobat-pdf-edit-co/efaidnbmnnnibpcajpcglclefindmkaj?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://helpx.adobe.com/cn/acrobat/using/enable-createpdf-extension-chrome.html" target="_blank" rel="noopener noreferrer">在浏览器里打开 PDF</a></div></li>
+<li class="tool-entry" data-tool><h3>Adobe Acrobat</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/adobe-acrobat-pdf-edit-co/efaidnbmnnnibpcajpcglclefindmkaj?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装</a></div></li>
 <li class="tool-entry" data-tool><h3>Authenticator 身份验证器</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/authenticator/bhghoamapcdpbohphigoooaddinpkbai?hl=zh-CN" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://authenticator.cc/docs/en/quickstart" target="_blank" rel="noopener noreferrer">绑定第一个两步验证账号</a></div></li>
-<li class="tool-entry" data-tool><h3>衍申求职助手</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/npcijpfjkillmnilcegahafkcggipbhn" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://www.getyanshen.com/" target="_blank" rel="noopener noreferrer">从招聘网页收藏岗位</a></div></li></ul></section>
-<section class="tool-group" id="tool-ai" data-reader-section><h2>AI 工具与编程</h2><ul><li class="tool-entry" data-tool><h3>ChatGPT 与 Codex</h3><div class="tool-links"><a href="https://help.openai.com/zh-hans-cn/articles/12677804-what-is-chatgpt-faq" target="_blank" rel="noopener noreferrer">从第一个问题开始</a><span aria-hidden="true"> · </span><a href="https://help.openai.com/zh-hans-cn/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">用 ChatGPT 账号登录 Codex</a><span aria-hidden="true"> · </span><a href="https://help.openai.com/zh-hans-cn/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener noreferrer">管理 Plus 订阅</a></div></li>
+<li class="tool-entry" data-tool><h3>衍申求职助手</h3><div class="tool-links"><a href="https://chromewebstore.google.com/detail/npcijpfjkillmnilcegahafkcggipbhn" target="_blank" rel="noopener noreferrer">安装</a><span aria-hidden="true"> · </span><a href="https://www.getyanshen.com/" target="_blank" rel="noopener noreferrer">从招聘网页收藏岗位</a></div></li>
+
+</ul></section>
+<section class="tool-group" id="tool-ai" data-reader-section><h2>AI 工具与编程</h2><ul>
+<li class="tool-entry" data-tool><h3>ChatGPT 与 Codex</h3><div class="tool-links"><a href="https://help.openai.com/zh-hans-cn/articles/12677804-what-is-chatgpt-faq" target="_blank" rel="noopener noreferrer">从第一个问题开始</a><span aria-hidden="true"> · </span><a href="https://help.openai.com/zh-hans-cn/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">用 ChatGPT 账号登录 Codex</a><span aria-hidden="true"> · </span><a href="https://help.openai.com/zh-hans-cn/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener noreferrer">管理 Plus 订阅</a></div></li>
 <li class="tool-entry" data-tool><h3>Gemini</h3><div class="tool-links"><a href="https://support.google.com/gemini/answer/13275745?hl=zh-Hans" target="_blank" rel="noopener noreferrer">网页对话</a><span aria-hidden="true"> · </span><a href="https://gemini.google/desktop/" target="_blank" rel="noopener noreferrer">桌面端下载</a><span aria-hidden="true"> · </span><a href="https://support.google.com/gemini/answer/18263854?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Windows 教程</a><span aria-hidden="true"> · </span><a href="https://support.google.com/gemini/answer/17011627?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Mac 教程</a></div></li>
 <li class="tool-entry" data-tool><h3>Claude</h3><div class="tool-links"><a href="https://support.claude.com/zh-CN/articles/8114491" target="_blank" rel="noopener noreferrer">开始对话</a></div></li>
 <li class="tool-entry" data-tool><h3>Microsoft Copilot</h3><div class="tool-links"><a href="https://support.microsoft.com/zh-cn/microsoft-365-copilot/what-is-microsoft-copilot-app" target="_blank" rel="noopener noreferrer">第一次提问和追问</a></div></li>
 <li class="tool-entry" data-tool><h3>Chatbox AI</h3><div class="tool-links"><a href="https://chatboxai.app/zh/guide/getting-started/choose-provider" target="_blank" rel="noopener noreferrer">接入自己的模型</a></div></li>
 <li class="tool-entry" data-tool><h3>Google Colab</h3><div class="tool-links"><a href="https://colab.research.google.com/notebooks/intro.ipynb" target="_blank" rel="noopener noreferrer">在浏览器里运行第一段 Python</a></div></li>
-<li class="tool-entry" data-tool><h3>Google Antigravity</h3><div class="tool-links"><a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener noreferrer">开始第一个编程任务</a></div></li></ul></section>
-<section class="tool-group" id="tool-research" data-reader-section><h2>查文献、找数据和实验示例</h2><ul><li class="tool-entry" data-tool><h3>Google 学术搜索</h3><div class="tool-links"><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">打开学术搜索</a><span aria-hidden="true"> · </span><a href="https://scholar.google.com/intl/us/scholar/help.html" target="_blank" rel="noopener noreferrer">订阅关键词，有新论文时收邮件</a></div></li>
+<li class="tool-entry" data-tool><h3>Google Antigravity</h3><div class="tool-links"><a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener noreferrer">开始第一个编程任务</a></div></li>
+<li class="tool-entry" data-tool><h3>NotebookLM</h3><div class="tool-links"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">打开 NotebookLM</a><span aria-hidden="true"> · </span><a href="https://support.google.com/gemininotebook/answer/16215270?hl=zh-Hans" target="_blank" rel="noopener noreferrer">导入来源</a></div></li>
+<li class="tool-entry" data-tool><h3>Python 与 pytest</h3><div class="tool-links"><a href="https://docs.python.org/zh-cn/3/library/venv.html" target="_blank" rel="noopener noreferrer">Python 虚拟环境</a><span aria-hidden="true"> · </span><a href="https://docs.pytest.org/en/stable/explanation/goodpractices.html" target="_blank" rel="noopener noreferrer">pytest 测试布局</a></div></li>
+<li class="tool-entry" data-tool><h3>Git</h3><div class="tool-links"><a href="https://git-scm.com/docs/git-status" target="_blank" rel="noopener noreferrer">Git 状态检查</a><span aria-hidden="true"> · </span><a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener noreferrer">查看变更</a></div></li>
+</ul></section>
+<section class="tool-group" id="tool-research" data-reader-section><h2>查文献、找数据和实验示例</h2><ul>
+<li class="tool-entry" data-tool><h3>Google 学术搜索</h3><div class="tool-links"><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">打开学术搜索</a><span aria-hidden="true"> · </span><a href="https://scholar.google.com/intl/us/scholar/help.html" target="_blank" rel="noopener noreferrer">订阅关键词，有新论文时收邮件</a></div></li>
 <li class="tool-entry" id="use-litmaps" data-tool><h3>Litmaps</h3><div class="tool-links"><a href="https://app.litmaps.com/" target="_blank" rel="noopener noreferrer">打开 Litmaps</a><span aria-hidden="true"> · </span><a href="https://docs.litmaps.com/en/articles/9057179-create-a-litmap" target="_blank" rel="noopener noreferrer">从一篇论文顺着引用找文献</a></div></li>
 <li class="tool-entry" data-tool><h3>Our World in Data</h3><div class="tool-links"><a href="https://ourworldindata.org/" target="_blank" rel="noopener noreferrer">查找公开数据</a><span aria-hidden="true"> · </span><a href="https://ourworldindata.org/easier-to-reuse-our-data" target="_blank" rel="noopener noreferrer">下载图表背后的数据</a></div></li>
-<li class="tool-entry" data-tool><h3>CommonRoad Search</h3><div class="tool-links"><a href="https://commonroad.in.tum.de/tools/commonroad-search" target="_blank" rel="noopener noreferrer">打开项目</a><span aria-hidden="true"> · </span><a href="https://commonroad.in.tum.de/tutorials/2_tutorial_commonroad_search.html" target="_blank" rel="noopener noreferrer">跑一个自动驾驶路径规划示例</a></div></li></ul></section>
-<section class="tool-group" id="tool-diagrams" data-reader-section><h2>论文画图与排版</h2><ul><li class="tool-entry" data-tool><h3>draw.io</h3><div class="tool-links"><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">打开画布</a><span aria-hidden="true"> · </span><a href="https://www.drawio.com/docs/getting-started/basic-flowchart/" target="_blank" rel="noopener noreferrer">搭一张方法流程图</a></div></li>
+<li class="tool-entry" data-tool><h3>CommonRoad Search</h3><div class="tool-links"><a href="https://commonroad.in.tum.de/tools/commonroad-search" target="_blank" rel="noopener noreferrer">打开项目</a><span aria-hidden="true"> · </span><a href="https://commonroad.in.tum.de/tutorials/2_tutorial_commonroad_search.html" target="_blank" rel="noopener noreferrer">跑一个自动驾驶路径规划示例</a></div></li>
+<li class="tool-entry" data-tool><h3>Zotero 阅读器</h3><div class="tool-links"><a href="https://www.zotero.org/support/notes" target="_blank" rel="noopener noreferrer">整理笔记</a><span aria-hidden="true"> · </span><a href="https://www.zotero.org/support/pdf_reader" target="_blank" rel="noopener noreferrer">PDF 阅读与批注</a><span aria-hidden="true"> · </span><a href="https://www.zotero.org/support/sync" target="_blank" rel="noopener noreferrer">题录与附件同步</a></div></li>
+<li class="tool-entry" data-tool><h3>中文文献辅助</h3><div class="tool-links"><a href="https://github.com/zotero-chinese/wiki/blob/main/user-guide/plugins/jasminum.md" target="_blank" rel="noopener noreferrer">中文题录处理</a><span aria-hidden="true"> · </span><a href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">PDF 翻译插件</a></div></li>
+</ul></section>
+<section class="tool-group" id="tool-diagrams" data-reader-section><h2>论文画图与排版</h2><ul>
+<li class="tool-entry" data-tool><h3>draw.io</h3><div class="tool-links"><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">打开画布</a><span aria-hidden="true"> · </span><a href="https://www.drawio.com/docs/getting-started/basic-flowchart/" target="_blank" rel="noopener noreferrer">搭一张方法流程图</a></div></li>
 <li class="tool-entry" data-tool><h3>Mermaid Chart</h3><div class="tool-links"><a href="https://mermaid.ai/" target="_blank" rel="noopener noreferrer">打开编辑器</a><span aria-hidden="true"> · </span><a href="https://mermaid.ai/docs/getting-started/create-first-diagram" target="_blank" rel="noopener noreferrer">用文字画流程图</a></div></li>
-<li class="tool-entry" data-tool><h3>Tables Generator</h3><div class="tool-links"><a href="https://www.tablesgenerator.com/latex_tables" target="_blank" rel="noopener noreferrer">打开表格编辑器</a><span aria-hidden="true"> · </span><a href="https://www.tablesgenerator.com/guides/latex-tables" target="_blank" rel="noopener noreferrer">生成 LaTeX 表格</a></div></li></ul></section>
-<section class="tool-group" id="tool-writing" data-reader-section><h2>写公众号、改文件</h2><ul><li class="tool-entry" id="use-xiumi" data-tool><h3>秀米</h3><div class="tool-links"><a href="https://xiumi.us/" target="_blank" rel="noopener noreferrer">打开秀米</a><span aria-hidden="true"> · </span><a href="https://v.xiumius.cn/board/v6/CqiLZ/gePN6" target="_blank" rel="noopener noreferrer">跟着教程排一篇公众号图文</a></div></li>
+<li class="tool-entry" data-tool><h3>Tables Generator</h3><div class="tool-links"><a href="https://www.tablesgenerator.com/latex_tables" target="_blank" rel="noopener noreferrer">打开表格编辑器</a><span aria-hidden="true"> · </span><a href="https://www.tablesgenerator.com/guides/latex-tables" target="_blank" rel="noopener noreferrer">生成 LaTeX 表格</a></div></li>
+<li class="tool-entry" data-tool><h3>Matplotlib</h3><div class="tool-links"><a href="https://matplotlib.org/stable/gallery/index.html" target="_blank" rel="noopener noreferrer">打开 Matplotlib 画廊</a><span aria-hidden="true"> · </span><a href="https://github.com/rougier/scientific-visualization-book" target="_blank" rel="noopener noreferrer">可视化实例与源码</a><span aria-hidden="true"> · </span><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html" target="_blank" rel="noopener noreferrer">Matplotlib 导出选项</a></div></li>
+<li class="tool-entry" data-tool><h3>Graphviz</h3><div class="tool-links"><a href="https://www.graphviz.org/docs/layouts/dot/" target="_blank" rel="noopener noreferrer">Graphviz 层次布局</a></div></li>
+<li class="tool-entry" data-tool><h3>Overleaf</h3><div class="tool-links"><a href="https://www.overleaf.com/learn/latex/Inserting_Images" target="_blank" rel="noopener noreferrer">LaTeX 插图</a></div></li>
+</ul></section>
+<section class="tool-group" id="tool-writing" data-reader-section><h2>写公众号、改文件</h2><ul>
+<li class="tool-entry" id="use-xiumi" data-tool><h3>秀米</h3><div class="tool-links"><a href="https://xiumi.us/" target="_blank" rel="noopener noreferrer">打开秀米</a><span aria-hidden="true"> · </span><a href="https://v.xiumius.cn/board/v6/CqiLZ/gePN6" target="_blank" rel="noopener noreferrer">跟着教程排一篇公众号图文</a></div></li>
 <li class="tool-entry" data-tool><h3>改图宝</h3><div class="tool-links"><a href="https://www.gaitubao.com/" target="_blank" rel="noopener noreferrer">打开改图宝</a><span aria-hidden="true"> · </span><a href="https://www.gaitubao.com/wiki/1329.html" target="_blank" rel="noopener noreferrer">把报名照片压到指定 KB</a></div></li>
 <li class="tool-entry" data-tool><h3>CDKM</h3><div class="tool-links"><a href="https://cdkm.com/cn/mp4-to-gif" target="_blank" rel="noopener noreferrer">把一段 MP4 录屏转成 GIF</a></div></li>
-<li class="tool-entry" data-tool><h3>Diffchecker</h3><div class="tool-links"><a href="https://www.diffchecker.com/text-compare/" target="_blank" rel="noopener noreferrer">对照两版文字，找出修改</a></div></li></ul></section>
-<div class="box-section-intro notes-heading" id="notes"><h2>科研生活里的问题笔记</h2></div>
-<section class="reader-section" id="network" data-reader-section><h2>网络与工作站</h2><article class="reader-question" id="q01" data-question><h3>工作站连不上校园网，该先看哪里？</h3><p>先分清两种症状。电脑已经接上校园网但网页打不开，先看系统是否还指向已经退出的代理客户端；连校园 Wi-Fi 的信号都很弱，先查无线连接本身。我曾在两台工作站遇到这两种情况。</p><p>对第一种，我记录的办法是先关客户端，在 Ubuntu“设置 → 网络 → 网络代理”记下原选项并临时关闭手动代理，再按学校正常流程连接校园网。能够打开校内页面以后，恢复原设置，重启客户端，再试常用的文献服务。对第二种，当时留下的临时方案是在单位允许的情况下，让已连校园网的手机通过 USB 共享给工作站，观察信号或连接是否恢复。缺天线是当时的推测，笔记里没有后续维修结果。</p></article><article class="reader-question" id="q02" data-question><h3>拿到单位提供的代理配置，怎样导入并保留 SSH？</h3><p><strong>我的工作站笔记记录了客户端和系统代理两个开关；以下导入示例按项目官方文档整理。</strong> 只有在管理员或网络服务提供方已授权，并给出相应配置时才适用。Clash Verge Rev 可从项目发布页取得。在“订阅”页粘贴提供方给的订阅链接并导入，或把提供方给的本地配置文件拖进“订阅”页。选中新配置后依照提供方要求启用系统代理。订阅链接通常带有个人访问参数，直接在客户端输入即可。 <a href="https://www.clashverge.dev/guide/profile.html" target="_blank" rel="noopener noreferrer">客户端官方导入说明</a> · <a href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank" rel="noopener noreferrer">官方发布页</a>。</p><p>开始前先用已配置的 SSH 别名跑一次只读命令。打开代理后重复，再用浏览器访问一项获准的文献服务。两项都成功才算恢复。如果网页通而 SSH 不通，先恢复刚才改动的代理设置重测，把两次的现象发给管理员。同时核对单位要求的校园网或 VPN 是否已经连上。Windows 的系统代理在“设置 → 网络和 Internet → 代理”，Ubuntu 可在“设置 → 网络 → 网络代理”查看。</p></article><article class="reader-question" id="q03" data-question><h3>在终端能连的服务器，换到 WorkBuddy、Codex 或 Claude Code 怎么查？</h3><p><strong>我的记录。</strong> 我在 Windows 上让这三个客户端使用系统 OpenSSH，共用同一份 SSH 配置。下例用 <code>lab-server</code> 代指服务器。操作时换成你已获授权的别名。第一行只查看本机配置；第二行会连接服务器并读取主机名。</p><pre><code>ssh -G lab-server | Select-String &#x27;^(hostname|user|port|identityfile) &#x27;
-ssh -o BatchMode=yes -o ConnectTimeout=10 lab-server hostname</code></pre><p>把第一行的主机、用户名、端口和密钥文件位置与管理员给的配置核对。第一次连接时，先用普通终端按单位流程核对主机指纹并完成身份验证。第二行适合已配好免交互认证的环境；它应该返回你要连的服务器名。然后让三个客户端在各自的本地终端跑同样两行。若只有某个客户端失败，用 <code>Get-Command ssh</code> 和 <code>whoami</code> 对比它实际调用的程序和本地身份。不要把私钥放进对话，也不要把命令输出发到公开页面。</p></article></section><section class="reader-section" id="tools" data-reader-section><h2>账号、AI 工具与文献管理</h2><article class="reader-question" id="q04" data-question><h3>ChatGPT 登录后还是免费版，怎样先确认账号？</h3><p><strong>官方办法。</strong> 我留下过 ChatGPT 使用笔记，这里采用当前官网流程。先查所在地是否在支持清单，再在 ChatGPT 官网点“登录”。以前使用 Google、Apple 或 Microsoft 登录的，继续选原来的入口；浏览器里有多个账号时，先确认头像所对应的身份。 <a href="https://help.openai.com/en/articles/7947663-chatgpt-supported-countries" target="_blank" rel="noopener noreferrer">地区清单</a> · <a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt" target="_blank" rel="noopener noreferrer">登录问题</a> · <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener noreferrer">Plus 官方说明</a>。</p><p>先发一条无敏感信息的测试提问验证登录。需要付费功能时在个人头像菜单点“升级套餐 / Upgrade plan”，核对账号、方案、续费周期和页面价格，再决定。若已扣费却仍显示免费，先对照购买渠道和对应账号：网页订阅从 ChatGPT 的设置查看；手机商店订阅到原 App Store 或 Google Play 查订阅。先找回原购买记录，再考虑是否需要做其他操作。</p></article><article class="reader-question" id="q05" data-question><h3>学校账号登录不了 Gemini，是没开通还是登错了？</h3><p><strong>官方办法。</strong> 打开 Gemini 网页，按其帮助页先确认网页版面向的地区、账号类型和年龄条件，再点右上角“登录”。个人账号和学校管理的 Workspace 账号适用的规则不同。若要使用学校账号，记下完整的页面提示并请管理员核对服务权限。这组步骤来自 Google 帮助中心。 <a href="https://support.google.com/gemini/answer/13278668?hl=zh-Hans" target="_blank" rel="noopener noreferrer">登录条件</a> · <a href="https://support.google.com/gemini/answer/14517446?hl=zh-Hans" target="_blank" rel="noopener noreferrer">订阅管理</a>。</p><p>登录后，从头像确认当前账号，用一句普通问题验证聊天能返回答案。个人账号要看付费选项，可从 Gemini 的“设置”进入升级入口；已经订阅的，从设置里的“管理订阅”查 Google One 方案。对照购买账号、当前套餐及续订信息。能打开免费聊天与已经开通付费方案，是两个需要分别检查的状态。</p></article><article class="reader-question" id="q06" data-question><h3>论文 PDF 已经下载，Zotero 里怎么没有作者和年份？</h3><p><strong>我的安装笔记加上 Zotero 官方用法。</strong> 我在 Windows 上给 Zotero 装了浏览器 Connector。收新论文时先打开 Zotero 桌面端，再到期刊文章的摘要页点击浏览器工具栏里的 Zotero 图标，在弹窗里选要放入的文献分类。这样通常能把论文的作者、题名和期刊信息一起带进来。 <a href="https://www.zotero.org/support/adding_items_to_zotero" target="_blank" rel="noopener noreferrer">Zotero 收录条目指南</a>。</p><p>如果手头只有一份孤零零的 PDF，在 Zotero 中右键附件，选“创建父条目 / Create Parent Item”，填 DOI，再回车。打开右侧信息栏，对照论文首页检查题名、作者顺序、年份和 DOI，展开条目看 PDF 是否挂在下面。自动识别失败就人工补齐元数据。只看到 PDF 文件名时，引用前还有一步整理要做。</p></article></section><section class="reader-section" id="research-notes" data-reader-section><h2>从阅读到实验、图表与论文</h2><article class="reader-question" id="q07" data-question><h3>读完一篇论文，怎么留下一条下次还值得查的问题？</h3><p>读完先留一张小卡，填五格。① 作者要解决的具体问题。② 方法输入什么、输出什么。③ 用哪份数据、哪个基线和哪项指标验证。④ 哪一幅图或哪张表最能支撑结论。⑤ 换成我的数据，还缺什么条件。这几项沿用了我的飞书课题表；图号、章节和可追问的问题可以直接写在同一行。</p><p>用这个句式自检：“作者用〔哪项观测〕证明了〔哪件事〕；我目前只有〔哪项观测〕，还缺〔哪项标签或对照〕。”例如读与遮挡有关的论文，可以各画一列“训练可见”“实际使用可见”，圈出只在训练时出现的标注。下一次打开卡片，应当能够回原文定位证据，也知道先查什么。</p></article><article class="reader-question" id="q08" data-question><h3>一个想法太大，怎样设计第一轮对照实验？</h3><p>先写一句可以被数据否定的话：“在相同的〔数据、划分和指标〕下，只增加〔一种信息〕，能改善〔一个结果〕吗？”接着填六格：观察截止时刻、预测目标、正例如何定义、负例从哪取、训练与测试按什么分开、两组唯一差别。先用一个样本跑通，确认输入和标签时间互相对得上，再扩到全量。</p><p>看结果时，并排写两组的样本数、命中和误报，并保留表现变差的一组。我的长尾驾驶手册就把宽泛的推理问题收窄成“加入邻车历史，能否更早预测自车减速”，当时停在设计阶段。验收时若两组除了目标变量还换了数据来源或测试集，这一轮应先记为条件有变。</p></article><article class="reader-question" id="q09" data-question><h3>复现代码出错，怎样确定是单个项目的问题还是两个项目接不上？</h3><p>先分别跑两个项目各自的最小官方示例。在本机终端记下 <code>python --version</code> 和 <code>git rev-parse --short HEAD</code>，再记示例入口、最小输入、期望输出和第一条完整报错。单独示例过了，再列“上游实际输出／下游要求输入”，核对字段名、形状、单位和依赖版本，最后只接一个样本。</p><p>我的一份进展记录中，两套 Python 环境始终没能合在一起，当时把已经弄清的流程先画出来带去讨论。给复现状态写完整一句话很重要：“A 的示例通过，B 的示例通过，A 接 B 在某步失败”。下次只查第一处没有达到预期的步骤。</p></article><article class="reader-question" id="q10" data-question><h3>两种方法放在一张图里，怎样让别人看得懂？</h3><p>先用一句话写读者应该能回答的问题，再做源表。每行一个“方法 × 场景”，至少有样本总数、成功数、指标名、单位、统计对象。成功率旁标分子和分母；耗时、速度等连续指标要能看出统计了全部样本还是仅成功样本。有一项指标更好、另一项更差时，分开画或并列表达。</p><p>我的规划实验同时记录完成率、平均速度与纵向加速度的均方根，所以图里速度更快，也仍需看舒适性和通过率。导出前手算源表的一行，查它是否对应图里正确的一组，再看单位和图例。请不熟悉项目的人读图，如果他说不出谁和谁在什么条件下比，就优先补图注。</p></article><article class="reader-question" id="q11" data-question><h3>审稿人问“为什么失败”，怎样写出能复核的回复？</h3><p>在回复表里填四栏：“对方实际问什么／对应哪张表或哪一个样例／第一处异常证据／准备改到正文哪里”。回到那一个样例，按执行顺序比较输入、中间输出和最终结果。只找到现象时先记下备选解释及需要补的对照；查到因果链时，把最早出现异常的那一步和它的后果写清楚。</p><p>我的一份规划论文回复草稿就是从“某个样例没有轨迹”回到中间结果，查相邻时刻可达区域还能否接上。答复写完，从读者视角再走一遍：哪句话回答了原问题、哪项结果支持它、稿件哪一页已经改了？审稿人的原话、我预写的问题、我的回复草稿各留一列，可以避免草稿流转时串行。</p></article><article class="reader-question" id="q12" data-question><h3>做了一周还没跑通，组会上怎么讲、会后怎么接着做？</h3><p>给这一页留五行：“这周想验证什么／已经能复现什么／第一处卡在哪里／需要大家帮我判断哪一件事／下次拿什么回来”。把已走通的流程画成一张图，用明显标记圈住断点。放一小段日志或一组输入输出，听众就能判断该查实现、环境还是研究假设。</p><p>我的一次组会前，两套环境没能拼起来，但已经理清了方法流程。讨论后，接下来的任务具体到弄清网络各部分到底怎样运算。会后可照填：“结论：暂时保留整体框架。下一步：把综述的一张架构图对回原论文，列出每个模块的计算。带回：一张有来源、有输入输出的图。”下次汇报先打开这五行，就能回答上次的问题有没有推进。</p></article><article class="reader-question" id="q13" data-question><h3>几周后再打开旧实验，怎么找回那张图和下一步？</h3><p>建议在每次实验输出的索引中留一行：“日期／要验证的问题／代码版本／数据、划分与样本数／运行配置或实验编号／结果文件／当时的判断／下一个小动作”。代码版本可在该仓库运行 <code>git rev-parse --short HEAD</code> 查看；若有尚未提交的改动，另在旁边注明。结果文件尽量写相对项目根目录的位置，报告或图可指回生成它的源表。</p><p>我的课题手册回查旧材料时，就遇到过原路径失效、同名文件有多个版本的问题。可用一个很小的验收办法：关掉当前窗口，只从索引开始，能否重新找到原始结果，复核一个数，并分清“已跑完”“只做过小样本验证”“还在计划中”？缺哪项就补哪格。下次动作也写得够小，例如“对回留出录制的一条误报”。</p></article></section><section class="reader-section" id="ai-check" data-reader-section><h2>让 AI 帮忙以后，哪一步还要自己做</h2><article class="reader-question" id="q14" data-question><h3>让 AI 整理一份材料，怎样核对来源、数字和本人贡献？</h3><p>先给输出固定三个字段：“结果／原文位置／我的核对”。让工具注明每一项来自原始记录、备考草案或生成建议，保留能回到具体段落的线索。我用过的面试题库技能另收目标岗位、两到四段经历和一句主线，供生成参考回答时使用。</p><p>抽查时，选一道题、一个数字和一项“我负责”的描述。题目要回到实录确认是否真的问过，数字要对回有单位和范围的原表，个人贡献要分清亲自负责、参与以及团队产出。来源缺失的标“待核实”，保留原文入口。下次翻这份材料时，应能说清哪些是当时得到的事实，哪些还只是整理者的建议。</p><p><strong>我从哪里整理这些做法</strong>　工作站维护与 SSH 笔记、飞书课题表、实验记录、组会进展、审稿回复草稿和求职复盘。文中软件入口以官方说明为据，具体学校的设置以管理员发布的要求为准。</p></article></section><aside class="box-further" aria-label="飞书百宝箱选读"><h2>接着翻飞书</h2><a href="https://aa724em66l9.feishu.cn/docx/TG6Vdqxzhoc61xxTMrWcLelynXg#doxcneTs75aKUhUcwi3QZIgNGEb" target="_blank" rel="noopener noreferrer">第三方 AI Skills 分类与下载</a><a href="https://aa724em66l9.feishu.cn/docx/TG6Vdqxzhoc61xxTMrWcLelynXg#doxcn5HBKOoUN7U8FBDaEkjrGvd" target="_blank" rel="noopener noreferrer">我怎样从读一篇论文，走到写自己的论文</a></aside><p class="return-top"><a href="#main">回到百宝箱开头</a></p></div></div></div></main><footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><div class="chapter-footlinks"><a href="research.html">科研</a><a href="handbook.html">百宝箱</a><a href="life.html">校园与生活</a><a href="about.html">关于我</a></div></div></footer></body></html>
+<li class="tool-entry" data-tool><h3>Diffchecker</h3><div class="tool-links"><a href="https://www.diffchecker.com/text-compare/" target="_blank" rel="noopener noreferrer">对照两版文字，找出修改</a></div></li>
+
+</ul></section>
+<section class="tool-group" id="tool-web" data-reader-section><h2>网站上线</h2><ul>
+
+<li class="tool-entry" data-tool><h3>个人网站备案</h3><div class="tool-links"><a href="https://cloud.tencent.com/document/product/243/18909" target="_blank" rel="noopener noreferrer">腾讯云备案流程</a><span aria-hidden="true"> · </span><a href="https://cloud.tencent.com/document/product/243/76865" target="_blank" rel="noopener noreferrer">备案号的放置和链接</a></div></li>
+<li class="tool-entry" data-tool><h3>EdgeOne</h3><div class="tool-links"><a href="https://pages.edgeone.ai/document/custom-domain" target="_blank" rel="noopener noreferrer">绑定自定义域名</a><span aria-hidden="true"> · </span><a href="https://pages.edgeone.ai/document/https-configuration-overview" target="_blank" rel="noopener noreferrer">配置 HTTPS</a></div></li>
+</ul></section>
+
+  <p class="return-top"><a href="#main">回到百宝箱开头</a></p></div></div></div></main><footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><div class="chapter-footlinks"><a href="research.html">科研</a><a href="handbook.html">百宝箱</a><a href="life.html">校园与生活</a><a href="about.html">关于我</a></div></div></footer></body></html>

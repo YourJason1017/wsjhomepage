@@ -20,6 +20,22 @@
   let frame = 0;
   let lastTime = null;
   let restUntil = 0;
+  const caption = byId('frame-caption');
+  const scrubber = document.querySelector('.album-scrubber');
+  const labels = slides.map(el => el.querySelector('figcaption').textContent.trim());
+  const ticks = labels.map((label, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = label;
+    button.setAttribute('aria-label', '第 ' + (index + 1) + ' 幅，' + label);
+    button.setAttribute('aria-controls','album-viewport');
+    button.addEventListener('click', () => {
+      const half = cycle / 2;
+      goTo(index, position + mod(centers[index] - position + half,cycle) - half);
+    });
+    scrubber.append(button);
+    return button;
+  });
 
   for (const side of ['before', 'after']) {
     const copy = group.cloneNode(true);
@@ -45,8 +61,14 @@
       }
     });
     if (nearest !== current) {
+      ticks[current]?.removeAttribute('aria-current');
       current = nearest;
-      byId('cover-counter').textContent = (current + 1) + ' / ' + slides.length;
+      ticks[current].setAttribute('aria-current','true');
+      byId('cover-counter').textContent = String(current + 1).padStart(2,'0') + ' / ' + slides.length;
+      caption.textContent = labels[current];
+      if (!reducedMotion.matches && !drag && (!slideMove || current === slideMove.index)) {
+        caption.animate([{opacity:.1,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:270,easing:'ease-out'});
+      }
     }
   }
 
@@ -97,7 +119,7 @@
   }
 
   function updatePlayback() {
-    playButton.textContent = playing ? '暂停' : '播放';
+    playButton.classList.toggle('is-playing',playing);
     playButton.setAttribute('aria-label', playing ? '暂停自动播放' : '开始自动播放');
     stopFrame();
     schedule();
@@ -113,7 +135,9 @@
     const anchor = slideMove ? slideMove.to : position;
     const next = mod((slideMove ? slideMove.index : current) + direction, slides.length);
     const distance = direction * mod(direction * (centers[next] - anchor), cycle);
-    const target = anchor + distance;
+    goTo(next,anchor + distance);
+  }
+  function goTo(next,target) {
     restUntil = performance.now() + 1700;
     if (reducedMotion.matches || !visible) {
       slideMove = null;
@@ -159,8 +183,14 @@
   });
   function previewSlide(image) {
     if (!image || previewing) return;
-    const onClose = () => { previewing = false; schedule(); };
-    const preview = new CustomEvent('portfolio:album-photo', {bubbles: true, cancelable: true, detail: {image, onClose}});
+    const onClose = index => {
+      previewing = false;
+      const next = slides[index];
+      if (next) {position = centers[index]; slideMove = null; draw();}
+      restUntil = performance.now() + 1250;
+      schedule();
+    };
+    const preview = new CustomEvent('portfolio:album-photo', {bubbles: true, cancelable: true, detail: {image, onClose, images:slides.map(s=>s.querySelector('img'))}});
     if (!viewport.dispatchEvent(preview)) {
       previewing = true;
       stopFrame();
@@ -227,6 +257,11 @@
     const chosen = figures[outfit];
     byId('doll-image').src = chosen.src;
     byId('doll-image').alt = chosen.alt;
+    if (!reducedMotion.matches) byId('doll-image').animate([
+      {transform:'translateY(5px) rotate(-6deg) scale(.92)',opacity:.2},
+      {transform:'translateY(-7px) rotate(3deg) scale(1.04)',opacity:1,offset:.48},
+      {transform:'none',opacity:1}
+    ],{duration:450,easing:'cubic-bezier(.25,.8,.3,1)'});
     byId('outfit-preview').setAttribute('aria-label', '查看完整造型 · ' + chosen.alt);
     byId('outfit-name').textContent = chosen.alt;
     byId('outfit-count').textContent = (outfit + 1) + '/' + figures.length;
@@ -238,9 +273,29 @@
   const cards = [...document.querySelectorAll('.work-card')];
   for (const filter of filters) {
     filter.addEventListener('click',() => {
+      if (filter.getAttribute('aria-pressed') === 'true') return;
+      const start = new Map(cards.filter(card=>!card.hidden).map(card=>[card,card.getBoundingClientRect()]));
       filters.forEach(item=>item.setAttribute('aria-pressed',String(item===filter)));
       cards.forEach(card=>{card.hidden=filter.dataset.filter!=='全部' && filter.dataset.filter!==card.dataset.category;});
+      if (!reducedMotion.matches) {
+        const visible = cards.filter(card=>!card.hidden);
+        for (const card of cards) card.getAnimations().forEach(a=>a.cancel());
+        const end = visible.map(card=>card.getBoundingClientRect());
+        visible.forEach((card,i)=>{
+          const from = start.get(card);
+          const translate = from ? 'translate('+(from.left-end[i].left)+'px,'+(from.top-end[i].top)+'px)' : 'translateY(14px) scale(.97)';
+          card.animate([{transform:translate,opacity:from?1:0},{transform:'none',opacity:1}],
+            {duration:410,easing:'cubic-bezier(.18,.8,.25,1)',delay:from?0:i*32,fill:'backwards'});
+        });
+      }
       byId('filter-status').textContent = filter.dataset.filter+'，显示 '+cards.filter(card=>!card.hidden).length+' 件作品。';
     });
   }
+  const stage = byId('screening-room').querySelector('.room-stage');
+  stage.addEventListener('pointermove',e=>{
+    if (reducedMotion.matches || e.pointerType !== 'mouse') return;
+    const rect = stage.getBoundingClientRect();
+    stage.style.setProperty('--lamp-x', (e.clientX-rect.left)+'px');
+    stage.style.setProperty('--lamp-y', (e.clientY-rect.top)+'px');
+  });
 })();

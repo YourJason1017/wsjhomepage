@@ -100,3 +100,58 @@
 @media print {
   .portfolio-reader, .portfolio-hint { display: none !important; }
 }
+
+/* The same page stack is moved into a native modal. No document plug-in. */
+@media screen {
+  .portfolio-reader {
+    --read-through:0;
+    border:1px solid #a39a844d; border-radius:8px; overflow:hidden; box-shadow:var(--paper-shadow)
+  }
+  .portfolio-slot { margin-block:.75rem 1.4rem }
+  .portfolio-tools {
+    position:relative; padding:12px 16px; background:#fcfaf3; flex-wrap:wrap; gap:6px 16px
+  }
+  .portfolio-tools::after {
+    content:""; height:2px; background:var(--accent); position:absolute; bottom:-1px; right:0; left:0;
+    transform-origin:left; transform:scaleX(var(--read-through)); transition:transform .25s var(--ease-out)
+  }
+  .portfolio-subtitle { flex:1 1 12rem }
+  .portfolio-controls { margin-left:auto; flex-wrap:wrap }
+  .portfolio-reader :is(.portfolio-expand,select) { border:1px solid #53421f42; border-radius:5px; min-height:38px; font-size:.92rem }
+  .portfolio-reader .portfolio-expand {
+    padding:7px 12px; color:var(--paper); background:var(--forest);
+    cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin-left:10px; line-height:1.4
+  }
+  .portfolio-expand svg { width:18px; height:18px }
+  .portfolio-expand:hover { background:var(--ink) }
+  .portfolio-sheet { outline-offset:-3px; background:#eeeae0; overflow-anchor:none }
+  .portfolio-reader .portfolio-folio { box-shadow:0 1px 1px #2f270e0a,0 4px 14px #4e3a1e19 }
+  .portfolio-focus {
+    position:fixed; inset:0; max-width:none; max-height:none; width:100%; height:100dvh;
+    margin:0; padding:0; background:#eae6db; border:0; color:#2b2921
+  }
+  .portfolio-focus .portfolio-reader { margin:0; border:0; border-radius:0; height:100%; display:flex; flex-direction:column }
+  .portfolio-focus .portfolio-sheet { flex:1; height:auto; min-height:0; overscroll-behavior:contain; background:#e7e3d8 }
+  .portfolio-focus .portfolio-expand svg path { d:path("M4 4L20 20M4 20L20 4") }
+  .portfolio-focus .portfolio-tools { padding:12px clamp(12px,3vw,46px); padding-top:max(12px,env(safe-area-inset-top)) }
+  .portfolio-focus .portfolio-subtitle { font-weight:600 }
+  .portfolio-focus .portfolio-reader .portfolio-folio:is(article,div,section) { max-width:980px; margin-inline:auto }
+}
+@media screen and (max-width:730px) {
+  .portfolio-tools { padding:8px }
+  .portfolio-subtitle { flex-basis:100%; font-size:.95rem }
+  .portfolio-controls { width:100%; gap:5px; font-size:.85rem }
+  .portfolio-page-control { gap:4px }
+  .portfolio-reader .portfolio-jump { width:3.25rem }
+  .portfolio-reader .portfolio-expand { min-height:38px; margin-left:auto; padding:7px 9px }
+  .portfolio-expand span { display:none }
+}
+@media screen and (max-width:480px) {
+  .portfolio-scale-control span { display:none }
+  .portfolio-reader select { font-size:.86rem; padding-left:4px }
+}
+@media screen and (max-width:365px) {
+  .portfolio-page-control { font-size:0; gap:0 }
+  .portfolio-controls { flex-wrap:nowrap }
+  .portfolio-scale-control { margin-inline-start:0 }
+}

@@ -41,7 +41,11 @@ class BundleHTML(HTMLParser):
    elif key in ['src','href','action','poster']:value=converted(value,self.page)
    arr.extend([' ',key,'="',escape(value,quote=True),'"'])
   self.parts.append(''.join(arr)+'>')
- def handle_startendtag(self,t,a):self.handle_starttag(t,a)
+ def handle_startendtag(self,t,a):
+  # Keep SVG shapes as siblings when the serialized page is parsed again.
+  self.handle_starttag(t,a)
+  self.parts[-1]=self.parts[-1][:-1]+'/>'
+
  def handle_endtag(self,tag): self.parts.append('</'+tag+'>')
  def handle_data(self,d):self.parts.append(d)
  def handle_entityref(self,n):self.parts.append('&'+n+';')
@@ -69,7 +73,7 @@ for key,p in files.items():
   elif key=='concert-data.js':
    raw=json.loads(s.split(' = ',1)[1].rstrip(';\n'))
    for x in raw['photos']:
-    for field in ['src','thumb']:x[field]=asset(x[field])
+    for field in ['src','thumb']:asset(x[field])
    s='window.concertArchive = '+json.dumps(raw,ensure_ascii=False,separators=(',',':'))+';'
   texts[key]=s
 for key,p in files.items():
@@ -79,7 +83,7 @@ for key,p in files.items():
  mime={'.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'}.get(p.suffix) or mimetypes.guess_type(key)[0]
  if not mime:raise ValueError('Unknown asset type: '+key)
  media[key]=[mime,b64encode(p.read_bytes()).decode('ascii')]
-pack=json.dumps({'pages':pages,'texts':texts,'media':media},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+pack=json.dumps({'pages':pages,'texts':texts,'media':media},ensure_ascii=True,separators=(',',':')).replace('<','\\u003c')
 bootstrap=r"""(() => {
   "use strict";
   const bundle = JSON.parse(document.getElementById("portfolio-bundle").textContent);
@@ -87,7 +91,15 @@ bootstrap=r"""(() => {
   function assetUrl(key) {
     if (!assetUrls.has(key)) {
       const [type, encoded] = bundle.media[key];
-      const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+      let bytes;
+      if (typeof Uint8Array.fromBase64 === 'function') {
+        bytes = Uint8Array.fromBase64(encoded);
+      } else {
+        const raw = atob(encoded);
+        bytes = new Uint8Array(raw.length);
+        for(let i=0; i<raw.length; ++i) bytes[i] = raw.charCodeAt(i);
+      }
+      delete bundle.media[key];
       assetUrls.set(key,URL.createObjectURL(new Blob([bytes],{type})));
     }
     return assetUrls.get(key);
@@ -104,17 +116,26 @@ bootstrap=r"""(() => {
   }
   const scripts = [...parsed.querySelectorAll("script")].filter(el => !el.type || /^(?:text|application)\/javascript$/.test(el.type)).map(el => {
     const key = el.dataset.offlineScript;
-    const task = {code:key ? expand(bundle.texts[key]) : el.textContent, deferred:el.defer};
+    const task = {key,code:key ? expand(bundle.texts[key]) : el.textContent, deferred:el.defer};
     el.remove();
     return task;
   });
   document.documentElement.lang = parsed.documentElement.lang || "zh-CN";
   document.head.replaceChildren(...parsed.head.childNodes);
   document.body.replaceWith(parsed.body);
-  for (const {code} of scripts.sort((a,b) => Number(a.deferred)-Number(b.deferred))) {
+  for (const {code,key} of scripts.sort((a,b) => Number(a.deferred)-Number(b.deferred))) {
     const script=document.createElement("script");
     script.textContent=code;
     document.body.append(script);
+    // The archive keeps file keys until a print or the photo viewer needs them.
+    if (key === 'concert-data.js') {
+      for (const photo of window.concertArchive.photos) {
+        for (const field of ['src','thumb']) {
+          const file = photo[field];
+          Object.defineProperty(photo, field, {enumerable:true, get:() => assetUrl(file)});
+        }
+      }
+    }
   }
   if(location.hash.length>1) {
     const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));

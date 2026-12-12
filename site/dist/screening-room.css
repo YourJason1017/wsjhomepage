@@ -94,3 +94,43 @@
   #screening-room .pulse { animation: room-reveal .32s ease-out; }
   @keyframes room-reveal { from { opacity: .25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
+
+#screening-room {
+  position:relative; overflow:clip; isolation:isolate;
+  background:radial-gradient(ellipse at 50% 0,#563634 0,transparent 46rem),#1c1a1c
+}
+#screening-room::before {
+  content:""; position:absolute; top:0; right:0; width:100%; height:560px; z-index:-1;
+  background:linear-gradient(123deg,transparent 20%,#ffc9660a 20.1%,transparent 54%),linear-gradient(237deg,transparent 20%,#ffc9660a 20.1%,transparent 54%);
+  pointer-events:none
+}
+#screening-room .room-intro { margin-bottom:35px }
+#screening-room .room-intro>p:last-of-type { line-height:1.85; margin:18px auto }
+#screening-room .room-stage { position:relative; box-shadow:0 20px 68px -20px #040101ad }
+#screening-room .room-stage::after {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:radial-gradient(330px circle at var(--lamp-x,50%) var(--lamp-y,40%),#ffd38120,transparent);
+  transition:opacity .26s
+}
+#screening-room .room-screen { grid-template-columns:1.15fr 1fr; align-items:center }
+#screening-room .room-screen>img { aspect-ratio:4/3; background:#121112 }
+#screening-room .room-screen h3 { font-size:clamp(1.8rem,3vw,2.9rem); margin-block:.38em; line-height:1.35 }
+#screening-room .room-wish { font-size:1.06rem; line-height:1.78; margin-bottom:24px }
+#screening-room .draw-button { color:#332322; border-radius:4px; transition:transform .38s var(--spring),background .3s }
+#screening-room .draw-button span:last-child { transition:transform .45s var(--spring) }
+#screening-room .draw-button:hover span:last-child { transform:rotate(95deg) scale(1.18) }
+#screening-room .draw-button:active { transform:scale(.96) }
+#screening-room .riddle { background:linear-gradient(102deg,#f5e6c7,#efdebc); border-radius:5px }
+#screening-room .choices button { transition:background .2s; min-height:44px; border-radius:4px }
+#screening-room .photo-credit { padding-block:8px }
+#screening-room .profile { margin:22px 0 46px }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #screening-room .room-stage:hover::after { opacity:1 }
+  #screening-room .draw-button:hover { transform:translateY(-2px) }
+}
+@media (max-width:800px) {
+  #screening-room .room-screen { display:block }
+  #screening-room .room-screen>img { width:100%; aspect-ratio:4/3; max-height:410px }
+  #screening-room .screen-copy { padding:24px 20px }
+  #screening-room .room-wish { font-size:1rem }
+}

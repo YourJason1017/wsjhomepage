@@ -5,13 +5,24 @@
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
     if (!tabs.length || panels.some(panel => !panel)) return null;
 
-    function select(index) {
+    const motion = matchMedia('(prefers-reduced-motion:no-preference)');
+    function align(tab) {
+      const left = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth)/2;
+      nav.scrollTo({left,behavior:motion.matches?'smooth':'instant'});
+    }
+    function select(index, userAction = false) {
       tabs.forEach((tab, i) => {
         const active = i === index;
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
         panels[i].hidden = !active;
       });
+      const tab = tabs[index];
+      align(tab);
+      if (userAction) {
+        history.replaceState(history.state, '', tab.hash);
+        if (motion.matches) panels[index].animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'});
+      }
     }
 
     nav.setAttribute('role', 'tablist');
@@ -26,7 +37,7 @@
       tab.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        select(index);
+        select(index,true);
       });
       tab.addEventListener('keydown', event => {
         let next;
@@ -38,11 +49,12 @@
           default: return;
         }
         event.preventDefault();
-        select(next);
-        tabs[next].focus();
+        select(next,true);
+        tabs[next].focus({preventScroll:true});
       });
     });
     select(0);
+    new ResizeObserver(()=>align(tabs.find(item=>item.getAttribute('aria-selected')==='true'))).observe(nav);
     return { panels, select };
   }).filter(Boolean);
 

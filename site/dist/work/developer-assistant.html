@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="从 Coze 原始工作流出发，看改制车 AI 助手如何分流问题、检索车型资料，并通过真实问答评测迭代。"><title>改制车 AI 助手 · Jason Wu’s Channel</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="vehicle-study.css"><script src="../site.js" defer></script><link rel="stylesheet" href="../channel-type.css"><link rel="stylesheet" href="../image-view.css"><script defer src="../image-view.js"></script><link rel="icon" type="image/png" href="../assets/channel/jw-mark.png"><link rel="stylesheet" href="portfolio-preview.css"><script defer src="portfolio-preview.js"></script><link rel="stylesheet" href="../reading-layout.css"></head>
-<body class="case-page vehicle-case" data-case="developer-assistant"><a class="case-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html#annual-posters">音乐现场</a><a href="../life.html">生活手记</a><a href="../about.html">关于我</a></nav></div></header>
+<body class="case-page vehicle-case" data-case="developer-assistant"><a class="case-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works" aria-current="page">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html">音乐现场</a><a href="../life.html">生活手记</a><a href="../index.html#screening-room">天秤放映室</a><a href="../about.html">关于我</a></nav></div></header>
 <main class="vehicle-study" id="main" tabindex="-1">
   <a class="vehicle-back" href="../index.html#works">全部作品</a>
   <h1>改制车 AI 助手</h1>
-  <p class="vehicle-lede">一线同事接到改装咨询时，往往只拿到一句话。这个助手在飞书里接住问题，查找适用车型和配置；碰到资料回答不了的要求，就把还需确认的条件整理给方案同事。</p>
+  <p class="vehicle-lede">一线同事接到的改装咨询，往往只有一句话。助手先查适用的车型与配置，资料不足时，再把需要确认的条件整理给方案同事。</p>
   <figure class="vehicle-overview">
     <img class="vehicle-wide-map" src="product-figures/vehicle-coze-readable.svg" width="2100" height="1552" alt="改制车助手高清工作流。问题进入选择器后，分别走通用服务、专业咨询、领域外引导。专业答复同时回给用户并写入记录。">
     <img class="vehicle-narrow-map" src="product-figures/vehicle-coze-readable-mobile.svg" width="716" height="2232" alt="沿手机竖屏阅读改制车助手的三条路径，包括专业答复的用户输出与问答写入。">
-    <figcaption><strong>Coze 工作流</strong><span>按原画布节点和七类意图说明重绘，可点开看原始尺寸。</span></figcaption>
+    <figcaption><strong>Coze 工作流</strong><span>按原画布和七类意图重绘</span></figcaption>
   </figure>
   <details class="vehicle-source">
     <summary>对照搭建时的扣子原画布</summary>
-    <figure><img src="product-figures/vehicle-coze-workflow.webp" width="2536" height="528" alt="Coze 原始编排画布。查看开始、意图识别、选择器、问题改写、知识库、三路答复、问答写入和结束节点。"><figcaption>搭建时保存的完整编排画布。</figcaption></figure>
+    <figure><img src="product-figures/vehicle-coze-workflow.webp" width="2536" height="528" alt="Coze 原始编排画布。查看开始、意图识别、选择器、问题改写、知识库、三路答复、问答写入和结束节点。"><figcaption>扣子原始编排画布</figcaption></figure>
   </details>
   <nav class="vehicle-nav" aria-label="本页目录"><a href="#visit">第一次使用</a><a href="#build">拆解工作流</a><a href="#purpose">谁会用它</a><a href="#eval">怎样评测</a><a href="#questions">实际咨询</a><a href="#portfolio">作品集预览</a></nav>
   <section id="visit" class="vehicle-part">
     <h2>我在扣子里实际问过什么？</h2>
     <p>我在预览窗口发过这样一句话：「无人车有哪些硬性参数不可改动」。来咨询的人需要先知道哪些要求能继续谈。助手先列出硬性参数，再解释限制，并在回答里带上资料引用。上线到飞书后，一线同事就能在对话中发起同样的咨询。</p>
-    <figure class="vehicle-dialogue"><img src="product-figures/vehicle-dialogue.webp" width="896" height="381" loading="lazy" alt="扣子预览与调试实录。上方是我发出的硬性参数问题，下方是助手按核心参数、原因和引用分点给出的回复片段。"><figcaption>同一次扣子调试的两段原始画面。上半段是提问，下半段是最终答复节选，方括号数字是当时返回的引用序号。</figcaption></figure>
+    <figure class="vehicle-dialogue"><img src="product-figures/vehicle-dialogue.webp" width="896" height="381" loading="lazy" alt="扣子预览与调试实录。上方是我发出的硬性参数问题，下方是助手按核心参数、原因和引用分点给出的回复片段。"><figcaption>同一次调试的提问和回答，方括号内是引用序号。</figcaption></figure>
     <p>看这条答复，我会沿两处往回查。第一处是「载重与续航里程」后面的引用，核对原资料有没有限定车型或配置。第二处是答复的第一段，看销售能否直接说清哪些条件需要另找方案同事确认。检索命中了相关资料，和销售拿到一句好用的回答，是两件可以分别核验的事。</p>
   </section>
 
@@ -45,12 +45,12 @@
     <h3>把这周的问答接进实验</h3>
     <p>我先在 Trace 里限定日期和智能体，选出这周要复核的运行记录。每条记录的提问放在 <code>input</code>，当时真正发出的答复放在 <code>output</code>。把成对的数据加入评测集后，再在实验里选定它的版本。图中这一次保留了 12 条问答。</p>
     <div class="vehicle-eval-plates">
-      <figure><img src="product-figures/vehicle-eval-set.webp" width="895" height="453" loading="lazy" alt="罗盘实验的评测集配置，显示所选版本、input 和 output 两列以及 12 条记录。"><figcaption>第一步，在实验中选定本周的评测集和版本。</figcaption></figure>
-      <figure><img src="product-figures/vehicle-eval-link.webp" width="895" height="453" loading="lazy" alt="罗盘实验选择幻觉评估器，将它的 input、output 分别映射到评测集的同名字段。"><figcaption>第二步，把每个评估器的提问和答复字段接到同一对样本上。</figcaption></figure>
+      <figure><img src="product-figures/vehicle-eval-set.webp" width="895" height="453" loading="lazy" alt="罗盘实验的评测集配置，显示所选版本、input 和 output 两列以及 12 条记录。"><figcaption>选定这周要比较的评测集和版本。</figcaption></figure>
+      <figure><img src="product-figures/vehicle-eval-link.webp" width="895" height="453" loading="lazy" alt="罗盘实验选择幻觉评估器，将它的 input、output 分别映射到评测集的同名字段。"><figcaption>让评估器读取同一对提问与回答。</figcaption></figure>
     </div>
     <h3>让四个评估器分别读同一条回答</h3>
     <p>以图中的幻觉评估器为例，它读取问题和答复，给这一项打分。其余三项分别检查是否答对问题、参数是否准确、表述是否简洁。我保留评估器版本和各项结果，复核时才能找到到底是哪一项拉低了这条答复的表现。</p>
-    <figure class="vehicle-evaluators"><img src="product-figures/vehicle-eval-list.webp" width="445" height="231" loading="lazy" alt="罗盘的四个实际评估器，依次为幻觉现象、相关性、正确性、简洁性。"><figcaption>扣子罗盘里的四个评估器。</figcaption></figure>
+    <figure class="vehicle-evaluators"><img src="product-figures/vehicle-eval-list.webp" width="445" height="231" loading="lazy" alt="罗盘的四个实际评估器，依次为幻觉现象、相关性、正确性、简洁性。"><figcaption>扣子罗盘中的四个评估器</figcaption></figure>
     <dl class="vehicle-rubric">
       <div><dt>相关性</dt><dd>有正面回答用户的疑问吗？问货厢能冷到几度，罗列整车的技术规格会偏离问题。</dd></div>
       <div><dt>正确性</dt><dd>结论与适用车型、配置、参数字段和单位都对得上吗？哪怕引用了正确资料，抄错温度字段也要扣分。</dd></div>
@@ -71,7 +71,7 @@
   <section id="portfolio" class="vehicle-part vehicle-pdf">
     <h2>完整作品集</h2>
     <p>把扣子里的搭建、发布到飞书、罗盘评测和问答复核连起来看，可以读完整项目文档。</p>
-  <p class="portfolio-hint" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>
+  <p class="portfolio-hint sr-only" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>
   <div class="portfolio-reader" data-document-title="改制车 AI 助手作品集">
     <div class="portfolio-tools">
       <span class="portfolio-subtitle"></span>

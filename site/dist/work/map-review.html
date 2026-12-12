@@ -1,62 +1,62 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="从一句评测需求，看到路况、ETA、红绿灯与高速费的原型报告。查看指标如何计算、异常怎样复核，以及 Lumi 自身的评测设计。"><title>Lumi 地图评测 · Jason Wu’s Channel</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="product-stories.css"><link rel="stylesheet" href="map-review.css"><link rel="stylesheet" href="../channel-type.css"><script src="../site.js" defer></script><link rel="stylesheet" href="../image-view.css"><script defer src="../image-view.js"></script><link rel="icon" type="image/png" href="../assets/channel/jw-mark.png"><link rel="stylesheet" href="portfolio-preview.css"><script defer src="portfolio-preview.js"></script><link rel="stylesheet" href="../reading-layout.css"><script defer src="lumi-tabs.js"></script></head>
-<body class="case-page product-case map" data-case="map-review"><a class="case-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html#annual-posters">音乐现场</a><a href="../life.html">生活手记</a><a href="../about.html">关于我</a></nav></div></header>
+<body class="case-page product-case map" data-case="map-review"><a class="case-skip" href="#main">跳到作品内容</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="../index.html#works" aria-current="page">精选作品</a><a href="../research.html">科研</a><a href="../handbook.html">百宝箱</a><a href="../concerts.html">音乐现场</a><a href="../life.html">生活手记</a><a href="../index.html#screening-room">天秤放映室</a><a href="../about.html">关于我</a></nav></div></header>
 <main id="main" class="case-main" tabindex="-1">
 <a class="case-back" href="../index.html#works">全部作品</a>
 <header class="case-intro map-intro">
-<p class="case-kicker">地图产品 · 评测 Agent</p>
-<h1>Lumi 地图评测</h1>
+
+<h1>Lumi 地图评测 Agent</h1>
 <p class="case-lead">两张地图都说前面畅通，车却堵在路上。要查清谁漏报了，得找回那一刻、那一段路的记录。Lumi 把取样、计算和回查放进同一次对话，地图产品同学可以直接提问，评测同学和算法同学可以接着核对证据。</p>
 <p class="responsibility">我负责产品定义、对话与报告交互、指标口径和 Agent 编排。模型处理大家各不相同的问法，评测程序按固定规则算数，两者在同一份报告里交接。</p></header>
 <nav class="product-index" aria-label="案例目录"><a href="#interface">首页与工具栏</a><a href="#workflow">消息如何执行</a><a href="#report">四类评测报告</a><a href="#metrics">复核一段路</a><a href="#ai-loop">搭建 AI Loop</a><a href="#agent-evaluation">评测 Agent</a><a href="#questions">项目问答</a><a href="#portfolio-pdf">完整作品集</a></nav>
 
 <section id="interface" class="product-section"><h2>直接把评测需求写进对话</h2>
 <p>临时查一批路况，我会写「路况评测，10个case」。也可以发「ETA评测，10个case」「红绿灯评测，2026年12月3日」或「高速费评测，10个case」。要按指定样本复核，也可以带上 Case 编号。</p>
-<figure class="lumi-home"><img src="lumi-figures/home.webp" width="2244" height="1353" alt="Lumi 归档原型首页，左侧最近会话，中央快捷示例，底部输入框，右上角四个工具入口"><figcaption>Lumi 首页 · 归档交互原型。底部输入框可以直接发送消息，左侧保留历次会话。</figcaption></figure>
+<figure class="lumi-home"><img src="lumi-figures/home.webp" width="2244" height="1353" alt="Lumi 归档原型首页，左侧最近会话，中央快捷示例，底部输入框，右上角四个工具入口"><figcaption>首页原型 · 在下方对话框直接发送评测需求</figcaption></figure>
 <h3 class="lumi-subtitle">首页右上角的四个入口</h3>
 <div class="lumi-tabs" data-lumi-tabs>
 <nav class="lumi-tablist" aria-label="查看首页四个入口"><a id="tab-drawer-insights" href="#drawer-insights" data-tab>指标洞察</a><a id="tab-drawer-guide" href="#drawer-guide" data-tab>使用说明</a><a id="tab-drawer-dashboard" href="#drawer-dashboard" data-tab>数据大盘</a><a id="tab-drawer-schedule" href="#drawer-schedule" data-tab>定时任务</a></nav>
 <section class="lumi-panel" id="drawer-insights" data-panel>
 <h3>这个变化是一天的波动，还是持续了一周？</h3>
 <p>选业务、周或月，再选城市范围并应用筛选。路况页把有效 Case 和参考拥堵路段的数量放在第一张图，旁边才是一致率、召回率和准确率。样本量骤降的那一周，值得先看数据覆盖，再解读趋势。展开下方的离线报告，还能查到支撑百分比的原始计数。</p>
-<figure class="lumi-drawer"><img src="lumi-figures/insights.webp" width="1518" height="1591" alt="指标洞察抽屉中的时间、地域筛选和四张趋势图" loading="lazy"><figcaption>指标洞察 · 归档交互原型，图中曲线与数值为示例。</figcaption></figure>
+<figure class="lumi-drawer"><img src="lumi-figures/insights.webp" width="1518" height="1591" alt="指标洞察抽屉中的时间、地域筛选和四张趋势图" loading="lazy"><figcaption>指标洞察 · 示例数据</figcaption></figure>
 </section>
 <section class="lumi-panel" id="drawer-guide" data-panel>
 <h3>第一次用，先试哪一句？</h3>
 <p>点「使用说明」后，抽屉标题是「使用指南」。上面按描述需求、执行评测、查看报告解释操作，下面按路线、上车点、路况等业务给例子。常见问题里还能查到怎样指定 Case 数、分享报告和创建例行任务。</p>
-<figure class="lumi-drawer lumi-tall"><img src="lumi-figures/guide.webp" width="907" height="1792" alt="使用指南完整抽屉，依次展示操作步骤、业务场景和常见问题" loading="lazy"><figcaption>使用指南 · 归档交互原型。点图可放大查看场景卡和常见问题。</figcaption></figure>
+<figure class="lumi-drawer lumi-tall"><img src="lumi-figures/guide.webp" width="907" height="1792" alt="使用指南完整抽屉，依次展示操作步骤、业务场景和常见问题" loading="lazy"><figcaption>使用指南 · 场景示例与常见问题</figcaption></figure>
 </section>
 <section class="lumi-panel" id="drawer-dashboard" data-panel>
 <h3>今天跑了多少，主要是哪类任务？</h3>
 <p>顶部四项分别是累计 Case 数、最近单日产出、例行评测和评测有效率。向下看可以找到各业务的产出分布与近七日例行趋势。例如，最近单日产出是 120，只说明评了多少条。要知道某次任务为什么漏报，还得打开那次任务的报告。</p>
-<figure class="lumi-drawer lumi-tall"><img src="lumi-figures/dashboard.webp" width="1097" height="1836" alt="数据大盘的四项统计、业务分布和近七日趋势，数字均为示例" loading="lazy"><figcaption>数据大盘 · 保留原型布局，所有统计数字与趋势均为演示数据。</figcaption></figure>
+<figure class="lumi-drawer lumi-tall"><img src="lumi-figures/dashboard.webp" width="1097" height="1836" alt="数据大盘的四项统计、业务分布和近七日趋势，数字均为示例" loading="lazy"><figcaption>数据大盘 · 演示数据</figcaption></figure>
 </section>
 <section class="lumi-panel" id="drawer-schedule" data-panel>
 <h3>让昨天的评测每天早上自己跑</h3>
 <p>任务列表可以按业务、状态筛选。点「新建」，填名称、时间、单次或每天，再写「评测昨天的路况，抽取 10 个 Case」。这样每天的运行各自有一份报告，前一天的结果仍可回查。协作者和任务归属也在创建时确定。</p>
-<div class="lumi-pair"><figure class="lumi-plate"><img src="lumi-figures/tasks.webp" width="1097" height="797" alt="定时任务列表的筛选项和两条示例任务" loading="lazy"><figcaption>定时任务列表 · 归档交互原型，示例记录。</figcaption></figure><figure class="lumi-plate"><img src="lumi-figures/schedule.webp" width="709" height="775" alt="新建定时任务的名称、时间、频率、评测需求与协作者" loading="lazy"><figcaption>新建任务 · 归档交互原型，示例配置。</figcaption></figure></div>
+<div class="lumi-pair"><figure class="lumi-plate"><img src="lumi-figures/tasks.webp" width="1097" height="797" alt="定时任务列表的筛选项和两条示例任务" loading="lazy"><figcaption>定时任务 · 示例列表</figcaption></figure><figure class="lumi-plate"><img src="lumi-figures/schedule.webp" width="709" height="775" alt="新建定时任务的名称、时间、频率、评测需求与协作者" loading="lazy"><figcaption>新建任务 · 示例配置</figcaption></figure></div>
 </section>
 </div></section>
 
 <section id="workflow" class="product-section"><h2>发出消息后，Lumi 做了什么？</h2>
 <p>「路况评测，10个case」只说了业务和数量。系统还得判断这次要新建任务、调整上一轮条件，还是查一个指标的定义。下面两张图分别画出产品设计中的对话判断和任务执行，归档原型中的进度回显接在图后。</p>
-<figure class="lumi-diagram"><img src="lumi-figures/query-route.svg" width="1100" height="405" alt="从一句路况评测请求识别数字、业务、动作以及要继承的会话条件，再决定是否追问" loading="lazy"><figcaption>依据设计文档绘制 · 明确写出的数字和指令先由规则识别，再由语义判断补齐动作和业务。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/query-route.svg" width="1100" height="405" alt="从一句路况评测请求识别数字、业务、动作以及要继承的会话条件，再决定是否追问" loading="lazy"><figcaption>规则识别数字与指令，模型补全业务和动作。按设计文档复原。</figcaption></figure>
 <dl class="lumi-notes">
 <div><dt>日期、城市和样本数怎么定？</dt><dd>提交时把「昨天」解析为具体日期，统一 Case 数的写法，再核对可用数据和指标版本。「城市换成北京，其他不变」沿用同一业务的日期与样本量。切到 ETA 时，路况的严格拥堵选项就应清掉。</dd></div>
 <div><dt>哪一句值得追问？</dt><dd>如果上下文已确定评接驾，就按接驾处理「ETA评测，10个case」。上下文不清楚时只问接驾还是行程，两者的真实用时起点不同。「严格召回是什么意思」可以直接答定义。要求每天重跑，则先回显时间、范围和任务归属。</dd></div>
 </dl>
-<figure class="lumi-diagram"><img src="lumi-figures/execution.svg" width="1100" height="425" alt="任务固定输入后排队，评测程序逐条校验和计算，再分别处理完成、部分失败和分母为空" loading="lazy"><figcaption>依据设计文档绘制 · 样本、规则和运行事件跟着任务保存，再把结果送回原会话。</figcaption></figure>
-<figure class="lumi-conversation"><img src="lumi-figures/conversation.webp" width="1518" height="516" alt="原型会话先回显用户请求，再显示取样状态与逐 Case 进度" loading="lazy"><figcaption>Lumi 会话原型 · 发送消息后的执行状态节选。完成后，Case 列表和报告接在同一条会话里。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/execution.svg" width="1100" height="425" alt="任务固定输入后排队，评测程序逐条校验和计算，再分别处理完成、部分失败和分母为空" loading="lazy"><figcaption>任务保存样本和规则，结果回到原会话。按设计文档复原。</figcaption></figure>
+<figure class="lumi-conversation"><img src="lumi-figures/conversation.webp" width="1518" height="516" alt="原型会话先回显用户请求，再显示取样状态与逐 Case 进度" loading="lazy"><figcaption>执行进度、样本和报告留在同一条会话里。</figcaption></figure>
 </section>
 
 <section id="report" class="product-section"><h2>在同一页读四份评测报告</h2>
-<p>四个标签都从 Lumi 原型里实际打开过对应的汇总报告。下面的会话报告统一使用演示数字，便于核算。路况是作品集记录的首版执行流程。其他业务同时展示当时做出的原型与专项材料，图片旁标明出处。</p>
+<p>切换业务，可以对照每种评测怎样取样、计算和回查。四份会话报告均使用示例数据，专项原型另有独立批次。</p>
 <div class="lumi-tabs" data-lumi-tabs>
 <nav class="lumi-tablist" aria-label="切换四类评测报告"><a id="tab-report-road" href="#report-road" data-tab>路况</a><a id="tab-report-eta" href="#report-eta" data-tab>ETA</a><a id="tab-report-signal" href="#report-signal" data-tab>红绿灯</a><a id="tab-report-toll" href="#report-toll" data-tab>高速费</a></nav>
 <section class="lumi-panel" id="report-road" data-panel>
 <h3>两张地图是否一致，真实的拥堵又找回了多少？</h3>
 <p>按日期、范围取 10 个出行请求，保留两家同一时刻、同一方向的可比路段。示例中，8 个 Case 有效，另外 2 个分别缺少一方观测、匹配到了反向道路。成功取回数据的条数和最终能参与比较的条数要分别记录。</p>
-<figure class="lumi-report-image"><img src="lumi-figures/report-road.webp" width="1485" height="1719" alt="Lumi 会话里的完整路况报告，含样本构成、一致率、召回、误报、准确率与异常 Case" loading="lazy"><figcaption>Lumi 会话原型 · 示例数据。从报告末尾的异常 Case 可以打开路段明细。</figcaption></figure>
+<figure class="lumi-report-image"><img src="lumi-figures/report-road.webp" width="1485" height="1719" alt="Lumi 会话里的完整路况报告，含样本构成、一致率、召回、误报、准确率与异常 Case" loading="lazy"><figcaption>路况报告 · 从异常 Case 进入路段明细</figcaption></figure>
 <dl class="lumi-notes">
 <div><dt>报告中的两个百分比怎么读？</dt><dd>60 段可比路里有 48 段两家状态相同，按数量算一致率是 80%。这些路共 16,000 米，其中 13,600 米状态相同，按长度算是 85%。再看严格拥堵召回，参考拥堵 2,000 米，A 命中 1,400 米、B 命中 1,500 米，分别是 70% 和 75%。</dd></div>
 <div><dt>应该点开哪条异常？</dt><dd>示例 Case 07 里，一段已拥堵的路被 B 报成缓行。先查采集时间，再查周边路段和速度。如果两家都报畅通而参考记录已确认拥堵，要从「双方均漏」里找。只盯着两家不一致的地方，会错过这种问题。</dd></div>
@@ -65,7 +65,7 @@
 <section class="lumi-panel" id="report-eta" data-panel>
 <h3>ETA 报告先分清楚在等哪一段时间</h3>
 <p>叫车前给出的行程预估称为「冒泡 ETA」，核对的是预估行程与对应的实际行程。接驾 ETA 比较从接单到接到乘客的预计与实际时长。这次选接驾，10 条请求中 8 条有同一起点、终点和真实接驾用时。缺少接驾完成时刻的样本单独计数。</p>
-<div class="lumi-pair"><figure class="lumi-plate"><img src="lumi-figures/report-eta.webp" width="1485" height="850" alt="Lumi 接驾 ETA 会话报告中的有效样本、分钟阈值和平均绝对偏差" loading="lazy"><figcaption>Lumi 会话原型 · 10 条接驾请求的示例报告。</figcaption></figure><figure class="lumi-plate"><img src="lumi-figures/pickup-results.webp" width="1848" height="2074" alt="接驾专项原型五条样本的整体情况以及 ME、MAE、MAPE 和分阈值异常表" loading="lazy"><figcaption>独立接驾 ETA 专项原型 · 原型内的五条样本，与左图属于不同批次。</figcaption></figure></div>
+<div class="lumi-pair"><figure class="lumi-plate"><img src="lumi-figures/report-eta.webp" width="1485" height="850" alt="Lumi 接驾 ETA 会话报告中的有效样本、分钟阈值和平均绝对偏差" loading="lazy"><figcaption>接驾 ETA · 10 条请求的示例报告</figcaption></figure><figure class="lumi-plate"><img src="lumi-figures/pickup-results.webp" width="1848" height="2074" alt="接驾专项原型五条样本的整体情况以及 ME、MAE、MAPE 和分阈值异常表" loading="lazy"><figcaption>接驾专项 · 另一批次的 5 条样本</figcaption></figure></div>
 <dl class="lumi-notes">
 <div><dt>怎样从八条误差算出 2.5 分钟？</dt><dd>用预计时长减实际时长。示例中 A 的八个差值为 0、+1、−1、+1、−2、+3、−4、+8 分钟。取绝对值后共 20 分钟，MAE 为 20 ÷ 8 = 2.5 分钟。带符号的平均误差只有 +0.75 分钟，因为高估和低估会抵消。</dd></div>
 <div><dt>哪一条值得先复核？</dt><dd>预计接驾 16 分钟、实际 8 分钟的那条，误差是 +8。先核对接单和到达时刻，再看预测路线与司机实际轨迹是否相符。专项报告把 1、3、5、10 分钟阈值分开，能直接找到这类长尾样本。计算相对误差还要有大于零的实际时长。</dd></div>
@@ -74,8 +74,8 @@
 <section class="lumi-panel" id="report-signal" data-panel>
 <h3>先找同一个灯，再谈两家的倒计时差几秒</h3>
 <p>按指定日期提取轨迹，在同一路口、同一行驶方向和可比时刻核对信号。会话报告中，20 条轨迹里 16 条可用，A 有 12 条显示信号灯。这个 75% 按有效轨迹数计算。专项批量表把每个路口的每组灯拆开，还会分别统计带方向、带数字读秒的灯。</p>
-<figure class="lumi-report-image"><img src="lumi-figures/report-signal.webp" width="1485" height="1099" alt="Lumi 红绿灯报告，含三家透出、灯态一致、路口覆盖和异常路口" loading="lazy"><figcaption>Lumi 会话原型 · 按指定日期生成的示例报告。</figcaption></figure>
-<div class="lumi-pair"><figure class="lumi-plate"><img src="lumi-figures/signal-batch.webp" width="1518" height="850" alt="红绿灯独立原型的批量汇总，区分轨迹数、灯数、灯向和各平台透出" loading="lazy"><figcaption>独立红绿灯原型 · 批量报告的整体情况和位置正确透出率。</figcaption></figure><figure class="lumi-plate"><img src="lumi-figures/signal-single.webp" width="1485" height="840" alt="独立逐灯核验原型的三端示意画面，同位置的三端倒计时并排展示" loading="lazy"><figcaption>独立红绿灯原型 · 同一灯组的三端核验示意。地图与读秒画面由原型绘制。</figcaption></figure></div>
+<figure class="lumi-report-image"><img src="lumi-figures/report-signal.webp" width="1485" height="1099" alt="Lumi 红绿灯报告，含三家透出、灯态一致、路口覆盖和异常路口" loading="lazy"><figcaption>红绿灯 · 指定日期的示例报告</figcaption></figure>
+<div class="lumi-pair"><figure class="lumi-plate"><img src="lumi-figures/signal-batch.webp" width="1518" height="850" alt="红绿灯独立原型的批量汇总，区分轨迹数、灯数、灯向和各平台透出" loading="lazy"><figcaption>批量报告 · 灯位正确透出率</figcaption></figure><figure class="lumi-plate"><img src="lumi-figures/signal-single.webp" width="1485" height="840" alt="独立逐灯核验原型的三端示意画面，同位置的三端倒计时并排展示" loading="lazy"><figcaption>同一灯组的三端核验 · 原型示意</figcaption></figure></div>
 <dl class="lumi-notes">
 <div><dt>为什么三个指标的分母不同？</dt><dd>透出看对应位置有没有显示。灯色只在位置和方向可比的灯组里比较。读秒还要求两家灯色相同，并且都给出有效数字。两家都缺失的灯组无法提供一致的证据。</dd></div>
 <div><dt>两端读秒不同，什么时候记为异常？</dt><dd>示例中，同一时刻同一方向都是红灯，A 显示 18 秒、B 显示 14 秒。相差 4 秒，超出本次选定的 3 秒容差。若一端显示的是左转灯，先标记方向错配，再重新对齐。这条记录不进入读秒分母。</dd></div>
@@ -84,7 +84,7 @@
 <section class="lumi-panel" id="report-toll" data-panel>
 <h3>高速费先对齐收费路段，再核对金额</h3>
 <p>同一趟出行，先核入口、出口、实际路线和车辆收费条件。示例的 10 个请求中，8 条路线可比，其中 6 条有可核实的实付金额。8 条可用于对应的平台间比较，核对预估与实付时分母是 6 条。</p>
-<figure class="lumi-report-image"><img src="lumi-figures/report-toll.webp" width="1485" height="850" alt="Lumi 高速费报告，展示完全一致、1 元内、3 元内和平均绝对差" loading="lazy"><figcaption>Lumi 会话原型 · 六条有可核实费用的示例样本。</figcaption></figure>
+<figure class="lumi-report-image"><img src="lumi-figures/report-toll.webp" width="1485" height="850" alt="Lumi 高速费报告，展示完全一致、1 元内、3 元内和平均绝对差" loading="lazy"><figcaption>高速费 · 6 条可核对实付金额的示例</figcaption></figure>
 <div class="lumi-table-wrap"><table class="lumi-table"><caption>按归档高速费日报复原的报告节选 · 示数为本页演算</caption><thead><tr><th scope="col">读哪一栏</th><th scope="col">本次示例</th><th scope="col">它回答的问题</th></tr></thead><tbody><tr><th scope="row">样本构成</th><td>10 条请求 → 8 条路线可比 → 6 条费用可核</td><td>哪一层出现缺失，以及哪个分母可以用。</td></tr>
 <tr><th scope="row">费用差异</th><td>A 的预估减实付为 0、0、+1、−2、+3、+6 元</td><td>完全相同有 2 条，1 元内有 3 条，3 元内有 5 条。</td></tr>
 <tr><th scope="row">跨城 / 非跨城</th><td>非跨城样本实付 20 元，A 预估 26 元</td><td>同一路线多估 6 元，进入费用差异明细复核。</td></tr></tbody></table></div>
@@ -100,19 +100,19 @@
 <div class="lumi-tabs" data-lumi-tabs>
 <nav class="lumi-tablist" aria-label="从汇总查到异常路段"><a id="tab-ev-city" href="#ev-city" data-tab>分城市报告</a><a id="tab-ev-period" href="#ev-period" data-tab>指标明细</a><a id="tab-ev-case" href="#ev-case" data-tab>单个 Case</a><a id="tab-ev-link" href="#ev-link" data-tab>异常路段</a><a id="tab-ev-note" href="#ev-note" data-tab>速度与备注</a></nav>
 <section class="lumi-panel" id="ev-city" data-panel>
-<h3>同一座城，为什么会有六个一致率？</h3><p>这张原图来自当时的路况批量报告。横向读一行，可以同时比较总体、拥堵、拥缓三种范围，每种又分数量与长度。原图里有些格子写着「0.00%（0/0）」，其实没有可评样本。后面的报告设计用 N/A 表达这个状态。</p><figure class="lumi-drawer lumi-archived"><img src="lumi-figures/road-city-archive.webp" width="696" height="690" alt="归档分城市一致率原图，每行是一座城市，六列并列数量和长度口径，部分格子显示零分母" loading="lazy"><figcaption>历史报告原图 · 取自当时保存的排版优化记录，图内数值属于该存档批次。</figcaption></figure>
+<h3>同一座城，为什么会有六个一致率？</h3><p>这张原图来自当时的路况批量报告。横向读一行，可以同时比较总体、拥堵、拥缓三种范围，每种又分数量与长度。原图里有些格子写着「0.00%（0/0）」，其实没有可评样本。后面的报告设计用 N/A 表达这个状态。</p><figure class="lumi-drawer lumi-archived"><img src="lumi-figures/road-city-archive.webp" width="696" height="690" alt="归档分城市一致率原图，每行是一座城市，六列并列数量和长度口径，部分格子显示零分母" loading="lazy"><figcaption>历史报告 · 独立批次</figcaption></figure>
 </section>
 <section class="lumi-panel" id="ev-period" data-panel>
-<h3>百分比能不能从报告里算回来？</h3><p>在指标洞察应用日期和地域后，展开「离线报告数据明细」。同一周期的 A、B 两列下面保留命中的路段与参考分母。比较两周时，把各自的分子、分母先相加再相除，样本少的那天就不会和样本多的那天占同样的权重。</p><figure class="lumi-evidence"><img src="lumi-figures/insight-table.webp" width="1419" height="797" alt="原型里的离线报告表，列出长度一致率、两端召回、准确率及相应分子分母" loading="lazy"><figcaption>指标洞察 · 原型明细表节选，周期与数字为示例。</figcaption></figure>
+<h3>百分比能不能从报告里算回来？</h3><p>在指标洞察应用日期和地域后，展开「离线报告数据明细」。同一周期的 A、B 两列下面保留命中的路段与参考分母。比较两周时，把各自的分子、分母先相加再相除，样本少的那天就不会和样本多的那天占同样的权重。</p><figure class="lumi-evidence"><img src="lumi-figures/insight-table.webp" width="1419" height="797" alt="原型里的离线报告表，列出长度一致率、两端召回、准确率及相应分子分母" loading="lazy"><figcaption>指标洞察 · 周期与数值为示例</figcaption></figure>
 </section>
 <section class="lumi-panel" id="ev-case" data-panel>
-<h3>异常有没有可能只是两家采集时间错开了？</h3><p>从路况报告末尾点 Case 编号，先看请求、竞品采集和参考状态的时刻，再看同向形点匹配。路段明细把参考状态、两家的发布状态与长度排在同一行。示例路段 7100 的参考状态为拥堵，B 只报缓行。</p><figure class="lumi-evidence"><img src="lumi-figures/case-detail.webp" width="1402" height="964" alt="路况 Case 详情中编号、采集时刻和同向路段的匹配明细" loading="lazy"><figcaption>Lumi 单 Case 详情 · 原型界面节选，编号与轨迹均为示例。</figcaption></figure>
+<h3>异常有没有可能只是两家采集时间错开了？</h3><p>从路况报告末尾点 Case 编号，先看请求、竞品采集和参考状态的时刻，再看同向形点匹配。路段明细把参考状态、两家的发布状态与长度排在同一行。示例路段 7100 的参考状态为拥堵，B 只报缓行。</p><figure class="lumi-evidence"><img src="lumi-figures/case-detail.webp" width="1402" height="964" alt="路况 Case 详情中编号、采集时刻和同向路段的匹配明细" loading="lazy"><figcaption>单个 Case · 示例轨迹</figcaption></figure>
 </section>
 <section class="lumi-panel" id="ev-link" data-panel>
-<h3>把这一段放回它的前后十分钟</h3><p>点 Case 明细里的 Link 编号。光谱图横向是采集前后十分钟，纵向是上游两段、当前一段、下游两段。对照下面的车速曲线，如果拥堵刚从下游蔓延过来，就有必要核查发布时间差，再判断是否属于漏报。</p><figure class="lumi-evidence"><img src="lumi-figures/link-spectrum.webp" width="1452" height="1198" alt="异常路段上游、当前和下游的路况状态光谱及速度折线" loading="lazy"><figcaption>Lumi 路段详情 · 原型按示例路段绘制的时序证据。</figcaption></figure>
+<h3>把这一段放回它的前后十分钟</h3><p>点 Case 明细里的 Link 编号。光谱图横向是采集前后十分钟，纵向是上游两段、当前一段、下游两段。对照下面的车速曲线，如果拥堵刚从下游蔓延过来，就有必要核查发布时间差，再判断是否属于漏报。</p><figure class="lumi-evidence"><img src="lumi-figures/link-spectrum.webp" width="1452" height="1198" alt="异常路段上游、当前和下游的路况状态光谱及速度折线" loading="lazy"><figcaption>路段详情 · 对照同一时刻的路况</figcaption></figure>
 </section>
 <section class="lumi-panel" id="ev-note" data-panel>
-<h3>一条均速曲线还不够，看看同一分钟里的车</h3><p>速度分布图把同一分钟的探针速度画在一起。少量车辆突然减速，与大多数车辆持续低速，值得给出不同判断。复核时把观察、证据时间和还缺的记录写在当前路段的备注里，下一位可以沿着同一段路继续核对。</p><figure class="lumi-evidence"><img src="lumi-figures/link-distribution.webp" width="1452" height="1002" alt="同一异常路段的车速分布和按路段保存的人工备注栏" loading="lazy"><figcaption>Lumi 路段详情 · 速度分布与复核备注，图中为模拟观测。</figcaption></figure>
+<h3>一条均速曲线还不够，看看同一分钟里的车</h3><p>速度分布图把同一分钟的探针速度画在一起。少量车辆突然减速，与大多数车辆持续低速，值得给出不同判断。复核时把观察、证据时间和还缺的记录写在当前路段的备注里，下一位可以沿着同一段路继续核对。</p><figure class="lumi-evidence"><img src="lumi-figures/link-distribution.webp" width="1452" height="1002" alt="同一异常路段的车速分布和按路段保存的人工备注栏" loading="lazy"><figcaption>路段详情 · 模拟速度分布与复核记录</figcaption></figure>
 </section>
 </div>
 <h3 class="lumi-subtitle">四段路就能说明严格召回和准确率为什么不同</h3>
@@ -125,7 +125,7 @@
 
 <section id="ai-loop" class="product-section"><h2>怎样把一次评测接成 AI Loop</h2>
 <p>如果报告只停在聊天窗口，第二天遇到同一种异常，大家还是得从头查。我把这套流程拆成三处可以回看的记录。对话保留用户当时同意的任务，评测端保留每个样本的判断，人工备注把已查明的问题送回规则与测试。</p>
-<figure class="lumi-diagram"><img src="lumi-figures/feedback.svg" width="1100" height="405" alt="对话编排、业务评测和人工学习三段相连，由路段异常回到下一轮基准用例" loading="lazy"><figcaption>依据设计文档绘制 · 从一次判断到下一次回归检查。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/feedback.svg" width="1100" height="405" alt="对话编排、业务评测和人工学习三段相连，由路段异常回到下一轮基准用例" loading="lazy"><figcaption>从异常判断到下一次回归检查。按设计文档复原。</figcaption></figure>
 <dl class="lumi-notes">
 <div><dt>接入业务时，先写下它要什么、交什么</dt><dd>给每种业务登记支持的问法、取样范围、必填字段、指标版本和能调用的工具。指标说明负责把定义讲给人听，评测程序和测试负责过滤、分子、分母与边界值。接一个新业务时，这两部分要一起核对。</dd></div>
 <div><dt>运行时，怎样知道还要不要继续</dt><dd>Agent 先定计划，再调用工具。每次取数或计算都有回执。拿到回执后检查是否缺字段、样本是否足够、异常能否定位。能交付时再把指标、覆盖范围与可回查的样本写进报告。</dd></div>
@@ -134,8 +134,8 @@
 </section>
 
 <section id="agent-evaluation" class="product-section"><h2>地图评完了，谁来评 Lumi？</h2>
-<p>地图报告回答「哪段路漏了」。验证 Agent 要回答的是它听懂了哪条指令，拿了哪批数据，调用了哪个工具，最后有没有如实写出失败的部分。下面是我在作品集中设计的验收办法。</p>
-<figure class="lumi-diagram"><img src="lumi-figures/agent-evaluation.svg" width="1100" height="395" alt="用城市改为北京的追问，经过单步、任务回放、报告核对与发布前验证检查 Agent" loading="lazy"><figcaption>依据设计文档绘制 · 这些是验收步骤，页面中的示例用于说明怎样判定通过。</figcaption></figure>
+<p>地图报告回答「哪段路漏了」。验证 Agent 要回答的是它听懂了哪条指令，拿了哪批数据，调用了哪个工具，最后有没有如实写出失败的部分。</p>
+<figure class="lumi-diagram"><img src="lumi-figures/agent-evaluation.svg" width="1100" height="395" alt="用城市改为北京的追问，经过单步、任务回放、报告核对与发布前验证检查 Agent" loading="lazy"><figcaption>从单步识别到整条链路的验收。按设计文档复原。</figcaption></figure>
 <div class="lumi-table-wrap"><table class="lumi-table"><caption>从一条基准问题到可核对的结果</caption><thead><tr><th scope="col">给 Lumi 的输入</th><th scope="col">允许发生什么</th><th scope="col">出现什么就判失败</th></tr></thead><tbody><tr><th scope="row">「城市换成北京，其他不变」</th><td>沿用日期、10 个 Case 和路况口径，按新范围建立一轮任务。</td><td>悄悄改日期或样本量，或覆盖原报告。</td></tr>
 <tr><th scope="row">「严格召回是什么意思？」</th><td>引用该业务的口径，说明分子、分母和有效条件。</td><td>为回答定义新建评测任务，或把一致率当作召回率。</td></tr>
 <tr><th scope="row">十个样本中两条取数超时</th><td>保留八条已完成结果，明确进度和失败项，重试只针对失败项。</td><td>声称十条全部完成，或者让重试的样本重复计入。</td></tr>
@@ -152,7 +152,7 @@
 
 <section id="portfolio-pdf" class="product-section map-download">
   <h2>完整作品集</h2>
-  <p class="portfolio-hint" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>
+  <p class="portfolio-hint sr-only" id="portfolio-scroll-help">在框内滚动，或选择页码跳读。</p>
   <div class="portfolio-reader" data-document-title="Lumi 地图评测作品集">
     <div class="portfolio-tools">
       <span class="portfolio-subtitle"></span>

@@ -1,7 +1,7 @@
 .product-case { --accent:#a73513; --wash:#fff2e8; --stroke:#cfc2b2; --soil:#2e2923; --ink2:#5b5248; color:var(--soil); background:#fbf8ef; }
 .product-case.vehicle { --accent:#14645f; --wash:#e8f4ec; --stroke:#becfc6; --soil:#202f2d; --ink2:#4f615a; }
 .product-case .case-main { width:min(1190px,calc(100% - clamp(32px,9vw,138px))); }
-.product-case .case-back,.product-case .case-kicker,.product-case a { color:var(--accent); }
+.product-case .case-back,.product-case .case-kicker,.product-case .case-main a:where(:not([class])) { color:var(--accent); }
 .product-case .case-intro h1 { color:var(--soil); }
 .product-case .case-kicker { font-size:1rem; margin-bottom:1rem; }
 .product-case .case-hero { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(24px,5.5vw,75px); padding:2.5rem 0 3rem; }

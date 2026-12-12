@@ -109,3 +109,34 @@
   .map .lumi-table th, .map .lumi-table td { padding: .45rem .3rem; }
   .map figure { margin-block: 1rem; }
 }
+
+.map .lumi-tabs { margin-block:clamp(25px,3.2vw,44px) 8px }
+.map .lumi-tablist {
+  position:relative; display:flex; gap:5px; flex-wrap:nowrap; align-items:center; background:#eee9dd;
+  border:1px solid #4e3d2514; border-radius:8px; padding:5px; width:max-content;
+  max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scroll-snap-type:x proximity
+}
+.map .lumi-tablist a {
+  flex:1 0 auto; display:grid; place-items:center; border:0; border-radius:5px;
+  padding:.6rem clamp(14px,2vw,32px); min-height:44px; white-space:nowrap; scroll-snap-align:center;
+  transition:color .22s, box-shadow .22s, background .22s
+}
+.map .lumi-tablist [aria-selected="true"] { color:#783824; background:#fffdf8; box-shadow:0 1px 3px #5d4a2f25,0 4px 8px #5137220b }
+.map .lumi-tablist a:focus-visible { outline-offset:-2px }
+.map .lumi-panel { padding-top:clamp(22px,2.8vw,40px) }
+.map .lumi-table-wrap { border-radius:5px; box-shadow:0 0 0 1px #55421b1c }
+.map .lumi-table caption { padding:12px 16px }
+.map .lumi-table tbody tr:hover { background:#ece3d454 }
+.map .lumi-notes > div { padding-block:1.12em }
+.map .lumi-notes dt, .map .map-qa dt { color:#713725 }
+.map .map-qa > div { padding-block:1.45em }
+@media (max-width:720px) {
+  .map .lumi-tablist { width:100%; gap:2px; padding:4px; font-size:.92rem }
+  .map .lumi-tablist a { padding-inline:clamp(8px,2vw,14px) }
+  .map .lumi-tablist:has(>a:nth-child(5)) { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); overflow:visible }
+  .map .lumi-tablist:has(>a:nth-child(5)) a { grid-column:span 2; font-size:clamp(.8rem,3.5vw,.92rem); padding-inline:4px }
+  .map .lumi-tablist:has(>a:nth-child(5)) a:nth-child(n+4) { grid-column:span 3 }
+}
+@media (max-width:385px) {
+  .map .lumi-tablist a { padding-inline:3px; font-size:clamp(.78rem,3.6vw,.88rem) }
+}

@@ -9,14 +9,21 @@
 <header class="site-header"><div class="shell head-inner">
 <a class="brand" href="./index.html" aria-label="Jason Wu’s Channel 首页"><span class="brand-mark" aria-hidden="true"></span> 吴世杰 <i>/</i> 杰因斯坦</a>
 <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
-<nav class="site-nav" id="site-nav" aria-label="主导航"><a href="#works">精选作品</a><a href="research.html">科研</a><a href="handbook.html">百宝箱</a><a href="concerts.html#annual-posters">音乐现场</a><a href="life.html">生活手记</a><a href="#screening-room">天秤放映室</a><a href="about.html">关于我</a></nav>
+<nav class="site-nav" id="site-nav" aria-label="主导航"><a href="#works">精选作品</a><a href="research.html">科研</a><a href="handbook.html">百宝箱</a><a href="concerts.html">音乐现场</a><a href="life.html">生活手记</a><a href="#screening-room">天秤放映室</a><a href="about.html">关于我</a></nav>
 </div></header>
 <main id="main">
 <section class="channel-cover" aria-labelledby="home-title">
 <div class="cover-title">
+    <svg class="cover-flight" aria-hidden="true" viewBox="0 0 212 166" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="flight-path" stroke-width="1.5" stroke-dasharray="4 6" d="M-17 149C34 155 88 116 67 92C50 75 29 105 57 117C90 132 125 96 134 65"/>
+      <g class="flight-plane" stroke-width="2.5">
+        <path d="M98 49 187 10 153 77 139 56l-9 8-3-14Z" fill="var(--paper)"/>
+        <path d="m127 50 60-40-48 46m-9 8 6-14 49-38"/>
+      </g>
+    </svg>
   <div class="cover-wordmark">
     <p class="signature-line"><span></span>一个庸俗的普通灵魂<span></span></p>
-    <h1 id="home-title">Jason Wu’s <em>Channel</em></h1>
+    <h1 id="home-title">Jason Wu’s <em>Channel<svg class="sweep" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 23Q135 -2 314 9Q206 5 111 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" pathLength="1"/></svg></em></h1>
   </div>
   <div class="outfit-picker"><button type="button" id="outfit-preview" data-image-button aria-label="查看完整造型 · 摄影夹克">
     <img src="assets/channel/camera.webp" id="doll-image" alt="摄影夹克" width="175" height="480" draggable="false">
@@ -89,11 +96,12 @@
     </div>
   </div>
   <div class="cover-controls shell">
+    <div class="frame-details"><span id="cover-counter" aria-label="当前插画">01 / 14</span><span id="frame-caption">2025.01 · 西湖落日</span></div>
+    <div class="album-scrubber" role="group" aria-label="直接选择一幅插画"></div>
     <div class="album-controls" role="group" aria-label="相册播放控制">
-      <button id="album-play" type="button" aria-controls="album-viewport" aria-label="暂停自动播放">暂停</button>
-      <button id="prev-arrow" type="button" aria-controls="album-viewport" aria-label="上一幅插画">←</button>
-      <span id="cover-counter" aria-label="当前作品">1 / 14</span>
-      <button id="next-arrow" type="button" aria-controls="album-viewport" aria-label="下一幅插画">→</button>
+      <button id="prev-arrow" type="button" aria-controls="album-viewport" aria-label="上一幅插画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button>
+      <button id="album-play" type="button" aria-controls="album-viewport" aria-label="暂停自动播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="m7 5 12 7-12 7Z"/></svg></button>
+      <button id="next-arrow" type="button" aria-controls="album-viewport" aria-label="下一幅插画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button>
     </div>
   </div>
 </div>
@@ -101,10 +109,18 @@
 <div hidden id="outfit-sources"><img src="assets/channel/camera.webp" alt="摄影夹克"><img src="assets/channel/projectionist.webp" alt="放映员与胶片"><img src="assets/channel/headphones.webp" alt="针织帽与耳机"><img src="assets/channel/acoustic.webp" alt="木吉他手"><img src="assets/channel/notebook.webp" alt="圆框眼镜与研究笔记"><img src="assets/channel/trail.webp" alt="背包与徒步地图"><img src="assets/portrait.webp" alt="藏蓝西装与红领带"></div></section>
 <div class="shell editorial-body">
 <section class="fieldnotes" aria-labelledby="book-title">
+<div class="book-jacket">
+<img src="assets/channel/notebook.webp" loading="lazy" alt="抱着研究笔记的我" width="145" height="286">
+<div>
 <h2 id="book-title"><a href="handbook.html">杰因斯坦的百宝箱</a></h2>
-<p class="book-dek">我把查论文用的 Litmaps、给公众号排版的秀米，还有做实验时记下的笨办法，都收进了这个小箱子。</p>
-<div class="notes-contents"><a href="handbook.html#use-zotero"><small>Chrome 插件</small>点一下，把论文存进 Zotero</a><a href="handbook.html#use-litmaps"><small>找文献</small>从一篇论文，顺着引用往下找</a><a href="handbook.html#use-xiumi"><small>写公众号</small>用秀米排好下一篇推文</a></div>
-<a class="inline-arrow" href="handbook.html">打开百宝箱 <span aria-hidden="true">↗</span></a></section>
+<a class="inline-arrow" href="handbook.html">打开百宝箱 <span aria-hidden="true">↗</span></a>
+</div></div>
+<div class="notes-contents">
+<a href="handbook.html#q01">回家后，SSH 怎么就连不上了？</a>
+<a href="handbook.html#q07">AI 读论文，引用对得上原文吗？</a>
+<a href="handbook.html#icp">我的个人网站是怎样申请备案的？</a>
+</div>
+</section>
 <section class="work-section" id="works" aria-labelledby="works-title"><div class="section-head"><h2 id="works-title">精选作品</h2><div class="filters" role="group" aria-label="按类别筛选作品"><button type="button" data-filter="全部" aria-pressed="true">全部</button><button type="button" data-filter="产品" aria-pressed="false">产品</button><button type="button" data-filter="研究" aria-pressed="false">研究</button><button type="button" data-filter="工具" aria-pressed="false">工具</button></div></div>
 <p class="sr-only" id="filter-status" role="status"></p><div class="work-grid"><article class="work-card" data-category="产品" style="--order:0"><div class="art-frame"><img src="work/covers/map-review.webp" alt="Lumi 地图评测对话首页" width="960" height="540" loading="lazy" decoding="async"></div><a href="work/map-review.html"><div class="work-info"><div class="work-title"><h3>Lumi 地图评测 Agent</h3><span class="work-category">产品</span></div><p>从一句评测需求出发，看 Lumi 怎样选样、计算指标，再把异常样本交回给人核查。</p></div></a></article>
 <article class="work-card" data-category="研究" style="--order:1"><div class="art-frame"><img src="work/assets/research/neurosymbolic-project.svg" alt="交通事件预测、通行规则和轨迹规划的神经符号联合框架" width="980" height="603" loading="lazy" decoding="async"></div><a href="work/planning.html"><div class="work-info"><div class="work-title"><h3>可解释自动驾驶决策与规划</h3><span class="work-category">研究</span></div><p>邻车正从匝道汇入，我研究自车怎样结合它可能占据的位置和现场通行规则，决定保持车速还是提前留出间隙。</p></div></a></article>
@@ -114,7 +130,7 @@
 <article class="work-card" data-category="工具" style="--order:5"><div class="art-frame"><img src="work/assets/grti-cards/three-cards.webp" alt="GRTI 原版结果卡中的文献看不懂选手、论文裁缝和科研工具人" width="1980" height="660" loading="lazy" decoding="async"></div><a href="work/grti.html"><div class="work-info"><div class="work-title"><h3>GRTI 科研趣味测试</h3><span class="work-category">工具</span></div><p>回答 31 道科研日常题，看看自己的科研趣味画像。</p></div></a></article></div></section>
 <section class="life-strip" aria-labelledby="life-title"><div class="section-head"><h2 id="life-title">杰因斯坦的小窝</h2><a class="text-link" href="life.html">翻阅生活手记</a></div><div class="life-grid">
 <figure class="life-main-photo"><img src="assets/life-roll/frame-01.webp" width="1080" height="608" loading="lazy" alt="双紫支渠边，开花的山桃枝垂向水面"><figcaption><a href="life.html#album">双紫支渠的山桃</a></figcaption></figure>
-<div class="life-copy"><p class="small-label">生活手记</p><blockquote>三月的山桃，<br>十月的江风。</blockquote><a class="text-link" href="life.html#diary">读我的生活自述</a></div>
+<div class="life-copy"><blockquote>三月的山桃，<br>十月的江风。</blockquote><a class="text-link" href="life.html#diary">读我的生活自述</a></div>
 <figure class="life-side-photo"><img src="assets/sea.webp" width="1600" height="1200" loading="lazy" alt="我卷起裤脚，站在海浪里"><figcaption><a href="life.html#album">走到海边</a></figcaption></figure>
 </div></section>
 </div>
@@ -130,7 +146,7 @@
       <div class="room-stage"><div class="perfs" aria-hidden="true"></div>
         <div class="room-screen"><img id="still" src="assets/concerts/live-fa742bbb6bf.webp" alt="一排暖黄色光束落在乐队身上，台下伸起许多手。" loading="lazy">
           <div class="screen-copy"><p class="room-stamp" id="label">今日心情签</p>
-            <h3 id="card-title">把今天交给哪一束光？</h3><p class="room-wish" id="wish">每张签都藏着一张现场照片，和一件今天就能做的小事。</p>
+            <h3 id="card-title">把今天交给哪一束光？</h3><p class="room-wish" id="wish">抽一张，给今天留件小事。</p>
             <button class="draw-button" id="draw-card" type="button"><span id="draw-label">抽一张心情签</span><span aria-hidden="true">✦</span></button>
           </div>
         </div><div class="perfs" aria-hidden="true"></div>
@@ -150,7 +166,7 @@
     </section>
     <template id="room-stills"><img data-still="fa742bbb6bf" src="assets/concerts/live-fa742bbb6bf.webp" alt="一排暖黄色光束落在乐队身上，台下伸起许多手。" data-credit="2023.05.22　椅子乐团 香格里拉的呼唤 北京福浪">
 <img data-still="125a036eaaa" src="assets/concerts/live-125a036eaaa.webp" alt="纸屑洒过主唱头顶，背后是几列发亮的手写字。" data-credit="2024.11.26　丢火车 二十周年巡演 北京1919Livehouse">
-<img data-still="db94977a9c4" src="assets/concerts/live-db94977a9c4.webp" alt="从看台抬起印着演出名的灯棒，后面是鸟巢的弧形屋顶。" data-credit="2025.06.13　孙燕姿 就在日落以后 北京鸟巢">
+<img data-still="db94977a9c4" src="assets/concerts/live-794cea370d3.webp" alt="孙燕姿的身影映在鸟巢舞台两侧的大屏上。" data-credit="2025.06.13　孙燕姿 就在日落以后 北京鸟巢">
 <img data-still="1074c7fec32" src="assets/concerts/live-1074c7fec32.webp" alt="蓝、紫两色的灯束在舞台上方散开，前排观众与乐手形成一排剪影。" data-credit="2026.10.23　椅子乐团北京十周年巡演">
 <img data-still="b8be3deafc8" src="assets/concerts/live-b8be3deafc8.webp" alt="整个舞台几乎沉入黑暗，一束白光只照出中央的身影。" data-credit="2025.10.25　魏如萱 怪奇的珍珠 北京奥体中心体育馆">
 <img data-still="0447ec68079" src="assets/concerts/live-0447ec68079.webp" alt="蓝紫色舞台灯下，歌手抱着木吉他在麦克风前演唱。" data-credit="2022.08.12 · 视频截帧　告五人 在这座城市遇见了你 沈阳站">

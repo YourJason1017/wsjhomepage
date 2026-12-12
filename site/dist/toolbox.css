@@ -71,9 +71,6 @@
 .tool-links a:hover { text-decoration-color: currentColor; }
 .tool-links span { color: #9c8a70; }
 .toolbox-page .reader-section > h2 { font-size: 1.55rem; border-bottom: 1px solid #89735f; }
-.toolbox-page .reader-question p { color: #48443c; }
-.box-further { margin: 2rem 0; padding: 1.25rem 0; border-block: 1px solid var(--ch-rule); display: grid; gap: .65rem; }
-.box-further h2 { font-size: 1.42rem; }
 @media (max-width: 800px) {
   .toolbox-page .reader-layout { grid-template-columns: minmax(0, 1fr); }
   .box-hero { gap: 1.2rem; grid-template-columns: minmax(0, 1.35fr) minmax(11rem, .75fr); }
@@ -90,4 +87,145 @@
   .tool-entry { grid-template-columns: 1fr; padding: .7rem 0; }
   .tool-links a { display: inline-block; }
   .tool-group, .box-section-intro { scroll-margin-top: 4.8rem; }
+}
+
+.toolbox-page { --paper:#faf6ec; --accent:#884335 }
+.box-hero .box-button { display:inline-flex; align-items:center; gap:17px; border-radius:5px; box-shadow:0 3px 0 #5d3528; transition:translate .28s var(--spring) }
+.box-hero .box-button::after { content:"↓" }
+.box-hero .box-button:hover { translate:0 -2px }
+.box-hero .box-illustration { filter:drop-shadow(0 15px 11px #41240f17) }
+.box-illustration .box-card,.box-illustration .box-character,.box-illustration .box-pocket { transition:translate .5s var(--spring),rotate .5s var(--spring) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .box-hero:has(:is(.box-illustration,.box-button):hover) .card-back { translate:-6% -6%; rotate:-5deg }
+  .box-hero:has(:is(.box-illustration,.box-button):hover) .card-front { translate:8% -7%; rotate:6deg }
+  .box-hero:has(:is(.box-illustration,.box-button):hover) .box-character { translate:0 -8% }
+  .box-hero:has(:is(.box-illustration,.box-button):hover) .box-pocket { rotate:2deg }
+}
+.toolbox-page .reader-nav .reader-details[open] summary { color:var(--accent) }
+.toolbox-page .reader-details a[aria-current],.toolbox-page .reader-details a:hover { color:var(--accent); text-underline-offset:.25em }
+.toolbox-page .reader-details>div { padding-bottom:14px; gap:.65rem }
+.toolbox-page .reader-details summary { line-height:1.7 }
+.toolbox-page .reader-controls { display:flex; gap:12px 18px; align-items:center; flex-wrap:wrap; padding-bottom:15px }
+.toolbox-page .reader-search { flex:1 0 100%; min-width:0 }
+.toolbox-page .reader-search input {
+  border:1px solid #96856180; border-radius:6px; padding:15px 17px 15px 49px; font-size:1.04rem;
+  box-shadow:0 5px 12px -8px #69573930; transition:box-shadow .2s; background:#fffdf7
+}
+.toolbox-page .reader-search input:focus { outline:0; box-shadow:0 0 0 3px #8a48261b; border-color:var(--accent) }
+.toolbox-page .reader-search>div { position:relative }
+.toolbox-page .reader-search>div::before,.toolbox-page .reader-search>div::after { content:""; position:absolute; pointer-events:none; color:var(--accent) }
+.toolbox-page .reader-search>div::before { top:calc(50% - 10px); left:17px; width:16px; height:16px; border:1.5px solid; border-radius:50% }
+.toolbox-page .reader-search>div::after { top:calc(50% + 6px); left:29px; width:8px; border-bottom:1.5px solid; transform:rotate(45deg) }
+.toolbox-page .reader-modes { display:flex; gap:14px }
+.toolbox-page .reader-modes button {
+  background:none; border:0; border-bottom:2px solid transparent; padding:9px 3px; font-size:.95rem;
+  color:#615949; transition:color .23s,border-color .23s
+}
+.toolbox-page .reader-modes button[aria-pressed=true] { font-weight:650; color:var(--accent); border-bottom-color:currentColor }
+.toolbox-page .reader-results { margin:0 0 0 auto; font-size:.92rem }
+.toolbox-page .tool-group { margin-block:28px 48px }
+.toolbox-page .tool-group h2 { border:0; margin-bottom:9px; color:#315947 }
+.toolbox-page .tool-entry { padding:16px 0; transition:background .24s }
+.toolbox-page .tool-entry:hover { background:#d3c7a727 }
+.toolbox-page .tool-entry h3 { font-weight:600; line-height:1.55 }
+.toolbox-page .tool-links a { line-height:1.8; text-underline-offset:5px }
+@media (min-width:861px) {
+  .toolbox-page .reader-sidebar { max-height:calc(100dvh - var(--mast) - 58px); overflow-y:auto; padding-right:12px; scrollbar-width:thin }
+}
+@media (max-width:620px) {
+  .toolbox-page .reader-controls { gap:10px; align-items:flex-start }
+  .toolbox-page .reader-results { width:100%; margin:0 }
+  .toolbox-page .reader-search input { font-size:1rem; padding-right:8px }
+  .toolbox-page .reader-search button { padding-inline:9px }
+  .toolbox-page .reader-layout { padding-top:20px }
+}
+
+/* Questions stay addressable, including in the single-file edition. */
+.toolbox-page .reader-nav { padding:0; border:0 }
+.toolbox-page .reader-sidebar { top:calc(var(--mast) + 22px) }
+.toolbox-page .reader-details summary { font-size:1.05rem }
+.toolbox-page .reader-details a { font-size:.98rem }
+.toolbox-page .reader-details summary::marker { color:var(--accent); font-size:.72em }
+.toolbox-page .reader-question { padding:0; border-color:#d6ccbb; scroll-margin-top:calc(var(--mast) + 22px) }
+.toolbox-page .reader-question:target { box-shadow:none; background:none }
+.toolbox-page .reader-section { margin-block:32px 56px }
+.toolbox-page .reader-section>h2 {
+  font-size:clamp(1.25rem,2.1vw,1.55rem); font-weight:650;
+  margin:0; padding-bottom:.72em; border-bottom:1px solid #948a78; color:#315947
+}
+.reader-question summary {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1fr) 1.3rem;
+  gap:1rem; padding:1.12rem 0; cursor:pointer;
+  list-style:none; transition:color .2s
+}
+.reader-question summary::-webkit-details-marker { display:none }
+.toolbox-page .reader-question summary h3 {
+  font-size:clamp(1.085rem,1.56vw,1.32rem); font-weight:560; line-height:1.6;
+  letter-spacing:0; margin:0; color:inherit; overflow-wrap:anywhere
+}
+.reader-question:is([open],:hover,:target)>summary { color:var(--accent) }
+.reader-question summary::after {
+  content:""; width:1.08rem; height:1.08rem; justify-self:center;
+  background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;
+  color:var(--accent); transition:transform .35s var(--spring)
+}
+.reader-question[open] summary::after { transform:rotate(135deg) }
+.toolbox-page .reader-body :is(.reader-section,.tool-group,.box-section-intro,.tool-entry) { scroll-margin-top:calc(var(--mast) + 20px) }
+.toolbox-page .notes-heading { margin:1.85rem 0 0 }
+.toolbox-page .reader-question .note-text { padding:0 0 1.85rem; overflow-wrap:anywhere }
+.toolbox-page .reader-question .note-text p { line-height:1.92; font-size:clamp(1.02rem,1.3vw,1.115rem); margin:0; text-align:justify; text-wrap:pretty }
+.note-steps { margin:1.35rem 0 1.25rem; list-style:none; padding:0; counter-reset:action }
+.note-steps li { position:relative; counter-increment:action; padding:0 0 1.2rem 2.65rem }
+.note-steps li:last-child { padding-bottom:0 }
+.note-steps li::before {
+  content:counter(action, decimal-leading-zero); position:absolute; left:0; top:-.07em;
+  font-size:1.3rem; font-style:italic; line-height:1.6; color:#853c2e
+}
+.note-steps h4 { margin:0 0 .22em; letter-spacing:.01em; color:#315147; font-size:1.12rem; font-weight:650; line-height:1.7 }
+.reader-question .excerpt { background:#fffdf6; padding:16px clamp(15px,2vw,24px) 18px; border-radius:5px; border:1px solid #cdbd9d88; margin:1.5rem 0 .7rem }
+.excerpt .clip-head { display:flex; justify-content:space-between; align-items:baseline; gap:.8rem; font-size:1rem; line-height:1.55 }
+.excerpt .copy-text {
+  border:1px solid #c7b79e; border-radius:4px; padding:.28em .65em; background:transparent; color:#873e30;
+  cursor:pointer; flex:none; min-width:4.4rem; font:inherit; line-height:1.55; transition:background .2s, color .2s
+}
+.excerpt .copy-text:hover,.excerpt .copy-text:focus-visible { background:#873e30; color:#fffdf6 }
+.reader-question .excerpt pre {
+  margin:13px 0 0; padding:0; background:transparent; font:inherit; font-size:1.03rem;
+  white-space:pre-wrap; color:#353028; overflow-wrap:anywhere; line-height:1.85
+}
+.reader-question .excerpt pre code { font-size:.94em; line-height:1.72; font-family:Consolas,"SFMono-Regular",monospace }
+.note-links { display:flex; align-items:baseline; flex-wrap:wrap; gap:.5rem 1.5rem; padding-top:.75rem }
+.toolbox-page .note-links a { color:var(--accent); line-height:1.75; text-underline-offset:5px; text-decoration-color:#b88e73; font-size:1rem }
+.note-links a::after { content:" ↗"; display:inline-block; padding-left:3px; transition:transform .2s }
+.note-links a:hover::after { transform:translate(2px,-2px) }
+@keyframes open-note { from { opacity:.35; transform:translateY(-6px) } }
+@media (prefers-reduced-motion:no-preference) {
+  .reader-question[open] .note-text { animation:open-note .26s var(--ease-out) }
+}
+@media (max-width:860px) {
+  .toolbox-page .reader-sidebar { display:none }
+  .toolbox-page .reader-layout { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:620px) {
+  .toolbox-page .reader-search input { padding-left:38px; font-size:.98rem }
+  .toolbox-page .reader-search>div::before { left:12px }
+  .toolbox-page .reader-search>div::after { left:24px }
+  .reader-question summary { gap:.6rem; padding:1rem 0 }
+  .toolbox-page .reader-section { margin-block:26px 36px }
+  .note-steps li { padding-left:2rem }
+  .note-steps li::before { font-size:1.16rem }
+  .reader-question .excerpt pre, .toolbox-page .reader-question .note-text p { font-size:1rem }
+  .toolbox-page .box-actions { gap:12px 17px; justify-content:flex-start }
+  .toolbox-page .box-actions a { font-size:.97rem }
+  .toolbox-page .box-button { gap:8px; padding:.62rem .86rem }
+  .toolbox-page .reader-results { font-size:.95rem; margin:0 0 0 auto!important; width:auto; align-self:center }
+  .toolbox-page .reader-modes { gap:9px }
+}
+@media (max-width:395px) {
+  .toolbox-page .box-actions { justify-content:space-between; gap:6px 4px }
+  .toolbox-page .box-actions a { font-size:.91rem }
+  .box-hero .box-button::after { content:none }
+  .toolbox-page .box-button { padding:.65rem .6rem }
+  .toolbox-page .reader-results { font-size:.91rem }
 }
