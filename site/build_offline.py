@@ -142,6 +142,7 @@ bootstrap=r"""(() => {
     if(target) requestAnimationFrame(()=>target.scrollIntoView());
   }
 })();"""
-payload='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>吴世杰的个人作品集</title></head><body><noscript>请在浏览器中开启 JavaScript 以浏览此离线作品集。</noscript><script type="application/json" id="portfolio-bundle">'+pack+'</script><script>'+bootstrap+'</script></body></html>'
+# Keep the outgoing page visible until the embedded archive can mount the next document.
+payload='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>吴世杰的个人作品集</title><link rel="expect" blocking="render" href="#offline-start"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style></head><body><noscript>请在浏览器中开启 JavaScript 以浏览此离线作品集。</noscript><script type="application/json" id="portfolio-bundle">'+pack+'</script><script id="offline-start">'+bootstrap+'</script></body></html>'
 stage=out.with_suffix('.html.part');stage.write_text(payload,encoding='utf8');stage.replace(out)
 print(f'{out.stat().st_size:,} bytes; {len(pages)} pages; {len(texts)} scripts/styles; {len(media)} image assets')
