@@ -81,3 +81,10 @@ html:has(.image-view[open]) { overflow:hidden; scrollbar-gutter:stable }
  .image-view button[data-size],.image-view button[data-lens] {font-size:.77rem}
  .image-view-tools span {font-size:.8rem}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  .image-view.return-to-print::backdrop {animation:close-print .17s both}
+  .image-view.return-to-print :is(.image-view-tools,.image-view-foot) {opacity:0; transition:opacity .11s}
+  .image-view.return-to-print .image-view-canvas {pointer-events:none}
+  @keyframes close-print {from{opacity:1}to{opacity:0}}
+}

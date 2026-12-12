@@ -20,7 +20,8 @@ class ConcertPage(HTMLParser):
         self.gigs = {}
         self.anchors = []
         self.notes = []
-        self.tickets = []
+        self.tickets = {}
+        self.selected = []
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
@@ -35,7 +36,17 @@ class ConcertPage(HTMLParser):
         if tag == "p" and "data-key" in attr:
             self.notes.append(attr["data-key"])
         if "stub-name" in attr.get("class", "").split():
-            self.tickets.append((attr["data-date"], attr["data-photo"]))
+            artist = attr["data-key"]
+            require(artist not in self.tickets, f"Duplicate ticket for {artist}")
+            if attr.get("aria-pressed") == "true":
+                self.selected.append(artist)
+            variants = [(attr["data-date"], attr["data-photo"])]
+            if "data-alt-date" in attr:
+                for key in ("data-alt-stage", "data-alt-line", "data-alt-photo", "data-city", "data-alt-city"):
+                    require(attr.get(key), f"Incomplete ticket for {artist}, missing {key}")
+                require(attr["data-date"] != attr["data-alt-date"], f"Repeated date for {artist}")
+                variants.append((attr["data-alt-date"], attr["data-alt-photo"]))
+            self.tickets[artist] = variants
 
 
 def main():
@@ -61,9 +72,13 @@ def main():
         for key in ("src", "thumb"):
             require((DIST / photo[key]).is_file(), f"Missing {photo[key]}")
     require(sorted(used) == ids, f"Missing photos for {set(ids) - set(used)}")
-    for day, caption in page.tickets:
-        require(any(p["dateLabel"].startswith(day) and p["alt"] == caption for p in photos),
-                f"Missing ticket photo for {day}")
+    require(len(page.selected) == 1, "Select one initial ticket")
+    require(f"<i> / {len(page.tickets):02d}</i>" in html, "Update the ticket counter")
+    for artist, variants in page.tickets.items():
+        for day, caption in variants:
+            require(day in dates, f"Missing calendar entry for {artist} on {day}")
+            matches = [p for p in photos if p["dateLabel"].startswith(day) and p["alt"] == caption]
+            require(len(matches) == 1, f"Expected one ticket photo for {artist} on {day}")
     require(f"{len(dates)}场 {len(set(dates))}天" in search, "Update search totals")
     require(f"1 / {len(photos)}</output>" in html, "Update photo counter")
     for year, n in sorted(Counter(day[:4] for day in dates).items()):
@@ -75,7 +90,7 @@ def main():
             by_month = Counter(int(day[5:7]) for day in dates if day.startswith(year))
             label = " · ".join(f"{m} 月 {by_month[m]} 场" for m in sorted(by_month))
             require(label in report, f"Update {year} monthly totals")
-    print(f"{len(dates)} shows on {len(set(dates))} dates, {len(photos)} images, {len(page.tickets)} tickets.")
+    print(f"{len(dates)} shows on {len(set(dates))} dates, {len(photos)} images, {len(page.tickets)} tickets, {sum(map(len, page.tickets.values()))} ticket dates.")
 
 
 if __name__ == "__main__":

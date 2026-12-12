@@ -108,4 +108,147 @@
     if (active&&heading) heading.style.viewTransitionName='jw-title-'+clean(active[1]);
   }
   labelPair();
+  // Keep the hit area still. The portrait peeks up at the last page.
+  if (Element.prototype.animate) {
+    const chip=top.querySelector('.folio-portrait');
+    let atEnd=false, lift;
+    const bounce=(leave=false)=>{
+      if(reduce.matches||top.inert||document.hidden)return;
+      lift?.cancel();
+      lift=chip.animate(leave?[
+        {translate:'0 0',scale:'1'},{translate:'0 3px',scale:'1.05 .9',offset:.13},
+        {translate:'0 -12px',scale:'.96 1.06',offset:.41},{translate:'0 0',scale:'1'}
+      ]:[
+        {translate:'0 0',rotate:'0deg'},{translate:'-3px -4px',rotate:'-11deg',offset:.29},
+        {translate:'0 -2px',rotate:'7deg',offset:.63},{translate:'0 0',rotate:'0deg'}
+      ],{duration:leave?470:625,easing:'ease-in-out'});
+    };
+    top.addEventListener('click',()=>bounce(true));
+    window.addEventListener('scrollend',()=>{
+      const rest=scroller.scrollHeight-scroller.scrollTop-scroller.clientHeight;
+      if(rest<3&&!atEnd){atEnd=true;bounce()}
+      if(rest>scroller.clientHeight*.7)atEnd=false;
+    });
+    reduce.addEventListener('change',()=>lift?.cancel());
+  }
+
+})();
+
+
+/* A brief pulse follows the existing arrow paths in each project diagram.
+   Geometry is in the original SVG viewBox. It stays out of the zoom viewer. */
+(() => {
+  const images=[...document.querySelectorAll('img[data-ink-steps]')];
+  if(!images.length||!window.IntersectionObserver||!Element.prototype.animate)return;
+  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+  const ns='http://www.w3.org/2000/svg';
+  const active=new Map(), last=new WeakMap(), visible=new Set();
+  function clear(img) {
+    const sheet=active.get(img);
+    if(!sheet)return;
+    active.delete(img);
+    sheet.remove();
+  }
+  function reset(){images.forEach(clear)}
+  function follow(img,again=false) {
+    if(quiet.matches||active.has(img)||!visible.has(img)||document.hidden||!img.naturalWidth||
+      document.querySelector('dialog[open]')||img.clientWidth<1)return;
+    const elapsed=performance.now()-(last.get(img)??-Infinity);
+    if(elapsed<(again?5200:28000))return;
+    last.set(img,performance.now());
+    const host=img.parentElement;
+    const [box,...groups]=img.dataset.inkSteps.split('|');
+    if(getComputedStyle(host).position==='static')host.classList.add('ink-origin');
+    const css=getComputedStyle(img), n=k=>parseFloat(css[k])||0;
+    const x=img.offsetLeft+img.clientLeft+n('paddingLeft'), y=img.offsetTop+img.clientTop+n('paddingTop');
+    const width=img.clientWidth-n('paddingLeft')-n('paddingRight');
+    const height=img.clientHeight-n('paddingTop')-n('paddingBottom');
+    const sheet=document.createElementNS(ns,'svg');
+    sheet.setAttribute('aria-hidden','true');
+    sheet.setAttribute('focusable','false');
+    sheet.setAttribute('viewBox',box);
+    sheet.setAttribute('class','ink-flow');
+    Object.assign(sheet.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
+    active.set(img,sheet);
+    host.append(sheet);
+    const interval=Math.min(425,Math.max(220,3050/groups.length));
+    let end, finish=0;
+    for(const [i,group] of groups.entries()) {
+      for(const arc of group.match(/M[^M]+/g)||[]){
+        const path=document.createElementNS(ns,'path');
+        path.setAttribute('d',arc);
+        path.setAttribute('pathLength','100');
+
+        sheet.append(path);
+        const length=path.getTotalLength();
+        const trail=Math.max(5,Math.min(43,6800/Math.max(1,length)));
+        path.setAttribute('stroke-dasharray',trail+' 130');
+        const delay=i*interval+110, duration=Math.max(interval*1.62,Math.min(length*1.2,1000));
+        const ink=path.animate([
+          {strokeDashoffset:String(trail+1),opacity:0},
+          {strokeDashoffset:String(trail*.85-15),opacity:.95,offset:.15},
+          {strokeDashoffset:String(trail*.2-80),opacity:.95,offset:.8},
+          {strokeDashoffset:'-101',opacity:0}
+        ],{delay,duration,fill:'both',easing:'linear'});
+        if(delay+duration>=finish){finish=delay+duration;end=ink}
+      }
+    }
+    if(end)end.onfinish=()=>{if(active.get(img)===sheet)clear(img)};
+    else clear(img);
+  }
+  const watch=new IntersectionObserver(entries=>{
+    for(const e of entries){
+      const img=e.target;
+      if (e.isIntersecting&&e.intersectionRatio>=.32){
+        visible.add(img); follow(img);
+      }else{
+        visible.delete(img);
+        if(!e.isIntersecting)clear(img);
+      }
+    }
+  },{threshold:[0,.32]});
+  images.forEach(img=>{
+    watch.observe(img);
+    img.addEventListener('load',()=>follow(img));
+    img.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')follow(img,true)});
+    img.parentElement.addEventListener('focusin',()=>follow(img,true));
+  });
+  window.addEventListener('resize',reset,{passive:true});
+  quiet.addEventListener('change',reset);
+  document.addEventListener('visibilitychange',reset);
+  document.addEventListener('toggle',e=>{if(e.target.matches('dialog[open]'))reset()},true);
+})();
+
+
+/* The neighbouring prints react to the selected portrait without moving
+   any clickable bounds or changing the order of the sixteen results. */
+(() => {
+  const rack=document.querySelector('.grti-images');
+  if(!rack||!Element.prototype.animate)return;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const tones=[...rack.querySelectorAll('figure img')];
+  const waves=new Map();
+  function ripple(img) {
+    if(calm.matches||!img.offsetWidth||document.hidden||document.querySelector('dialog[open]'))return;
+    const rect=img.parentElement.getBoundingClientRect();
+    for(const peer of tones){
+      const box=peer.parentElement.getBoundingClientRect();
+      const x=(box.x-rect.x)/rect.width,y=(box.y-rect.y)/rect.height;
+      const d=Math.hypot(x,y);
+      if(!d||d>1.8||waves.has(peer)) continue;
+      const size=rect.width<175?3:5;
+      const motion=peer.animate([
+        {translate:'0 0',rotate:'0deg'},
+        {translate:x*size/d+'px '+y*size/d+'px',rotate:(x-y)*.72+'deg',offset:.31},
+        {translate:'0 0',rotate:'0deg'}
+      ],{duration:545,delay:(d-1)*160,easing:'ease-in-out'});
+      waves.set(peer,motion);
+      motion.onfinish=motion.oncancel=()=>waves.delete(peer);
+    }
+  }
+  for(const img of tones){
+    img.parentElement.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ripple(img)});
+    img.parentElement.addEventListener('focusin',()=>ripple(img));
+  }
+  calm.addEventListener('change',()=>waves.forEach(a=>a.cancel()));
 })();

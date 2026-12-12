@@ -204,3 +204,30 @@
   if ('IntersectionObserver' in window)
     new IntersectionObserver(([s])=>box.classList.toggle('is-here',s.isIntersecting)).observe(box);
 })();
+
+
+/* Match the view box to each third of the existing 1536 × 1024 print. */
+(() => {
+  const prints=document.querySelectorAll('#personality .who-print');
+  const props=[
+    '<g class="cups" fill="none" stroke-linecap="round" stroke="#fffaf0" stroke-width="8">'+
+      '<path d="M335 395C359 372 312 357 339 333S347 305 342 298"/>'+
+      '<path d="M406 394C386 372 432 354 408 333S396 303 403 298"/>'+
+      '<path d="M351 396C326 373 370 357 353 335S340 313 353 291"/>'+
+      '<path d="M420 396C441 367 398 359 417 331S437 306 429 295"/>'+
+    '</g>',
+    '<path class="date-leaf" d="M347 418Q362 387 395 376L408 385Q369 398 347 418Z" fill="#ffebc9" stroke="#775640" stroke-width="3"/>',
+    '<defs><linearGradient id="gloss" x2="100%" y2="40%"><stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="#fffadd" stop-opacity=".96"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>'+
+      '<clipPath id="dusk-pair"><path d="M83 288L151 271L168 329L96 346ZM342 274L410 283L401 343L330 332Z"/></clipPath></defs>'+
+      '<g clip-path="url(#dusk-pair)"><path class="dusk-reflection" d="M28 260H94L23 356H-43Z" fill="url(#gloss)"/></g>'
+  ];
+  prints.forEach((box,k)=>{
+    if(!props[k])return;
+    box.innerHTML='<svg class="portrait-detail" viewBox="0 0 512 1024" focusable="false" aria-hidden="true">'+props[k]+'</svg>';
+    const button=box.closest('button');
+    button.addEventListener('click',()=>{
+      if(button.getAttribute('aria-selected')==='true'&&box.getAnimations)
+        box.getAnimations({subtree:true}).filter(a=>a.animationName?.startsWith('portrait-')).forEach(a=>a.currentTime=0);
+    });
+  });
+})();

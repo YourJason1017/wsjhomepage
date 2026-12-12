@@ -40,12 +40,79 @@ const quizzes=[
       return {index:previous, position:size - remaining.length};
     };
   }
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const perfs = room.querySelectorAll('.perfs');
+  const canPlay = () => !calm.matches && !document.hidden && !!Element.prototype.animate;
+  let strip;
+  function cut() {
+    if (strip) strip.remove();
+    strip = null;
+    perfs.forEach(track => track.getAnimations?.().filter(a=>a.id==='perforation').forEach(a=>a.cancel()));
+  }
+  // The real still, its image viewer and the keyboard focus stay in place.
+  function advance(still,src) {
+    cut();
+    const old = still.currentSrc || still.src;
+    const run = canPlay() && old && still.naturalWidth;
+    still.src = src;
+    if (!run) return;
+    const screen = still.parentElement;
+    const aperture = strip = document.createElement('div');
+    aperture.className = 'room-aperture';
+    aperture.setAttribute('aria-hidden','true');
+    const reel = document.createElement('div');
+    reel.className = 'film-slide';
+    reel.style.setProperty('--old-print','url('+JSON.stringify(old)+')');
+    reel.style.setProperty('--next-print','url('+JSON.stringify(still.src)+')');
+    aperture.append(reel);
+    screen.append(aperture);
+    const fit = () => Object.assign(aperture.style, {
+      left:still.offsetLeft+'px', top:still.offsetTop+'px',width:still.offsetWidth+'px',height:still.offsetHeight+'px'
+    });
+    fit();
+    const play = () => {
+      if (strip!==aperture) return;
+      if (!canPlay()) { cut(); return; }
+      fit();
+      const timing = {duration:745,easing:'cubic-bezier(.52,.02,.13,1)'};
+      const anim = reel.animate([
+        {transform:'translateY(0)'},
+        {transform:'translateY(-34%)',offset:.36},
+        {transform:'translateY(-52%)',offset:.88},
+        {transform:'translateY(-51%)'}
+      ],timing);
+      perfs.forEach(track => {
+        const a=track.animate([{backgroundPositionX:'0px'},{backgroundPositionX:'-144px'}],timing);
+        a.id='perforation';
+      });
+      anim.onfinish=anim.oncancel=()=>{if(strip===aperture)cut()};
+    };
+    if(still.decode)still.decode().then(play,()=>{if(strip===aperture)cut()});
+    else play();
+  }
+  calm.addEventListener('change',cut);
+  document.addEventListener('visibilitychange',cut);
+  window.addEventListener('resize',cut,{passive:true});
+  function answerMark(button, right) {
+    if(!canPlay()) return;
+    const stamp=right ? [
+      {scale:'1.04',rotate:'-2deg'},{scale:'.88',rotate:'.8deg',offset:.22},
+      {scale:'1.06',rotate:'-.6deg',offset:.51},{scale:'1',rotate:'0deg'}
+    ] : [{translate:'0px'},{translate:'-4px'},{translate:'4px'},{translate:'-2px'},{translate:'0px'}];
+    button.animate(stamp,{duration:right?470:285,easing:'ease-out'});
+    if(right)get('feedback').animate([
+      {clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}
+    ],{duration:480,easing:'ease-out'});
+  }
+
+
   const nextCard = makeDeck(deck.length);
   get('draw-card').addEventListener('click', () => {
     const [tag, title, text, photoId] = deck[nextCard().index];
     const photo = photos.get(photoId);
     const still = get('still');
-    still.src = photo.getAttribute('src');
+    advance(still,photo.getAttribute('src'));
     still.alt = photo.alt;
     get('credit').textContent = photo.dataset.credit;
     get('label').textContent = tag;
@@ -77,6 +144,7 @@ const quizzes=[
       button.type = 'button';
       button.textContent = option;
       button.addEventListener('click', () => {
+        answerMark(button,option===answer);
         if (option === answer) {
           button.classList.add('hit');
           for (const candidate of choices.children) candidate.disabled = true;
@@ -88,7 +156,12 @@ const quizzes=[
         }
       });
       choices.append(button);
+      if (canPlay() && position && choices.dataset.started) {
+        button.animate([{opacity:.42,translate:'0 9px'},{opacity:1,translate:'0 0'}],
+          {duration:330,delay:54*(choices.childElementCount-1),fill:'backwards',easing:'ease-out'});
+      }
     }
+    choices.dataset.started='yes';
   }
   get('hint-btn').addEventListener('click', () => {
     const button = get('hint-btn');

@@ -281,3 +281,90 @@
   .signature-line {font-weight:430;transition:font-weight .48s ease,letter-spacing .48s ease}
   .cover-wordmark:hover .signature-line {font-weight:670;letter-spacing:.26em}
 }
+
+
+/* Two ways to look through the same prints. */
+#album-spread {
+  justify-self:start; min-height:40px; padding:5px 11px; border:0; border-radius:5px;
+  background:transparent; color:#814133; font:inherit; line-height:1.4; font-size:.96rem;
+  white-space:nowrap; transition:background-color .2s, color .2s; cursor:pointer;
+}
+#album-spread:is(:hover,:focus-visible) { background:#ebe2d2; color:#55271d }
+.home .album-scrubber {position:relative}
+.album-proof {
+  display:grid; pointer-events:none; position:absolute; left:var(--look-x,50%); bottom:calc(100% + 10px);
+  z-index:4; transform-origin:center bottom; transform:translateX(-50%) translateY(12px) scale(.78);
+  margin:0; padding:5px; border-radius:2px; background:#fffdf6; visibility:hidden; opacity:0;
+  box-shadow:0 2px 6px #2515052b,0 10px 25px #49280e30
+}
+.album-proof img {width:auto; height:auto; max-width:132px; max-height:112px}
+.album-proof.visible {opacity:1;visibility:visible;transform:translateX(-50%) rotate(var(--look-rotation)) scale(1)}
+@media(max-width:760px){
+ .home .cover-controls {grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+ #album-spread {font-size:.9rem;padding:5px 3px}
+}
+@media(max-width:380px){
+ .home .album-controls {gap:2px}
+ .home .album-controls button {width:35px;height:35px}
+ .home .cover-controls {gap:5px}
+ #album-spread {font-size:.84rem}
+}
+.home .contact-print {
+  margin:auto; padding:0; border:0; background:transparent; color:var(--ink); overflow:auto;
+  max-height:100dvh; height:100%; width:100vw; max-width:100%; overscroll-behavior:contain; scrollbar-width:thin
+}
+.contact-print::backdrop {background:#f5f1e7f2;backdrop-filter:blur(11px)}
+body:has(.contact-print[open]) {overflow:hidden}
+.contact-inner {width:min(94%,1120px,135vh); margin:auto;padding:0 0 4vh;isolation:isolate}
+.contact-inner header {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:clamp(13px,3.2vh,32px) 0 16px;background:linear-gradient(#f5f1e7 72%,#f5f1e700)}
+.contact-inner h2 {font:inherit;font-weight:600;font-size:clamp(1.33rem,2.4vw,2rem);letter-spacing:.025em;margin:0}
+.contact-inner header button {
+  min-height:42px;padding:6px 16px;border-radius:24px;border:1px solid #78554061; color:#713627; background:#fffdf7;
+  font:inherit;cursor:pointer
+}
+.contact-inner header button:hover {color:white;background:#713627}
+.contact-rows {display:grid;--row-gap:clamp(10px,1.3vw,22px);gap:var(--row-gap)}
+.contact-rows > div {display:flex;align-items:flex-start;gap:var(--row-gap)}
+.contact-rows button {
+  background:#fffefa; flex:var(--ratio,1) 1 0%; min-width:0; appearance:none; border:0; padding:clamp(3px,.33vw,6px);
+  display:grid;place-items:center;cursor:zoom-in; box-shadow:0 2px 3px #41280514, 0 7px 13px -4px #3923042e;
+  transform-origin:center; position:relative; isolation:isolate
+}
+.contact-rows button img {display:block;width:100%;height:auto; pointer-events:none;aspect-ratio:var(--ratio);object-fit:contain}
+.contact-rows button:is(:hover,:focus-visible){z-index:1;box-shadow:0 9px 24px -4px #33201055}
+.contact-rows button[aria-current=true]{background:#90493c}
+.contact-rows button:focus-visible { outline:2px solid #823427; outline-offset:3px }
+@media(max-width:650px){
+ .contact-inner {width:92%;padding-bottom:calc(env(safe-area-inset-bottom) + 25px)}
+ .contact-inner header {padding:12px 0 14px}
+ .contact-inner header button {font-size:.95rem;padding:6px 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .contact-print[open]::backdrop { animation:paper-desk .29s ease-out }
+ @keyframes paper-desk {from{opacity:.18}}
+ .contact-rows button {transition:transform .4s var(--spring),box-shadow .28s}
+ .contact-rows button:focus-visible {transform:translateY(-3px) scale(1.025)}
+ @media(hover:hover) and (pointer:fine) {
+   .contact-rows button:hover {transform:translateY(-4px) rotate(-1deg) scale(1.04)}
+   .contact-rows button:nth-child(even):hover {transform:translateY(-4px) rotate(1.15deg) scale(1.04)}
+ }
+ .album-proof {transition:left .16s ease, opacity .22s, visibility .22s, transform .32s var(--spring)}
+ @supports (background-clip:text) {
+   #home-title em.developing::after {
+     content:attr(data-ink);position:absolute;pointer-events:none;inset:0 -.19em 0 -.2em;
+     padding-left:.2em;padding-right:.19em;text-align:left;color:transparent;
+     background-image:linear-gradient(115deg,#361f0c42,#5e220969),var(--watercolour);
+     background-size:cover;background-position:center 55%;background-clip:text;-webkit-background-clip:text;
+     mask-image:linear-gradient(100deg,transparent 17%,black 36%,black 64%,transparent 83%);
+     mask-size:400% 100%;mask-repeat:no-repeat;
+     animation:wet-ink 2.5s cubic-bezier(.29,.56,.41,.95) both;
+   }
+   @keyframes wet-ink {
+     from {mask-position:100% 50%;opacity:0}
+     22%,60% {opacity:.93}
+     to {mask-position:0 50%;opacity:0}
+   }
+ }
+}
+@media(forced-colors:active){#home-title em.developing::after{display:none}}

@@ -85,3 +85,35 @@
  #personality [role=tab][aria-selected=false]:hover .who-print {transform:translateY(-2.5%) rotate(-3deg) scale(.985)}
  #personality [role=tab]:hover {font-weight:700;color:var(--ink)}
 }
+
+#personality .portrait-detail {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+@media(prefers-reduced-motion:no-preference) {
+ #personality.is-here [role=tab]:is([aria-selected=true],:hover) .portrait-detail {display:block}
+ .portrait-detail .cups path {
+   stroke-dasharray:53 144;stroke-dashoffset:55;opacity:0;
+   animation:portrait-steam 2.55s ease-out 4
+ }
+ .portrait-detail .cups path:nth-child(2) {animation-delay:.37s}
+ .portrait-detail .cups path:nth-child(3) {animation-delay:1.12s;stroke-width:5}
+ .portrait-detail .cups path:nth-child(4) {animation-delay:1.59s;stroke-width:5}
+ .portrait-detail .date-leaf {opacity:0;animation:portrait-sheet 2s .2s ease-in-out 3}
+ .portrait-detail .dusk-reflection {animation:portrait-gloss 2.48s .18s ease-in-out 3}
+}
+@keyframes portrait-steam {
+ 0%{opacity:0;stroke-dashoffset:55}19%,39%{opacity:.94}
+ 85%,100%{opacity:0;stroke-dashoffset:-125}
+}
+@keyframes portrait-sheet {
+ 0%,83%,100%{opacity:0}9%,68%{opacity:1}
+ 0%,5% {d:path("M347 418Q362 387 395 376L408 385Q369 398 347 418Z")}
+ 27% {d:path("M347 418Q340 379 378 346L385 374Q352 391 347 418Z")}
+ 43% {d:path("M347 418Q334 361 319 343L321 369Q343 392 347 418Z")}
+ 73%,100% {d:path("M347 418Q327 390 280 389L277 402Q329 403 347 418Z")}
+}
+@keyframes portrait-gloss {
+  0%,9%{translate:-35px 0;opacity:0}
+  28%{translate:106px 0;opacity:1}
+  47%{translate:248px 0;opacity:.3}
+  66%{translate:342px 0;opacity:.96}
+  84%,100%{translate:470px 0;opacity:0}
+}

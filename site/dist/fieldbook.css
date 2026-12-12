@@ -432,3 +432,13 @@
  .fieldbook-page .shelf-order summary span {display:none}
  .fieldbook-page .shelf-order li button {min-width:40px;min-height:44px;padding:.3rem .24rem}
 }
+
+@media (min-width:881px) and (prefers-reduced-motion:no-preference) {
+ .fieldbook-page .guide-group a[data-index].shifting[aria-current] {
+   position:relative;isolation:isolate;background:transparent;transition:color .18s,font-weight .28s
+ }
+ .guide-group .bookmark-tint {
+   display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;
+   border-radius:inherit;transform-origin:top left;background:var(--wash)
+ }
+}

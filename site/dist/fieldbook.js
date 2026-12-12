@@ -107,7 +107,10 @@
         for (const b of task.querySelectorAll('button[aria-controls]')) {
           const on = b===choice;
           b.setAttribute('aria-pressed',String(on));
-          document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+          const panel=document.getElementById(b.getAttribute('aria-controls'));
+          if(on&&panel.hidden&&!reduced.matches&&panel.animate)
+            panel.animate([{opacity:.58,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:315,easing:'ease-out'});
+          panel.hidden=!on;
         }
       });
     }
@@ -278,6 +281,43 @@
       root.style.setProperty('--guide-margin',margin+'px');
       tick();
     }
+    // Slide only the tinted paper behind the type. Anchor boxes never move.
+    let sliding;
+    const settle=()=>{sliding?.cancel();sliding=null};
+    function shiftBookmark(previous,target) {
+      settle();
+      if (!previous||reduced.matches||!target.animate) return;
+      const old=previous.getBoundingClientRect(), now=target.getBoundingClientRect();
+      if (mobile.matches) {
+        const currentName=menu.lastElementChild;
+        sliding=currentName.animate([{opacity:.45,translate:'0 5px'},{opacity:1,translate:'0 0'}],
+          {duration:285,easing:'ease-out'});
+        return;
+      }
+      const delta=old.top-now.top;
+      const scrollBox=chapters.getBoundingClientRect();
+      if(Math.abs(delta)>scrollBox.height*.69||old.bottom<scrollBox.top||old.top>scrollBox.bottom)return;
+      const tint=document.createElement('span');
+      tint.setAttribute('aria-hidden','true');
+      tint.className='bookmark-tint';
+      target.append(tint);
+      target.classList.add('shifting');
+      const from=getComputedStyle(previous).getPropertyValue('--wash').trim();
+      const to=getComputedStyle(target).getPropertyValue('--wash').trim();
+      const pulse=tint.animate([
+        {transform:'translateY('+delta+'px) scaleY('+(old.height/now.height)+')',background:from},
+        {transform:'translateY(0) scaleY(1)',background:to}
+      ],{duration:360,easing:'cubic-bezier(.21,.82,.22,1)'});
+      sliding={cancel(){pulse.cancel();tint.remove();target.classList.remove('shifting')}};
+      pulse.onfinish=()=>{
+        tint.remove();
+        if(!target.querySelector('.bookmark-tint'))target.classList.remove('shifting');
+        sliding=null;
+      };
+    }
+    reduced.addEventListener('change',settle);
+
+
     function spy(){
       queued = false;
       const line = margin + Math.min(111,innerHeight*.14);
@@ -288,7 +328,8 @@
       }
       const opening=one('.guide-intro').getBoundingClientRect().bottom>margin;
       if(active!==row) {
-        active?.a.removeAttribute('aria-current');
+        const previous=active?.a;
+        previous?.removeAttribute('aria-current');
         active = row;
         row.a.setAttribute('aria-current','location');
         const title=row.a.getAttribute('title')||row.a.textContent.replace(/^\d{2}/,'');
@@ -300,6 +341,7 @@
           if(top<box.top+4)chapters.scrollTop += top-box.top-36;
           else if(bottom>box.bottom-4)chapters.scrollTop += bottom-box.bottom+48;
         }
+        shiftBookmark(previous,row.a);
         row.readerTitle=title+' · 杰因斯坦的百宝箱';
       }
       const desired = opening?defaultTitle:row.readerTitle;

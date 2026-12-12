@@ -40,12 +40,12 @@
 
 <section id="workflow" class="product-section"><h2>发出消息后，Lumi 做了什么？</h2>
 <p>「路况评测，10个case」只说了业务和数量。系统还得判断这次要新建任务、调整上一轮条件，还是查一个指标的定义。下面两张图分别画出产品设计中的对话判断和任务执行，归档原型中的进度回显接在图后。</p>
-<figure class="lumi-diagram"><img src="lumi-figures/query-route.svg" width="1100" height="405" alt="从一句路况评测请求识别数字、业务、动作以及要继承的会话条件，再决定是否追问" loading="lazy"><figcaption>规则识别数字与指令，模型补全业务和动作。按设计文档复原。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/query-route.svg" width="1100" height="405" alt="从一句路况评测请求识别数字、业务、动作以及要继承的会话条件，再决定是否追问" loading="lazy" data-ink-steps="0 0 1100 405|M337 139 H393|M698 139 H752|M912 197 V233|M912 233 H185 V266 M912 234 H549 V266 M912 234 V266"><figcaption>规则识别数字与指令，模型补全业务和动作。按设计文档复原。</figcaption></figure>
 <dl class="lumi-notes">
 <div><dt>日期、城市和样本数怎么定？</dt><dd>提交时把「昨天」解析为具体日期，统一 Case 数的写法，再核对可用数据和指标版本。「城市换成北京，其他不变」沿用同一业务的日期与样本量。切到 ETA 时，路况的严格拥堵选项就应清掉。</dd></div>
 <div><dt>哪一句值得追问？</dt><dd>如果上下文已确定评接驾，就按接驾处理「ETA评测，10个case」。上下文不清楚时只问接驾还是行程，两者的真实用时起点不同。「严格召回是什么意思」可以直接答定义。要求每天重跑，则先回显时间、范围和任务归属。</dd></div>
 </dl>
-<figure class="lumi-diagram"><img src="lumi-figures/execution.svg" width="1100" height="425" alt="任务固定输入后排队，评测程序逐条校验和计算，再分别处理完成、部分失败和分母为空" loading="lazy"><figcaption>任务保存样本和规则，结果回到原会话。按设计文档复原。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/execution.svg" width="1100" height="425" alt="任务固定输入后排队，评测程序逐条校验和计算，再分别处理完成、部分失败和分母为空" loading="lazy" data-ink-steps="0 0 1100 425|M332 135 H392|M701 135 H754|M914 191 V228|M914 228 H182 V261 M914 228 H549 V261 M914 228 V261"><figcaption>任务保存样本和规则，结果回到原会话。按设计文档复原。</figcaption></figure>
 <figure class="lumi-conversation"><img src="lumi-figures/conversation.webp" width="1518" height="516" alt="原型会话先回显用户请求，再显示取样状态与逐 Case 进度" loading="lazy"><figcaption>执行进度、样本和报告留在同一条会话里。</figcaption></figure>
 </section>
 
@@ -125,7 +125,7 @@
 
 <section id="ai-loop" class="product-section"><h2>怎样把一次评测接成 AI Loop</h2>
 <p>如果报告只停在聊天窗口，第二天遇到同一种异常，大家还是得从头查。我把这套流程拆成三处可以回看的记录。对话保留用户当时同意的任务，评测端保留每个样本的判断，人工备注把已查明的问题送回规则与测试。</p>
-<figure class="lumi-diagram"><img src="lumi-figures/feedback.svg" width="1100" height="405" alt="对话编排、业务评测和人工学习三段相连，由路段异常回到下一轮基准用例" loading="lazy"><figcaption>从异常判断到下一次回归检查。按设计文档复原。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/feedback.svg" width="1100" height="405" alt="对话编排、业务评测和人工学习三段相连，由路段异常回到下一轮基准用例" loading="lazy" data-ink-steps="0 0 1100 405|M334 165 H391|M700 165 H753|M914 238 V302 H182 V239"><figcaption>从异常判断到下一次回归检查。按设计文档复原。</figcaption></figure>
 <dl class="lumi-notes">
 <div><dt>接入业务时，先写下它要什么、交什么</dt><dd>给每种业务登记支持的问法、取样范围、必填字段、指标版本和能调用的工具。指标说明负责把定义讲给人听，评测程序和测试负责过滤、分子、分母与边界值。接一个新业务时，这两部分要一起核对。</dd></div>
 <div><dt>运行时，怎样知道还要不要继续</dt><dd>Agent 先定计划，再调用工具。每次取数或计算都有回执。拿到回执后检查是否缺字段、样本是否足够、异常能否定位。能交付时再把指标、覆盖范围与可回查的样本写进报告。</dd></div>
@@ -135,7 +135,7 @@
 
 <section id="agent-evaluation" class="product-section"><h2>地图评完了，谁来评 Lumi？</h2>
 <p>地图报告回答「哪段路漏了」。验证 Agent 要回答的是它听懂了哪条指令，拿了哪批数据，调用了哪个工具，最后有没有如实写出失败的部分。</p>
-<figure class="lumi-diagram"><img src="lumi-figures/agent-evaluation.svg" width="1100" height="395" alt="用城市改为北京的追问，经过单步、任务回放、报告核对与发布前验证检查 Agent" loading="lazy"><figcaption>从单步识别到整条链路的验收。按设计文档复原。</figcaption></figure>
+<figure class="lumi-diagram"><img src="lumi-figures/agent-evaluation.svg" width="1100" height="395" alt="用城市改为北京的追问，经过单步、任务回放、报告核对与发布前验证检查 Agent" loading="lazy" data-ink-steps="0 0 1100 395|M525 142 H570|M253 316 H290|M518 316 H556|M785 316 H823"><figcaption>从单步识别到整条链路的验收。按设计文档复原。</figcaption></figure>
 <div class="lumi-table-wrap"><table class="lumi-table"><caption>从一条基准问题到可核对的结果</caption><thead><tr><th scope="col">给 Lumi 的输入</th><th scope="col">允许发生什么</th><th scope="col">出现什么就判失败</th></tr></thead><tbody><tr><th scope="row">「城市换成北京，其他不变」</th><td>沿用日期、10 个 Case 和路况口径，按新范围建立一轮任务。</td><td>悄悄改日期或样本量，或覆盖原报告。</td></tr>
 <tr><th scope="row">「严格召回是什么意思？」</th><td>引用该业务的口径，说明分子、分母和有效条件。</td><td>为回答定义新建评测任务，或把一致率当作召回率。</td></tr>
 <tr><th scope="row">十个样本中两条取数超时</th><td>保留八条已完成结果，明确进度和失败项，重试只针对失败项。</td><td>声称十条全部完成，或者让重试的样本重复计入。</td></tr>

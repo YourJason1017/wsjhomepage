@@ -59,3 +59,14 @@ body :is(.album-controls button,.cal-pager button,.cal-year button,.field-copy,.
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important }
 }
 @media print { button.folio-top,.folio-gloss,.folio-drop { display:none!important } }
+
+
+.ink-origin {position:relative}
+body svg.ink-flow {
+ position:absolute;display:block;pointer-events:none;z-index:1;
+ max-height:none;max-width:none;overflow:hidden;fill:none;stroke:#dc6332;stroke-linecap:round;
+ stroke-linejoin:round;padding:0;margin:0;background:transparent;border:0
+}
+body svg.ink-flow path {vector-effect:non-scaling-stroke;stroke-width:3.2px;opacity:0}
+@media(max-width:640px){body svg.ink-flow path {stroke-width:2.3px}}
+@media(prefers-reduced-motion:reduce){body svg.ink-flow {display:none}}

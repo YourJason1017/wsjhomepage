@@ -111,3 +111,83 @@
   addEventListener('scroll',()=>{ if(!frame)frame=requestAnimationFrame(update) },{passive:true});
   update();
 })();
+
+
+/* In the two prints above the diary, each effect is registered to its own photo. */
+(() => {
+  const pair=document.querySelector('.life-intro .life-prints');
+  if (!pair || !Element.prototype.animate) return;
+  const [branch,camera]=pair.querySelectorAll('figure');
+  if(!branch||!camera)return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const petals=document.createElement('div'),lens=document.createElement('div');
+  petals.className='spring-shower';
+  lens.className='camera-glint';
+  [petals,lens].forEach(n=>n.setAttribute('aria-hidden','true'));
+  branch.append(petals);
+  camera.append(lens);
+  const clean=()=>{
+    petals.replaceChildren();
+    lens.getAnimations().forEach(a=>a.cancel());
+    for(const f of [camera,branch])f.style.removeProperty('translate');
+  };
+  let visible=false,last=-Infinity,lastLight=-Infinity;
+  function breeze() {
+    const now=performance.now();
+    if(!visible||document.hidden||calm.matches||now-last<1550||document.querySelector('dialog[open]'))return;
+    last=now;
+    const width=branch.offsetWidth;
+    const gust=width*.45;
+    const count=width<210?7:11;
+    for(let i=0;i<count;i++) {
+      const petal=document.createElement('i');
+      petal.style.left=(8+Math.random()*70)+'%';
+      petal.style.top=(8+Math.random()*41)+'%';
+      petal.style.width=Math.min(15,Math.max(7,width*.045))*(.65+Math.random()*.65)+'px';
+      petals.append(petal);
+      const wind=gust*(.54+Math.random()*.58);
+      const fall=branch.offsetHeight*(.65+Math.random()*.43);
+      const tilt=Math.random()*180, turn=(i%2?-1:1)*(145+Math.random()*195);
+      const frames=Array.from({length:17},(_,j)=>{
+        const t=j/16;
+        const arc=Math.sin(Math.PI*t);
+        const wobble=Math.sin(2.6*Math.PI*t+i*1.4);
+        const x=wind*(t+.28*wobble*arc);
+        const y=fall*(t*(.83+.17*t)+.043*Math.cos(i+t*8)*arc);
+        return {opacity:Math.min(t*7,1,(1-t)*5)*.96,
+          transform:'translate3d('+x+'px,'+y+'px,0) rotate('+(tilt+turn*t)+'deg) rotateY('+(wobble*81)+'deg)'};
+      });
+      const a=petal.animate(frames,{delay:Math.random()*470,duration:1770+Math.random()*1350,fill:'both',easing:'linear'});
+      a.onfinish=a.oncancel=()=>petal.remove();
+    }
+  }
+  function glint() {
+    const now=performance.now();
+    if(!visible||document.hidden||calm.matches||now-lastLight<1530||document.querySelector('dialog[open]'))return;
+    lastLight=now;
+    const img=camera.querySelector('img');
+    // Locate the lens on the handheld camera in the Tangshan print.
+    lens.style.left=(img.offsetLeft+img.offsetWidth*.425)+'px';
+    lens.style.top=(img.offsetTop+img.offsetHeight*.213)+'px';
+    lens.animate([{opacity:0,scale:'.2'},{opacity:.89,scale:'1.05',offset:.3},{opacity:.36,scale:'.71',offset:.53},{opacity:0,scale:'1.38'}],
+      {duration:1150,easing:'ease-in-out'});
+  }
+  const sight=new IntersectionObserver(([e])=>{
+    visible=e.isIntersecting;
+    if(visible){breeze();glint()}else clean();
+  });
+  sight.observe(pair);
+  for(const [f,play] of [[branch,breeze],[camera,glint]]) {
+    f.addEventListener('pointerenter',play);
+    f.addEventListener('focusin',play);
+  }
+  pair.addEventListener('pointermove',e=>{
+    if(!visible||calm.matches||e.pointerType!=='mouse')return;
+    const r=pair.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    branch.style.translate=(13*x)+'px '+(10*y)+'px';
+    camera.style.translate=(-10*x)+'px '+(-7*y)+'px';
+  },{passive:true});
+  pair.addEventListener('pointerleave',()=>{for(const f of [branch,camera])f.style.removeProperty('translate')});
+  calm.addEventListener('change',clean);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clean()});
+})();

@@ -44,6 +44,8 @@
     spacer.className = 'portfolio-slot';
     let original;
 
+    const calm=matchMedia('(prefers-reduced-motion:reduce)');
+    let settling;
     let selected = -1;
     let frame = 0;
     // A reading line near the top keeps the page indicator stable at each seam.
@@ -63,7 +65,15 @@
       const atEnd = sheet.scrollTop > 0 && sheet.scrollTop + sheet.clientHeight >= sheet.scrollHeight - 2;
       const current = atEnd ? pages.length - 1 : pageAt(readingLine());
       if (current === selected) return;
+      const step=selected<0 ? 0 : Math.sign(current-selected);
       selected = current;
+      settling?.cancel();
+      if (step && !calm.matches && title.animate) {
+        settling=title.animate([
+          {translate:'0 '+(step*6)+'px',opacity:.48},
+          {translate:'0 0',opacity:1}
+        ], {duration:240,easing:'ease-out'});
+      }
       jump.value = String(current + 1);
       reader.style.setProperty('--read-through',(current+1)/pages.length);
       title.textContent = pages[current].dataset.pageTitle || pages[current].alt;

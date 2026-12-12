@@ -12,6 +12,87 @@
   // A loupe is a second view of the same source, never a rasterized copy.
   let glass, loupe, hold, probe, pinned=false, tracing=false, px=.5, py=.5;
   const clamp=(val,low,high)=>Math.max(low,Math.min(high,val));
+
+  // Project only the area occupied by the actual print. The white margin,
+  // object-fit gutters and instructions stay where they are.
+  let fromPrint=null, firstIndex=-1, travel=null, reverse=false, traceId=0;
+  function printRect(img){
+    if(!(img instanceof Element)||!img.isConnected)return null;
+    const b=img.getBoundingClientRect();
+    if(b.width<20||b.height<20||b.bottom<8||b.top>innerHeight-8||b.left>innerWidth-12||b.right<12)return null;
+    const style=getComputedStyle(img), px=p=>parseFloat(style[p])||0;
+    const l=px('paddingLeft')+px('borderLeftWidth'),t=px('paddingTop')+px('borderTopWidth');
+    const w=b.width-l-px('paddingRight')-px('borderRightWidth');
+    const h=b.height-t-px('paddingBottom')-px('borderBottomWidth');
+    if(w<8||h<8)return null;
+    const nw=img.naturalWidth||w,nh=img.naturalHeight||h;
+    const scale=Math.min(w/nw,h/nh);
+    return {x:b.x+l+w/2, y:b.y+t+h/2, w:nw*scale, h:nh*scale};
+  }
+  function departure(){
+    if(!motion.matches||!canvas.animate)return null;
+    const visible=photos[index];
+    if(opener?.closest?.('.contact-print')) {
+      const tray=opener.closest('.contact-print');
+      return printRect(tray.querySelectorAll('.contact-rows img')[index]);
+    }
+    if(index===firstIndex&&fromPrint){
+      const actual=printRect(fromPrint);
+      if(actual)return actual;
+      if(opener?.matches?.('button,.album-print,[data-shot]')) return printRect(opener.querySelector('img'));
+    }
+    return printRect(visible);
+  }
+  function pathTo(rect){
+    if(!rect || !picture.naturalWidth)return null;
+    const v=canvas.getBoundingClientRect();
+    const factor=Math.min(1,v.width/picture.naturalWidth,v.height/picture.naturalHeight);
+    const w=picture.naturalWidth*factor,h=picture.naturalHeight*factor;
+    if(w<24||h<24)return null;
+    // The full-sized image is centered in the scrollport.
+    const x=rect.x-v.left-v.width/2,y=rect.y-v.top-v.height/2;
+    if(Math.abs(x)>innerWidth*.8 || Math.abs(y)>innerHeight*.86)return null;
+    const k=Math.min(1.08,Math.max(.058,Math.min(rect.w/w,rect.h/h)));
+    return 'translate3d('+x+'px,'+y+'px,0) scale('+k+')';
+  }
+  function resetTravel(){
+    traceId++;
+    if(travel){travel.cancel();travel=null}
+  }
+  function settleEntry(){
+    if(!reverse)resetTravel();
+  }
+  function enterFrom(rect){
+    if(!rect)return;
+    const id=traceId;
+    const start=performance.now();
+    const begin=()=>{
+      if(traceId!==id||!viewer.open||width||reverse||pinned||tracing||performance.now()-start>98||!motion.matches)return;
+      const from=pathTo(rect);
+      if(!from)return;
+      travel=canvas.animate([{transform:from},{transform:'none'}],
+        {duration:350,easing:'cubic-bezier(.2,.79,.25,1)'});
+      travel.id='from-print';
+    };
+    if(picture.complete&&picture.naturalWidth)begin();
+    else picture.addEventListener('load',begin,{once:true});
+  }
+  function returnToPage(){
+    if(!viewer.open)return;
+    if(reverse || width || !motion.matches){resetTravel();viewer.close();return}
+    settleEntry();
+    const path=pathTo(departure());
+    if(!path){viewer.close();return}
+    dismissGlass();
+    reverse=true;
+    viewer.classList.add('return-to-print');
+    const a=travel=canvas.animate([{transform:'none',opacity:1},{transform:path,opacity:.38}],
+      {duration:160,fill:'forwards',easing:'cubic-bezier(.42,0,.64,1)'});
+    a.id='to-print';
+    a.onfinish=()=>{if(travel===a&&viewer.open)viewer.close()};
+  }
+
+
   function placeLens(offset=false) {
     if((!pinned&&!tracing)||!picture.naturalWidth||!viewer.open||width)return;
     const img=picture.getBoundingClientRect(), view=viewer.getBoundingClientRect(), frame=canvas.getBoundingClientRect();
@@ -98,7 +179,14 @@
     picture.addEventListener('pointerleave',e=>{if(!picture.hasPointerCapture(e.pointerId))finish();});
     for (const ev of ['pointercancel','pointerup','lostpointercapture']) picture.addEventListener(ev,finish);
     picture.addEventListener('touchmove',e=>{if((pinned||tracing)&&e.touches.length===1 && e.cancelable)e.preventDefault();},{passive:false});
-    viewer.addEventListener('cancel',e=>{if(pinned||tracing){e.preventDefault();dismissGlass();}});
+    viewer.addEventListener('cancel',e=>{
+      e.preventDefault();
+      if(pinned||tracing)dismissGlass();
+      else returnToPage();
+    });
+    for(const ev of ['pointerdown','keydown','wheel','touchstart'])viewer.addEventListener(ev,settleEntry,{capture:true,passive:true});
+    window.addEventListener('resize',settleEntry,{passive:true});
+    motion.addEventListener('change',()=>{if(reverse&&viewer.open)viewer.close();resetTravel()});
   }
   function rubber(delta) {
     return Math.sign(delta)*32*(1-Math.exp(-Math.abs(delta)/132));
@@ -135,12 +223,12 @@
     zoomOut = action('minus','缩小',()=>zoom(.67));
     fit = action('size','原始尺寸',()=>setWidth(width ? 0 : picture.naturalWidth));
     zoomIn = action('plus','放大',()=>zoom(1.5));
-    close = action('close','关闭大图',()=>viewer.close());
+    close = action('close','关闭大图',returnToPage);
     prev = action('prev','上一张',()=>turn(-1),footer);
     footer.prepend(prev);
     next = action('next','下一张',()=>turn(1),footer);
     viewer.addEventListener('click',e=>{
-      if (e.target === viewer || e.target === canvas && !width && !start) viewer.close();
+      if (e.target === viewer || e.target === canvas && !width && !start) returnToPage();
     });
     picture.addEventListener('dblclick',e=>{if(!pinned){if(width)setWidth(0);else zoom(2,e);}});
     viewer.addEventListener('keydown',e=>{
@@ -191,6 +279,9 @@
     });
     picture.addEventListener('lostpointercapture',settlePhoto);
     viewer.addEventListener('close',()=>{
+      resetTravel();
+      fromPrint=null;firstIndex=-1;reverse=false;
+      viewer.classList.remove('return-to-print');
       dismissGlass();settlePhoto();
       picture.removeAttribute('src');
       const anchor=photos[index]?.closest?.('[data-gallery="roll"]');
@@ -260,7 +351,8 @@
     }
   }
   function turn(direction) {
-    if (photos.length<2) return;
+    if (photos.length<2||reverse) return;
+    resetTravel();
     index=(index+direction+photos.length)%photos.length;
     render(direction);
   }
@@ -272,8 +364,12 @@
     if(index<0) index=Math.max(0,photos.findIndex(item=>item.src===image.src));
     opener=trigger;
     afterClose=onClose;
+    firstIndex=index;
+    fromPrint=image;
+    const origin=departure();
     viewer.showModal();
     render(0);
+    enterFrom(origin);
     close.focus({preventScroll:true});
   }
 

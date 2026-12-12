@@ -160,3 +160,67 @@
  @keyframes crown-hop {0%,40%,100%{translate:0 0} 20%{translate:0 -8px}}
  @keyframes pearl-sway {to {translate:3px -6px;scale:1.075} }
 }
+
+
+/* The lower edge becomes a small live audience, below the ink of the pass. */
+.music-shell .stub-holder .gig-head.has-hall {padding-bottom:30px}
+.stub-holder .gig-head .crowd-floor {
+  display:block;position:absolute;inset:auto 0 0;width:100%;height:clamp(50px,4.6vw,62px);
+  pointer-events:none;z-index:0;border-radius:0 0 10px 10px;
+}
+.gig-head.has-hall .crowd-cue {
+  font:inherit;font-size:1rem;cursor:pointer;line-height:1.22;
+  margin:1.22em 0 0 12px;min-height:42px;padding:.6em 1.05em;
+  color:var(--stub-paper); background:color-mix(in srgb, var(--stub-print) 16%,transparent);
+  border:1px solid transparent;border-radius:40px;
+  transition:background .28s,color .28s, box-shadow .26s;
+}
+.gig-head.has-hall .crowd-cue:is(:hover,[aria-pressed=true]) {
+  background:var(--stub-gold);color:var(--stub-a);box-shadow:0 0 28px -4px color-mix(in srgb,var(--stub-print) 48%,transparent)
+}
+@media (max-width:740px) {
+ .music-shell .stub-holder .gig-head.has-hall {padding-bottom:40px}
+ .stub-holder .gig-head .crowd-floor {height:49px}
+ .gig-head.has-hall .crowd-cue {font-size:.94rem;min-height:37px;padding:7px 12px;margin:13px 0 0 8px}
+}
+@media (max-width:370px) {
+ .gig-head.has-hall .crowd-cue,.gig-head.has-hall .stub-open {font-size:.89rem;padding:6px 9px}
+}
+
+
+/* Three keepsakes from the stage: a piano, six strings and an open sea. */
+.stub-holder .gig-head[data-artist="jj"] {
+ --stub-a:#161857; --stub-b:#5345ad; --stub-paper:#fff7fa; --stub-gold:#c9f2ff; --stub-print:#c9b9ff
+}
+.stub-holder .gig-head[data-artist="leehom"] {
+ --stub-a:#381921; --stub-b:#904320; --stub-paper:#fff6eb; --stub-gold:#ffe1a7; --stub-print:#ffba69
+}
+.stub-holder .gig-head[data-artist="ronghao"] {
+ --stub-a:#0a3047; --stub-b:#116479; --stub-paper:#fffff9; --stub-gold:#c3f5eb; --stub-print:#8be7f7
+}
+.gig-head[data-artist="jj"] .gig-photo img {background:#0b0d27}
+.gig-head .stub-other {
+  font:inherit;font-size:.91rem;line-height:1.35;letter-spacing:0;white-space:nowrap;
+  color:var(--stub-gold);background:transparent;border:0;padding:0 0 2px;cursor:pointer;
+  text-decoration:underline;text-underline-offset:.29em;text-decoration-thickness:1px;text-decoration-color:#ffffff80;
+  align-self:baseline;position:relative
+}
+.stub-other[hidden] {display:none}
+.gig-head .stub-other::before {content:"";position:absolute;inset:-9px -4px}
+.gig-head .stub-other:hover {color:var(--stub-paper);text-decoration-color:currentColor}
+.stub-holder .gig-head .gig-photo figcaption[data-venue]:not([data-venue=""]) {gap:.65em}
+@media(min-width:741px) and (max-width:1040px), (max-width:350px) {
+  .stub-holder .gig-head .gig-photo figcaption[data-venue]:not([data-venue=""]) {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;text-align:left
+  }
+  .gig-head .gig-photo figcaption[data-venue]:not([data-venue=""]) span {grid-column:1;grid-row:2;text-align:left}
+  .gig-head[data-artist="jj"] .stub-other {grid-column:2;grid-row:1}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .stub-pattern .ivory {animation:play-ivory 2.05s ease-out calc(110ms * var(--k)) 3}
+ .stub-pattern .strings {animation:pluck-string .32s linear calc(.12s * var(--k)) 6}
+ .stub-pattern .sea {animation:harbor-swell 2.6s ease-in-out calc(-.41s * var(--k)) 4}
+}
+@keyframes play-ivory {0%,30%,100%{fill-opacity:.17}7%{fill-opacity:.95}17%{fill-opacity:.6;translate:0 2px}}
+@keyframes pluck-string {0%,100%{translate:none}15%,48%{translate:0 -1.9px}30%,65%{translate:0 1.9px}80%{translate:0 -.7px}}
+@keyframes harbor-swell {0%,100%{translate:none}25%{translate:5px -2px}62%{translate:-4px 2px;opacity:.55}}
