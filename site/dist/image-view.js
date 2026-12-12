@@ -155,7 +155,9 @@
     close.focus({preventScroll:true});
   }
 
-  const skip = '.album-print,.portfolio-reader,dialog,#outfit-sources,template,.album-frame';
+  // A direct concert link renders the wall before this script runs. Both album
+  // views supply the full-resolution collection via portfolio:album-photo.
+  const skip = '#gig-wall,.album-print,.portfolio-reader,dialog,#outfit-sources,template,.album-frame';
   const registered = new Set();
   for (const image of main.querySelectorAll('img,svg[role="img"]')) {
     if (image.closest(skip)) continue;
