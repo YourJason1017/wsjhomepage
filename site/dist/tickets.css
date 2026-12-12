@@ -1,0 +1,164 @@
+/* Stage passes. The patterned ink, motif and lighting belong to each show. */
+.music-shell .stub-holder { margin:clamp(25px,3.25vw,46px) 0 clamp(40px,4.6vw,68px); min-width:0 }
+.stub-holder .gig-head[data-artist="jay"] {
+  --stub-a:#44172f; --stub-b:#993e62; --stub-paper:#fff4eb; --stub-gold:#ffd5b4; --stub-print:#ffb9ce
+}
+.stub-holder .gig-head[data-artist="yanzi"] {
+  --stub-a:#ffebbb; --stub-b:#ffaf6c; --stub-paper:#3e2b20; --stub-gold:#703319; --stub-print:#c65621
+}
+.stub-holder .gig-head[data-artist="may"] {
+  --stub-a:#142749; --stub-b:#345d99; --stub-paper:#fbf7ec; --stub-gold:#d3efff; --stub-print:#94d5f5
+}
+.stub-holder .gig-head[data-artist="david"] {
+  --stub-a:#70230e; --stub-b:#ad4b20; --stub-paper:#fff3dc; --stub-gold:#ffe3a4; --stub-print:#ffcb6c
+}
+.stub-holder .gig-head[data-artist="tia"] {
+  --stub-a:#20192e; --stub-b:#5a467c; --stub-paper:#fff7ef; --stub-gold:#f0d9ff; --stub-print:#dcc2ff
+}
+.stub-holder .gig-head[data-artist="gem"] {
+  --stub-a:#0e3835; --stub-b:#287267; --stub-paper:#fbfff8; --stub-gold:#c6f9dc; --stub-print:#9bf5d6
+}
+.stub-holder .gig-head[data-artist="joker"] {
+  --stub-a:#2d151c; --stub-b:#9c242b; --stub-paper:#fff2df; --stub-gold:#ffd1a2; --stub-print:#ffa371
+}
+.stub-holder .gig-head[data-artist="waa"] {
+  --stub-a:#f4e4dd; --stub-b:#d9b7ca; --stub-paper:#352134; --stub-gold:#633454; --stub-print:#925071
+}
+.music-shell .stub-holder .gig-head {
+  --stub-gutter:clamp(32px,4vw,60px); margin:0; border-radius:10px; color:var(--stub-paper);
+  background:radial-gradient(ellipse 72% 128% at var(--light-x,75%) var(--light-y,30%),var(--stub-b),transparent 96%),var(--stub-a);
+  box-shadow:0 2px 3px #3316150c, 0 19px 34px -18px #42212055;
+  touch-action:pan-y pinch-zoom;
+}
+.stub-holder .gig-head::before,.stub-holder .gig-head::after { z-index:3 }
+.stub-holder .gig-head .stub-letter { padding:clamp(27px,3.2vw,46px) var(--stub-gutter) 0; min-width:0; align-self:start }
+.stub-holder .gig-head .stub-by { display:flex; align-items:center; justify-content:space-between; gap:8px; line-height:1.45; flex-wrap:wrap }
+.stub-by .stub-track { color:var(--stub-gold); font-size:1rem; letter-spacing:.06em; font-variant-numeric:tabular-nums; white-space:nowrap }
+.stub-track b { font-size:1.16em; font-weight:600 }.stub-track i { opacity:.82; font-size:.9em }
+.music-shell .stub-by a.back,.music-shell .stub-by a.back:hover { color:var(--stub-gold) }
+.music-shell .stub-holder h1 { color:var(--stub-paper); margin:clamp(24px,2.75vw,42px) 0 clamp(14px,1.55vw,22px); font-size:clamp(3.2rem,6.6vw,6.15rem); line-height:1.14; display:flex; gap:.33em; align-items:center }
+.stub-singer { display:inline-block; min-width:3em }
+.stub-holder .gig-head[data-artist="david"] .stub-singer { min-width:2em }
+.stub-letter .gig-wave { font-size:.65em }
+.stub-letter .gig-wave i { background:var(--stub-print) }
+.stub-letter .gig-wave i:nth-child(2n) { background:var(--stub-gold) }
+.music-shell .stub-letter .stub-line { color:var(--stub-paper); font-size:clamp(1rem,1.34vw,1.2rem); line-height:1.76; min-height:3.52em; max-width:30em; margin:0; text-align:left; text-wrap:pretty }
+.stub-open { display:inline-flex; align-items:center; gap:.75em; padding:.6em 1.1em; border:1px solid color-mix(in srgb,var(--stub-paper) 46%,transparent); border-radius:40px; color:var(--stub-paper); background:transparent; margin-top:1.22em; font:inherit; font-size:1rem; cursor:pointer; min-height:42px; line-height:1.22 }
+.stub-open span { transition:transform .23s }
+.stub-open:hover { color:var(--stub-a); background:var(--stub-paper) }
+.stub-open:hover span { transform:translate(2px,-2px) }
+.stub-holder .gig-head .gig-photo { border-color:color-mix(in srgb,var(--stub-paper) 43%,transparent) }
+.music-shell .stub-holder .gig-photo img { width:100%; aspect-ratio:4/3; object-fit:contain; max-height:none; border:1px solid color-mix(in srgb,var(--stub-paper) 45%,transparent); box-shadow:0 10px 28px #15111730; border-radius:3px }
+.stub-holder .gig-photo figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:.8em; min-height:1.66em; color:var(--stub-paper); margin:16px 0 0; letter-spacing:.02em }
+.stub-holder .gig-photo time { color:var(--stub-gold); font-weight:600; line-height:1.4; font-size:1.16rem; font-variant-numeric:lining-nums tabular-nums; flex:none }
+.stub-holder .gig-photo figcaption span { text-align:right; font-size:clamp(.94rem,1.2vw,1.04rem); line-height:1.5 }
+.music-shell .stub-holder .gig-head nav { padding:clamp(17px,1.9vw,27px) var(--stub-gutter) clamp(18px,2.55vw,38px) }
+.music-shell .stub-holder .gig-head nav a { color:var(--stub-gold); text-decoration-color:color-mix(in srgb,var(--stub-gold) 48%,transparent) }
+.music-shell .stub-holder .gig-head nav a:hover { color:var(--stub-paper); text-decoration-color:currentColor }
+.stub-holder .gig-head :focus-visible { outline:2px solid var(--stub-paper); outline-offset:3px }
+.stub-pattern { position:absolute; z-index:-1; pointer-events:none; width:clamp(106px,15%,195px); top:12%; left:calc(var(--split) - 17%); color:var(--stub-print); opacity:.66 }
+.stub-pattern svg { width:100%; height:auto; display:block }
+.stub-letter { isolation:isolate }
+.stub-perf { position:absolute; z-index:-2; inset:0; border-radius:inherit; pointer-events:none; background-image:radial-gradient(var(--stub-print) .6px,transparent .9px); background-size:4.5px 4.5px; opacity:.12; mask-image:linear-gradient(100deg,#000,transparent 40%,#000) }
+.stub-holder .stub-controls { display:flex; align-items:center; justify-content:center; gap:clamp(6px,.96vw,14px); margin:clamp(16px,1.8vw,24px) 0 0 }
+.stub-menu { display:flex; align-items:center; justify-content:start; flex:1; min-width:0; gap:clamp(6px,.8vw,12px); position:relative; overflow:auto; scrollbar-width:none; scroll-snap-type:x proximity; padding:5px 3px; overscroll-behavior-inline:contain }
+.stub-menu::-webkit-scrollbar { display:none }
+.stub-controls button { font:inherit; color:#4d433d; border:1px solid #cbbfaf; background:#fffdf78a; padding:0; cursor:pointer; line-height:1.4 }
+.stub-controls .stub-shift,.stub-controls .stub-auto { width:41px; height:41px; border-radius:50%; display:grid; place-items:center; flex:none; font-size:1.22rem }
+.stub-auto[aria-pressed=true] .stub-go,.stub-auto[aria-pressed=false] .stub-hold { display:none }
+.stub-controls .stub-auto[aria-pressed=true] { color:#fff6e9; background:#403833; border-color:#403833 }
+.stub-controls .stub-name { display:flex; flex:1 0 auto; justify-content:center; align-items:center; gap:.44em; min-height:41px; border-radius:7px; padding:5px 12px; font-size:clamp(.95rem,1.24vw,1.1rem); scroll-snap-align:center; position:relative }
+.stub-controls .stub-name::before { content:""; display:block; flex:none; width:10px; height:10px; border:1px solid #57330e36; border-radius:50%; background:var(--stub-dot) }
+.stub-controls .stub-name[aria-pressed=true] { box-shadow:0 2px 0 var(--stub-dot); border-color:var(--stub-dot); background:color-mix(in srgb,var(--stub-dot) 14%,#fffdf7); color:#33231a; font-weight:650 }
+.stub-menu .stub-name { flex:0 0 var(--artist-width,auto); min-width:0; scroll-snap-align:start; white-space:nowrap; padding-inline:3px }
+.stub-menu { scroll-padding-inline:3px }
+.stub-controls button:is(:hover,:focus-visible) { border-color:#977d66 }
+.stub-controls button:focus-visible { outline:2px solid #884332; outline-offset:1px }
+@media(min-width:741px) and (max-width:1040px) {
+ .music-shell .stub-holder .gig-head { --stub-gutter:25px }
+ .music-shell .stub-letter .stub-line { min-height:5.28em }
+ .stub-holder .gig-photo figcaption { display:grid; gap:5px; min-height:4.4em }
+ .stub-holder .gig-photo figcaption span { text-align:left }
+ .music-shell .stub-holder .gig-head nav { padding-right:14px; column-gap:13px }
+ .music-shell .stub-holder .gig-head nav a { font-size:.88rem }
+}
+@media(max-width:740px) {
+ .music-shell .stub-holder .gig-head { --stub-gutter:clamp(19px,5vw,28px) }
+ .music-shell .stub-holder h1 { margin:.27em 0 .23em; font-size:clamp(2.96rem,12.4vw,4.4rem) }
+ .music-shell .stub-holder .stub-letter { padding-top:1.32rem }
+ .stub-by .stub-track,.music-shell .stub-by a.back { font-size:.85rem }
+ .music-shell .stub-letter .stub-line { font-size:.98rem; text-align:justify; max-width:none; line-height:1.72 }
+ .stub-open { font-size:.94rem; min-height:37px; padding:7px 12px; margin-top:13px }
+ .music-shell .stub-holder .gig-photo { max-width:none; padding:18px var(--stub-gutter) 16px }
+ .stub-holder .gig-photo figcaption { margin:10px auto 0; width:100%; max-width:430px; gap:8px }
+ .stub-holder .gig-photo figcaption span { font-size:.89rem }
+ .stub-holder .gig-photo time { font-size:.98rem }
+ .stub-pattern { top:7%; left:auto; right:5%; width:25%; max-width:125px }
+ .music-shell .stub-holder .gig-head nav { padding:10px 9px 12px }
+ .music-shell .stub-holder .gig-head nav::before,.music-shell .stub-holder .gig-head nav::after { z-index:1 }
+ .stub-holder .stub-controls { gap:6px; margin-top:12px }
+ .stub-controls .stub-shift,.stub-controls .stub-auto { width:35px; height:35px }
+ .stub-controls .stub-name { min-height:38px; font-size:.92rem; padding:5px 2px; gap:.31em }
+ .stub-controls .stub-name::before {width:8px;height:8px}
+}
+@media(max-width:420px) {
+ .music-shell .stub-letter .stub-line { min-height:5.16em }
+ .stub-holder .gig-photo figcaption { min-height:2.9em }
+ .stub-controls .stub-name { font-size:.91rem; padding:5px 2px }
+}
+@media(min-width:421px) and (max-width:740px) { .stub-pattern { top:6%; width:22%; max-width:108px } }
+@media(max-width:370px) { .stub-by .stub-track { letter-spacing:0; font-size:.78rem } .music-shell .stub-by a.back { font-size:.78rem } }
+@media(prefers-reduced-motion:no-preference) {
+ .stub-controls button { transition:translate .28s cubic-bezier(.18,1.27,.32,1),background .3s,border-color .3s }
+ .stub-controls button:hover { translate:0 -2px }
+ .stub-controls button:active { translate:0 1px }
+ .stub-holder .gig-head { transition:background-color .38s }
+ .stub-pattern path[stroke-dasharray] { animation:orbit 3s linear 2 }
+ @keyframes orbit { to { stroke-dashoffset:-72 } }
+ .stub-holder .gig-head[data-artist="david"] .stub-pattern svg { animation:stub-rock 1.3s alternate 3 ease-in-out }
+ @keyframes stub-rock { from { rotate:-5deg } to { rotate:6deg } }
+}
+@media(prefers-reduced-motion:reduce) { .stub-holder * { transition:none!important; animation:none!important } }
+
+/* A recurring artist has the same ink in the pass, dated stamp and album. */
+.live-calendar .cal-ticket.artist-ink[data-ink] {
+ --stub:color-mix(in srgb,var(--show-ink) 36%,#fffdf5);
+ --stub-edge:color-mix(in srgb,var(--show-ink) 67%,#492d24);
+}
+.live-calendar dialog.artist-ink .cal-modal-bar {
+ border-bottom:2px solid color-mix(in srgb,var(--show-ink) 60%,#faf6ed);
+}
+.live-calendar dialog.artist-ink time,.live-calendar .cal-row.artist-ink time {
+ color:color-mix(in srgb,var(--show-ink) 49%,#321b21);
+}
+.live-calendar .artist-ink .cal-rail [aria-pressed=true] { outline-color:var(--show-ink) }
+.stub-holder [data-artist="may"] .stub-perf {background-image:radial-gradient(ellipse at center,var(--stub-print) 1px,transparent 1.4px);background-size:13px 13px;opacity:.19}
+.stub-holder [data-artist="yanzi"] .stub-perf {background:repeating-linear-gradient(0deg,var(--stub-print) 0 1px,transparent 1px 10px);mask-image:linear-gradient(10deg,#000,transparent 32%);opacity:.16}
+.stub-holder [data-artist="david"] .stub-perf {background:repeating-radial-gradient(circle at 46% 31%,var(--stub-print) 0 .8px, transparent .9px 6px);mask-image:linear-gradient(90deg,#000,transparent 80%);opacity:.115}
+.stub-holder [data-artist="gem"] .stub-perf {background-image:linear-gradient(60deg, transparent 49%,var(--stub-print) 50%, transparent 51%),linear-gradient(-60deg,transparent 49%,var(--stub-print) 50%,transparent 51%);background-size:48px 83px;mask-image:radial-gradient(ellipse at left bottom,#000, transparent 59%);opacity:.14}
+.stub-holder [data-artist="waa"] .stub-perf {background:radial-gradient(circle at 3% 84%,#fff9f1 0 5%,transparent 5.3%),radial-gradient(circle at 9% 40%,#e997c6 0 8%,transparent 8.3%),radial-gradient(ellipse at 27% 10%,#fffcd6 0 9%,transparent 9.3%);opacity:.42}
+.stub-holder [data-artist="joker"] .stub-perf {background:repeating-conic-gradient(from 19deg at 76% 60%,var(--stub-print) 0deg .22deg,transparent .28deg 7deg);opacity:.15}
+.stub-holder [data-artist="tia"] .stub-perf {background-image:radial-gradient(ellipse at 14% 29%,#fff9dc 0 .9px,transparent 1.15px),radial-gradient(ellipse at 60% 17%,#ffd0fc 0 .7px,transparent 1.2px);background-size:47px 43px,31px 67px;opacity:.42}
+@media(prefers-reduced-motion:no-preference) {
+ .stub-holder .stub-pattern :is(circle,ellipse,path) { transform-box:fill-box;transform-origin:center }
+ .stub-holder [data-artist="jay"] .stub-pattern path[transform],
+ .stub-holder [data-artist="gem"] .stub-pattern path:last-child { animation:pass-glint 1.24s ease-in-out 4 alternate }
+ .stub-holder [data-artist="jay"] .stub-pattern path[transform]:nth-child(odd){animation-delay:.48s}
+ .stub-holder [data-artist="yanzi"] .stub-pattern path:not(:first-child):not(:last-child){ animation:sunset-glow 1.7s ease-in-out 3 alternate }
+ .stub-holder [data-artist="yanzi"] .stub-pattern path:nth-child(even){animation-delay:.46s}
+ .stub-holder [data-artist="may"] .stub-pattern svg { animation:pass-turn 12s linear 1 }
+ .stub-holder [data-artist="david"] .stub-pattern path:last-child { transform-origin:90% 0; animation:stylus-drop 1.4s cubic-bezier(.13,.68,.55,1) }
+ .stub-holder [data-artist="tia"] .stub-pattern path:first-child { animation:moonlit 2.6s ease-in-out 2 alternate }
+ .stub-holder [data-artist="joker"] .stub-pattern circle { animation:crown-hop 1.5s ease-in-out 2 }
+ .stub-holder [data-artist="joker"] .stub-pattern circle:nth-child(3) {animation-delay:.14s}
+ .stub-holder [data-artist="joker"] .stub-pattern circle:last-child {animation-delay:.28s}
+ .stub-holder [data-artist="waa"] .stub-pattern circle:nth-child(n+4) { animation:pearl-sway 2.2s ease-in-out 4 alternate }
+ .stub-holder [data-artist="waa"] .stub-pattern circle:nth-child(even) { animation-delay:.43s }
+ @keyframes pass-glint { from {opacity:.35;scale:.75} to {opacity:1;scale:1.08} }
+ @keyframes sunset-glow { from {opacity:.6;scale:.88 1} to {opacity:1;scale:1 1} }
+ @keyframes pass-turn { to {rotate:360deg} }
+ @keyframes stylus-drop {from {rotate:-14deg} to{rotate:0deg}}
+ @keyframes moonlit { to {opacity:.81;filter:drop-shadow(0 0 3px #ffdbf1)} }
+ @keyframes crown-hop {0%,40%,100%{translate:0 0} 20%{translate:0 -8px}}
+ @keyframes pearl-sway {to {translate:3px -6px;scale:1.075} }
+}

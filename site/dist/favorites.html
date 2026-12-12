@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7ef"><title>我的 AI 收藏夹 · Jason Wu’s Channel</title><meta name="description" content="按问题、作者和团队查找实用的 AI 使用笔记、提示词和原帖。"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="chapters.css"><link rel="stylesheet" href="toolbox.css"><script src="site.js" defer></script><link rel="stylesheet" href="channel-type.css"><link rel="stylesheet" href="image-view.css"><script defer src="image-view.js"></script><link rel="icon" type="image/png" href="assets/channel/jw-mark.png"><link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="fieldbook.css">
+<script src="fieldbook.js" defer></script>
+<script src="folio.js" defer></script>
+</head>
+<body class="chapter-page toolbox-page fieldbook-page field-shelf"><a class="chapter-skip" href="#main">跳到正文</a><header class="site-header"><div class="shell head-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">菜单</button><nav class="site-nav" id="site-nav" aria-label="主导航"><a href="index.html#works">精选作品</a><a href="research.html">科研</a><a href="handbook.html" aria-current="page">百宝箱</a><a href="concerts.html">音乐现场</a><a href="life.html">生活手记</a><a href="index.html#screening-room">天秤放映室</a><a href="about.html">关于我</a></nav></div></header>
+<main id="main" class="chapter-main"><div class="chapter-shell">
+<header class="shelf-hero">
+<a href="handbook.html#daily">← 生活篇</a><h1>我的 AI 收藏夹</h1>
+<div class="shelf-lead"><p>有些帖子，收藏的时候我觉得明天就能用上。等真遇到问题，只记得“以前好像在哪儿见过”，连搜什么词都想不起来。</p>
+<p>所以这里就按碰到的麻烦来找。下面的提问是我按日常会遇到的情况重新写的，想看作者当时怎么做，可以点每条后面的原帖。</p></div></header>
+<div class="shelf-layout">
+<aside class="shelf-filters">
+<label class="shelf-find"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
+<input id="shelf-query" type="search" aria-label="搜索收藏夹" placeholder="找一篇笔记" autocomplete="off"></label>
+<div class="shelf-cats" role="group" aria-label="按主题筛选"><button type="button" data-pick="all" aria-pressed="true">全部</button><button type="button" data-pick="0" aria-pressed="false">怎么开口</button><button type="button" data-pick="1" aria-pressed="false">上下文和额度</button><button type="button" data-pick="2" aria-pressed="false">多助手协作</button><button type="button" data-pick="3" aria-pressed="false">网络排查</button></div>
+<div class="shelf-selects"><select aria-label="作者" id="shelf-writer"><option value="">全部作者</option><option>Tibo</option><option>Dominik Kundel</option><option>Lauren Tan（土豆姐）</option><option>Varun Mohan</option><option>Philipp Schmid</option><option>Eric Provencher</option><option>数字生命卡兹克</option><option>Thariq</option><option>Boris Cherny</option><option>Erin Walsh</option><option>吴世杰</option><option>7ik</option><option>Kxians</option></select><select aria-label="团队" id="shelf-team"><option value="">全部团队</option><option>OpenAI</option><option>Grok</option><option>Google DeepMind</option><option>独立创作者</option><option>Anthropic</option><option>个人记录</option></select></div>
+<button class="shelf-saved" aria-pressed="false" type="button"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg>已收藏 <span>0</span></button>
+<p class="shelf-storage" hidden>本次收藏只在当前页面保留。</p>
+<div class="shelf-status"><span aria-live="polite" role="status">共 12 篇</span><button class="shelf-reset" type="button">清除筛选</button></div>
+</aside>
+<div class="shelf-results">
+<div class="shelf-empty" hidden><h2>没找到匹配的笔记</h2><button class="shelf-reset" type="button">查看全部</button></div>
+<article id="meeting" tabindex="-1" class="shelf-card" data-topic="0" data-tags="开会 时间 汇报 提示词 Astra" data-credits="[[&quot;Tibo&quot;, &quot;OpenAI&quot;]]">
+<header><a class="shelf-topic" href="#meeting"><em>01</em>怎么开口</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「还有两分钟就开会了，先给我能用的那半页」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>还有两分钟就开会了，先给我能用的那半页</h2>
+<p class="shelf-by">Tibo <span>OpenAI</span></p>
+<p>同样一份二十页的材料，明天汇报，我有时间核数字、改结构。马上就要进会议室，我只想知道哪三个地方最容易被追问。把这两件事的区别告诉 AI，比在最后加个“尽快”管用。Tibo 这条经验针对 GPT-6.3 Astra，告诉它你还剩多久，是为了让它分清轻重缓急。真要赶时间，记得给自己留几分钟核对。</p>
+<div class="field-quote"><div><b>提示词</b><button type="button" class="field-copy" aria-label="复制提示词">复制</button></div><p data-copy-text>我两分钟后要开会。先读结论和数据表，挑最可能被问到的三个数字。每个数字只写它说明什么、原文在哪儿、现在还缺哪条依据。先把查实的发给我，不用写完整讲稿。</p></div>
+<p class="shelf-source">来源 · <a href="https://x.com/thsottiaux/status/2131634402371518654" target="_blank" rel="noopener noreferrer">Tibo 在 X 上的分享</a> · OpenAI</p>
+</article><article id="small-changes" tabindex="-1" class="shelf-card" data-topic="0" data-tags="前端 迭代 截图 局部 修改" data-credits="[[&quot;Dominik Kundel&quot;, &quot;OpenAI&quot;]]">
+<header><a class="shelf-topic" href="#small-changes"><em>02</em>怎么开口</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「我也说不清想要什么样的页面，先改哪儿？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>我也说不清想要什么样的页面，先改哪儿？</h2>
+<p class="shelf-by">Dominik Kundel <span>OpenAI</span></p>
+<p>圈出最别扭的一小块，让 AI 先只动这里。拿手机上的照片墙来说，先试着改一排图的间距，保持照片顺序、比例和动画都不动。看完新旧两张截图，才容易说清楚究竟是图太挤，还是留给标题的地方太多。做幻灯片也可以先试一页。</p>
+<p class="shelf-source">来源 · <a href="https://x.com/dkundel/status/2123868868963889153" target="_blank" rel="noopener noreferrer">Dominik Kundel 的原帖</a> · <a href="https://developers.openai.com/blog/how-i-stay-in-the-flow-with-ultrafast" target="_blank" rel="noopener noreferrer">OpenAI 署名文章</a></p>
+</article><article id="say-it" tabindex="-1" class="shelf-card" data-topic="0" data-tags="口述 自动化 任务 追问" data-credits="[[&quot;Lauren Tan（土豆姐）&quot;, &quot;Grok&quot;]]">
+<header><a class="shelf-topic" href="#say-it"><em>03</em>怎么开口</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「想让 Agent 接手一件杂事，先口述你平时怎么做」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>想让 Agent 接手一件杂事，先口述你平时怎么做</h2>
+<p class="shelf-by">Lauren Tan（土豆姐） <span>Grok</span></p>
+<p>不习惯写提示词的话，就从最近一次说起。比如处理一封报名邮件，你先找截止时间，再看自己有没有报过名，最后才决定要不要记进日历。你顺嘴说出来的“要是已经报过就算了”，恰好是自动处理时最容易漏掉的判断。</p>
+<div class="field-quote"><div><b>提示词</b><button type="button" class="field-copy" aria-label="复制提示词">复制</button></div><p data-copy-text>我先说一遍自己平时怎么做。听完后，你把最后要得到的东西、每一步要做的判断、什么情况下要停下来问我，分别讲给我听。一次只问我一个没说清的问题。我们先拿两封旧邮件试一遍，先用隐去个人信息的副本，只显示处理建议，不改日历、不发邮件。</p></div>
+<p class="shelf-source">来源 · <a href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener noreferrer">Lauren Tan（土豆姐）谈怎么拆解自动化任务</a> · Grok Bot</p>
+</article><article id="context" tabindex="-1" class="shelf-card" data-topic="1" data-tags="Antigravity 用量 窗口 剩余额度" data-credits="[[&quot;Varun Mohan&quot;, &quot;Google DeepMind&quot;]]">
+<header><a class="shelf-topic" href="#context"><em>04</em>上下文和额度</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「在 Antigravity 里，怎么知道对话塞了多少东西？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>在 Antigravity 里，怎么知道对话塞了多少东西？</h2>
+<p class="shelf-by">Varun Mohan <span>Google DeepMind</span></p>
+<p>个人 Google 账号可以打开设置里的 <strong>Appearance → Advanced Settings → Chat Layout</strong>，开启 <strong>Context and quota indicator</strong>。等模型回复一次，发送键旁会出现圆环。点开看两处，Context Window 显示这次对话里指令、工具和聊天记录占了多少，Usage 显示各模型组还剩多少额度。</p>
+<p>对话快装满了，和账号快没额度了，是两件事。打开显示方便你看清哪一项在变。企业账号不显示这个入口。</p>
+<p class="shelf-source">来源 · <a href="https://x.com/_mohansolo/status/2129671417801441444" target="_blank" rel="noopener noreferrer">Varun Mohan 的原帖</a> · Google DeepMind · <a href="https://antigravity.google/docs/settings/" target="_blank" rel="noopener noreferrer">Antigravity 设置说明</a></p>
+</article><article id="short-logs" tabindex="-1" class="shelf-card" data-topic="1" data-tags="Gemini 长日志 报错 交接" data-credits="[[&quot;Philipp Schmid&quot;, &quot;Google DeepMind&quot;]]">
+<header><a class="shelf-topic" href="#short-logs"><em>05</em>上下文和额度</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「几千行报错，真要全贴进聊天框吗？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>几千行报错，真要全贴进聊天框吗？</h2>
+<p class="shelf-by">Philipp Schmid <span>Google DeepMind</span></p>
+<p>把完整日志留在文件里，先让 Agent 找到最早一个能解释后续失败的错误。回到对话里，只需要文件名、行号、出错前后几行和它的判断。这样下一轮还能回去查，聊天框里也不会连续出现十几屏一模一样的报错。</p>
+<div class="field-quote"><div><b>提示词</b><button type="button" class="field-copy" aria-label="复制提示词">复制</button></div><p data-copy-text>完整日志在【文件路径】。只读这个文件。先找第一次失败，给出行号和附近必要的几行。后面如果只是重复报错，告诉我重复了几次。若看不出原因，指出还需要哪一份记录。摘录时隐去账号、密钥和个人路径。</p></div>
+<p class="shelf-source">来源 · <a href="https://x.com/_philschmid/status/2125579472594223340" target="_blank" rel="noopener noreferrer">Philipp Schmid 分享使用 Gemini 的五个习惯</a> · Google DeepMind</p>
+</article><article id="rules" tabindex="-1" class="shelf-card" data-topic="1" data-tags="工作区 项目指令 Skill 精简规则" data-credits="[[&quot;Lauren Tan（土豆姐）&quot;, &quot;Grok&quot;]]">
+<header><a class="shelf-topic" href="#rules"><em>06</em>上下文和额度</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「项目说明越写越长，哪些话真的有用？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>项目说明越写越长，哪些话真的有用？</h2>
+<p class="shelf-by">Lauren Tan（土豆姐） <span>Grok</span></p>
+<p>先挑一件你知道怎样才算做对的小事。比如改一处相册样式，改完后手机横屏不能溢出，竖图也不能被裁掉。保留原文件，在互不影响的副本里分别给完整说明、只跟相册有关的说明、最短的基本要求。每次都从同一版本开始，用同一组图验收。</p>
+<p>如果精简后总会漏掉竖图，那条提醒就值得留。能用测试自动查出来的，再考虑把它写进测试。先比较结果好坏，再看耗时和用量。只试一遍的差异，还不够拿来算能省多少额度。</p>
+<p class="shelf-source">来源 · <a href="https://x.com/poteto/status/2128595523787431957" target="_blank" rel="noopener noreferrer">Lauren Tan 的项目说明对照方法</a> · Grok Bot</p>
+</article><article id="divide" tabindex="-1" class="shelf-card" data-topic="2" data-tags="Codex 多 Agent 并行" data-credits="[[&quot;Eric Provencher&quot;, &quot;OpenAI&quot;]]">
+<header><a class="shelf-topic" href="#divide"><em>07</em>多助手协作</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「三个助手都在翻同一批文件，谁来动手？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>三个助手都在翻同一批文件，谁来动手？</h2>
+<p class="shelf-by">Eric Provencher <span>OpenAI</span></p>
+<p>改一处错别字，一个助手就够。如果要改全站的图片预览，可以让一个先查哪些页面还会打开新窗口，另一个查哪些图片会被裁掉。两边交回文件位置和复现方法，再把涉及同一段代码的改动交给一个人。最后只要检查一份改动。</p>
+<p>多开几个助手有机会缩短等待，但每个助手都要读材料、调用工具。额度紧的时候，先想清楚有没有值得单独派出去的活。</p>
+<p class="shelf-source">来源 · <a href="https://x.com/pvncher/status/2080707291603407077" target="_blank" rel="noopener noreferrer">Eric Provencher 谈 Codex 里的多人分工</a> · OpenAI · <a href="https://developers.openai.com/codex/subagents/" target="_blank" rel="noopener noreferrer">Codex 子代理说明</a></p>
+</article><article id="second-opinion" tabindex="-1" class="shelf-card" data-topic="2" data-tags="双模型 调度 Agent Cast 客户端" data-credits="[[&quot;数字生命卡兹克&quot;, &quot;独立创作者&quot;]]">
+<header><a class="shelf-topic" href="#second-opinion"><em>08</em>多助手协作</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「想听第二个模型的意见，要不要先把第一份答案给它？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>想听第二个模型的意见，要不要先把第一份答案给它？</h2>
+<p class="shelf-by">数字生命卡兹克 <span>独立创作者</span></p>
+<p>想知道有没有别的解法，先给两个模型相同的材料和限制，让它们各自判断。想找一份现成方案的漏洞，就把原方案也交过去，要求对方指出哪条假设不成立、怎样验证。先决定你想听一份独立意见，还是请人帮你挑错。</p>
+<p>数字生命卡兹克把这种跨工具调用做成了 Agent Cast。自己试的时候，可以先从一件只读的小事开始，确认另一个助手拿到了哪份材料、最后把意见交回了哪里。</p>
+<p class="shelf-source">来源 · <a href="https://x.com/Khazix0918/status/2124680457623425334" target="_blank" rel="noopener noreferrer">数字生命卡兹克的协作思路</a> · <a href="https://x.com/Khazix0918/status/2130869392066126206" target="_blank" rel="noopener noreferrer">Agent Cast 使用分享</a> · <a href="https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast" target="_blank" rel="noopener noreferrer">开源项目</a></p>
+</article><article id="when-skills" tabindex="-1" class="shelf-card" data-topic="2" data-tags="Claude Code 脚本 扩展" data-credits="[[&quot;Thariq&quot;, &quot;Anthropic&quot;]]">
+<header><a class="shelf-topic" href="#when-skills"><em>09</em>多助手协作</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「什么样的操作值得做成 Skill？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>什么样的操作值得做成 Skill？</h2>
+<p class="shelf-by">Thariq <span>Anthropic</span></p>
+<p>如果你每次收尾都要重复提醒“手机也要看、大图要能关、不能有横向滚动条”，这几句就值得整理成一份能反复调用的检查步骤。把以前真漏过的情况和判断办法写进去，给它一页有问题的旧页面试试。它能找回那个老问题，这个 Skill 才帮得上忙。</p>
+<p class="shelf-source">来源 · <a href="https://x.com/trq212/status/2033949937936085378" target="_blank" rel="noopener noreferrer">Thariq 回顾 Claude Code 团队怎么用 Skill</a> · Anthropic 团队实践</p>
+</article><article id="browser-check" tabindex="-1" class="shelf-card" data-topic="2" data-tags="Antigravity Claude Code 浏览器验收 演出日历 验证" data-credits="[[&quot;Boris Cherny&quot;, &quot;Anthropic&quot;], [&quot;Erin Walsh&quot;, &quot;Google DeepMind&quot;]]">
+<header><a class="shelf-topic" href="#browser-check"><em>10</em>多助手协作</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「它说“改好了”，我还想看看它到底点了哪儿」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>它说“改好了”，我还想看看它到底点了哪儿</h2>
+<p class="shelf-by">Boris Cherny、Erin Walsh <span>Anthropic · Google DeepMind</span></p>
+<p>页面能加载，和访客能把事情做完，中间还隔着好几次点击。把“检查一下”换成一条具体的操作路线，最后要求它把在哪一步停下了写出来。</p>
+<div class="field-quote"><div><b>提示词</b><button type="button" class="field-copy" aria-label="复制提示词">复制</button></div><p data-copy-text>在桌面和手机宽度各走一遍。进入演出日历，选一个有演出的日期，打开相册，切到下一张，再关掉大图。检查日期有没有变、页面还在不在原来的位置。每一步写明实际看到的结果。没法打开浏览器就说明哪一步没试，不要凭代码猜结果。</p></div>
+<p class="shelf-source">来源 · <a href="https://x.com/bcherny/status/2007179861115511237" target="_blank" rel="noopener noreferrer">Boris Cherny 的验证方法</a> · Anthropic · <a href="https://x.com/erintwalsh_/status/2125635589282087208" target="_blank" rel="noopener noreferrer">Erin Walsh 的浏览器验收演示</a> · Google Antigravity</p>
+</article><article id="network-test" tabindex="-1" class="shelf-card" data-topic="3" data-tags="Antigravity Windows Wi-Fi 校园网 代理 网速 排查" data-credits="[[&quot;吴世杰&quot;, &quot;个人记录&quot;], [&quot;7ik&quot;, &quot;独立创作者&quot;], [&quot;Kxians&quot;, &quot;独立创作者&quot;]]">
+<header><a class="shelf-topic" href="#network-test"><em>11</em>网络排查</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「先把测速和网页打不开这两件事分开」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>先把测速和网页打不开这两件事分开</h2>
+<p class="shelf-by">吴世杰、7ik、Kxians <span>个人记录 · 独立创作者</span></p>
+<p>我在校园网里测过两次下载速度，第一次只有 1.46 Mbps，后来测到 183.56 Mbps。可当时调整过网卡省电设置，代理节点也有波动。要是只留下两张测速截图，过一阵子连我自己都说不准是哪一步起了作用。</p>
+<p>再遇到这种事，我会先把卡住的具体动作写下来。下载慢就测下载，飞书半天打不开就记打开同一页要多久。固定网络和节点，分开测，改一项再回到刚才那一页。校园网没有家用路由器的管理入口，看到教程里要改信道的那步就可以跳过。</p>
+<div class="field-quote"><div><b>提示词</b><button type="button" class="field-copy" aria-label="复制提示词">复制</button></div><p data-copy-text>我的 Windows 电脑连着【校园网或家庭 Wi-Fi】，开代理时【具体应用或动作】变慢。先做只读排查，分开看无线连接、域名解析和应用实际响应。测速与延迟测试按顺序做，不要同时跑。先记录基准，给出下一项最值得验证的原因和恢复办法。不要改配置、切换节点或上传日志，测速会用到流量，开始前先告诉我预计用量。</p></div>
+<p class="shelf-source">来源 · 我的校园网排查记录 · <a href="https://x.com/777iiikk/status/2125948243976847657" target="_blank" rel="noopener noreferrer">7ik 的 Windows 网络检查思路</a> · <a href="https://x.com/xulijian1994/status/2130472639605166578" target="_blank" rel="noopener noreferrer">Kxians 用 Antigravity 分步检查电脑</a></p>
+</article><article id="ssh-timeout" tabindex="-1" class="shelf-card" data-topic="3" data-tags="连接 SSH 超时 服务器 ping" data-credits="[[&quot;吴世杰&quot;, &quot;个人记录&quot;]]">
+<header><a class="shelf-topic" href="#ssh-timeout"><em>12</em>网络排查</a>
+<button class="shelf-star" type="button" aria-label="收藏这篇「在学校能连的服务器，回家怎么就连不上了？」" aria-pressed="false"><svg aria-hidden="true" class="field-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4.1 8.3 9.2 1.3-6.65 6.5 1.6 9.2L16 24l-8.25 4.3 1.6-9.2-6.65-6.5 9.2-1.3Z"/></svg></button></header>
+<h2>在学校能连的服务器，回家怎么就连不上了？</h2>
+<p class="shelf-by">吴世杰 <span>个人记录</span></p>
+<p>有一次我在家里能 ping 通服务器，SSH 却一直等到超时。那次连接还没走到核对登录身份的步骤，我就算反复换密钥，也没法靠这一步查出问题。最后只查到连接在哪儿停下，究竟哪一端影响了连接，当时没能确认。</p>
+<p>还有一次，开了代理以后，电脑访问校园网用的网络出口变了。临时换回原来的出口，SSH 就能连上。换到另一台机器复查，默认连接又是正常的。我没把上一次用过的地址永久写进去。</p>
+<p>所以如果你也遇到这种情况，先留一份能连上时的记录。用同一台电脑、同一个服务器别名，比较换网络和开关代理前后，究竟是找不到地址、一直超时，还是已经连到服务器却没通过身份验证。把这一步说清楚，后面要查的地方就少很多。</p>
+<p class="shelf-source">来源 · 我的两次 SSH 连接记录</p>
+</article>
+<nav class="turn-leaf"><a href="handbook.html#computer"><span>← 上一页</span>那些折腾电脑的日子</a><a href="handbook.html#daily"><span>生活篇 →</span>返回目录</a></nav>
+</div></div>
+</div></main><footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jason Wu’s Channel</a><div class="chapter-footlinks"><a href="research.html">科研</a><a href="handbook.html">百宝箱</a><a href="life.html">生活手记</a><a href="about.html">关于我</a></div></div></footer></body></html>

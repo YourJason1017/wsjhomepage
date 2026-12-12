@@ -126,9 +126,12 @@
     if (source.event) title=source.dateLabel+' · '+source.event;
     else if (poster) title=poster.dataset.poster+' 年现场海报';
     else if (life) title=[legend?.querySelector('strong')?.textContent,legend?.querySelector('span')?.textContent].filter(Boolean).join(' · ');
-    else if (figure?.matches('.album-frame,.life-prints figure')) title=legend.textContent;
+    else if (legend && figure?.matches('.life-prints figure')) title=legend.textContent;
     else if (legend?.querySelector('strong,h3')) title=legend.querySelector('strong,h3').textContent;
-    caption.textContent=title || picture.alt;
+    const illustration=!!figure?.matches('.album-frame');
+    caption.hidden=illustration;
+    caption.textContent=illustration?'':(title || picture.alt);
+    counter.hidden=illustration;
     counter.textContent=photos.length>1?(index+1)+' / '+photos.length:'';
     prev.hidden=next.hidden=photos.length<2;
     setWidth(0);

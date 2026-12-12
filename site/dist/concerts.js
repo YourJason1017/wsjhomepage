@@ -87,6 +87,7 @@
       const {height,end} = rows[i];
       const line = document.createElement('div');
       line.className = 'contact-line';
+      line.style.setProperty('--row',String(sheet.childElementCount%6));
       const renderedHeight = Math.min(height,window.innerHeight*.7,480);
       line.style.height = renderedHeight+'px';
       for (let j = i; j < end; j++) {
@@ -201,8 +202,10 @@
   }
 
   function renderCaption(at) {
+    const changed = at !== index;
     index = at;
     const shot = selected[at];
+    if(changed) gallery.dispatchEvent(new CustomEvent('gig:shot',{detail:{index:at}}));
     document.getElementById('current-gig').textContent = shot.dateLabel.slice(0,10) + ' · ' + shot.event;
     count.value = (at + 1) + " / " + selected.length;
     open.setAttribute("aria-label", "放大当前照片，" + shot.event);
@@ -284,7 +287,7 @@
     play.textContent = multiple ? (playing ? "暂停播放" : "自动播放") : "仅此一张";
     play.setAttribute("aria-pressed", String(multiple && playing));
     document.querySelectorAll("[data-step]").forEach(button => { button.disabled = !multiple; });
-    if (multiple && playing && visible && !isWall && !document.hidden && !previewing) frame = requestAnimationFrame(animate);
+    if (multiple && playing && visible && !isWall && !document.hidden && !previewing && !document.querySelector(".cal-modal[open]")) frame = requestAnimationFrame(animate);
   }
   function stop() {
     if (playing) { playing = false; refreshPlayback(); }
@@ -398,6 +401,7 @@
   document.querySelectorAll("[data-step]").forEach(button => button.addEventListener("click", () => go(Number(button.dataset.step))));
   play.addEventListener("click", () => { playing = !playing; refreshPlayback(); });
   document.addEventListener("visibilitychange", refreshPlayback);
+  new MutationObserver(refreshPlayback).observe(document.querySelector(".cal-modal"),{attributes:true,attributeFilter:["open"]});
   reducedMotion.addEventListener("change", e => { if (e.matches) stop(); });
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refreshPlayback(); }).observe(viewport);
   new ResizeObserver(() => { if (!isWall && width !== viewport.clientWidth) layout(index); }).observe(viewport);

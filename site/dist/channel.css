@@ -78,7 +78,6 @@
   transition:translate .38s var(--ease-out),box-shadow .38s var(--ease-out)
 }
 .album-frame img { width:100%; height:var(--frame-height); user-select:none; -webkit-user-drag:none }
-.album-frame figcaption { display:none }
 @media (hover:hover) and (pointer:fine) {
   #album-viewport:not(.is-dragging) .album-frame:hover { translate:0 -5px; box-shadow:0 5px 8px #42321914,0 14px 22px -8px #45300d35 }
 }
@@ -86,9 +85,8 @@
   display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:18px;
   padding:0 0 20px; border-bottom:1px solid var(--line)
 }
-.frame-details,.album-controls,.album-scrubber { display:flex; align-items:center }
-.frame-details { gap:18px; font-size:.98rem; line-height:1.6 }
-#cover-counter { color:var(--accent); font-style:italic; white-space:nowrap; font-size:1.12rem; min-width:3.5em; border-right:1px solid var(--line); padding-right:13px; font-variant-numeric:tabular-nums }
+.album-controls,.album-scrubber { display:flex; align-items:center }
+.album-scrubber { grid-column:2; grid-row:1 }
 .album-controls { gap:9px; justify-self:end }
 .album-controls button, .album-scrubber button { border:0; background:transparent; appearance:none; padding:0; display:grid; place-items:center }
 .album-controls button {
@@ -115,8 +113,6 @@
   .cover-title { min-height:253px; padding-right:5% }
   .cover-flight { width:13% }
   .outfit-picker { right:2% }
-  .cover-controls { grid-template-columns:auto max-content minmax(0,1fr); gap:12px }
-  .frame-details { font-size:.88rem; gap:12px }
   .album-scrubber button { width:18px }
 }
 @media (max-width:760px) {
@@ -134,13 +130,11 @@
   .cover-controls { grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; padding-bottom:7px }
   .album-controls { gap:5px }
   .album-controls button { width:39px; height:39px }
-  .album-scrubber { grid-column:1 / -1; grid-row:2; justify-content:space-between }
-  .album-scrubber button { flex:1; height:35px }
+  .album-scrubber { min-width:0; grid-column:1; grid-row:1; justify-content:space-between }
+  .album-scrubber button { flex:1; min-width:0; height:42px }
   .album-scrubber button::before { height:8px }
   .album-scrubber button:nth-child(4n+1)::before { height:12px }
   .album-scrubber button[aria-current]::before { height:21px }
-  .frame-details { display:grid; gap:1px; font-size:.85rem; line-height:1.5 }
-  #cover-counter { font-size:.98rem; border:0 }
   .home .head-inner .brand { font-size:.94rem }
 }
 

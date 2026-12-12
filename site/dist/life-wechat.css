@@ -122,3 +122,33 @@
   .diary-entry figure { width: min(76%, 19rem); margin: 0 auto .4rem; }
   .diary-copy p { margin-bottom: .65rem; }
 }
+
+.letter-spine { align-self:start; display:grid; gap:1.5em }
+.life-shell .weekday-letter .letter-spine h2 { position:static; text-wrap:balance; margin:0 }
+.letter-spine nav { display:flex; gap:.8em; flex-wrap:wrap }
+.letter-spine a { border-bottom:1px solid var(--life-line); color:var(--life-quiet); text-decoration:none; padding:.42em 0; font-size:1.12rem }
+.letter-spine a:is([aria-current],:hover) { color:var(--accent); border-color:currentColor }
+.weekday-prose article { scroll-margin-top:calc(var(--mast,70px) + 30px) }
+.weekday-prose article + article { margin-top:clamp(2em,4vw,3.45em) }
+.weekday-prose h3 { margin:0 0 1em; font-size:clamp(1.22rem,2vw,1.6rem); font-weight:600; color:var(--life-green); line-height:1.55; text-wrap:pretty }
+.weekday-prose p { text-align:justify }
+.life-shell .original-register > p { max-width:none }
+.original-register li { transition:background .22s }
+.original-register li a { transition:translate .24s ease }
+.original-register li:is(:hover,:focus-within) { background:#b7a47115 }
+@media (min-width:801px) {
+ .life-shell .letter-spine { position:sticky; top:calc(var(--mast,72px) + 38px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .original-register li:hover a { translate:4px 0 }
+ @supports (animation-timeline:view()) {
+  .weekday-prose article h3 { animation:letter-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 95% }
+  @keyframes letter-rise { from { opacity:.45; translate:0 10px } to { opacity:1; translate:0 0 } }
+ }
+}
+@media(max-width:520px) {
+ .original-register li { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:12px }
+ .original-register time { font-size:.84rem }
+ .weekday-prose h3 { font-size:1.13rem }
+ .letter-spine { gap:.5rem }
+}

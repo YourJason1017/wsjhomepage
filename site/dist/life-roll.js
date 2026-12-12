@@ -97,3 +97,17 @@
   book.classList.add('book-ready');
   openAt(0);
 })();
+
+;(() => {
+  const years = [...document.querySelectorAll('.letter-spine a')];
+  const posts = years.map(link=>document.getElementById(link.hash.slice(1)));
+  let frame;
+  const update=()=>{
+    frame=0;
+    let current=0;
+    posts.forEach((p,i)=>{ if(p.getBoundingClientRect().top<=innerHeight*.39)current=i; });
+    years.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  };
+  addEventListener('scroll',()=>{ if(!frame)frame=requestAnimationFrame(update) },{passive:true});
+  update();
+})();

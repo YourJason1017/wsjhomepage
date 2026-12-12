@@ -20,13 +20,11 @@
   let frame = 0;
   let lastTime = null;
   let restUntil = 0;
-  const caption = byId('frame-caption');
   const scrubber = document.querySelector('.album-scrubber');
-  const labels = slides.map(el => el.querySelector('figcaption').textContent.trim());
+  const labels = slides.map(el => el.querySelector('img').alt.replace(/^Q 版插画。/,''));
   const ticks = labels.map((label, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.title = label;
     button.setAttribute('aria-label', '第 ' + (index + 1) + ' 幅，' + label);
     button.setAttribute('aria-controls','album-viewport');
     button.addEventListener('click', () => {
@@ -64,11 +62,6 @@
       ticks[current]?.removeAttribute('aria-current');
       current = nearest;
       ticks[current].setAttribute('aria-current','true');
-      byId('cover-counter').textContent = String(current + 1).padStart(2,'0') + ' / ' + slides.length;
-      caption.textContent = labels[current];
-      if (!reducedMotion.matches && !drag && (!slideMove || current === slideMove.index)) {
-        caption.animate([{opacity:.1,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:270,easing:'ease-out'});
-      }
     }
   }
 
@@ -146,7 +139,7 @@
     } else {
       slideMove = {index: next, from: position, to: target, elapsed: 0};
     }
-    status.textContent = '第 ' + (next + 1) + ' 幅，' + slides[next].querySelector('figcaption').textContent;
+    status.textContent = '第 ' + (next + 1) + ' 幅，' + labels[next];
     schedule();
   }
 

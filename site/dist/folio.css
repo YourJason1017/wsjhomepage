@@ -1,0 +1,46 @@
+/* A small reading dial, separate from page-specific controls. */
+button.folio-top {
+  position:fixed; inset:auto max(env(safe-area-inset-right),clamp(15px,2.1vw,36px)) max(22px,calc(env(safe-area-inset-bottom) + 16px)) auto;
+  z-index:54; display:grid; place-items:center; color:#7c3324;
+  width:50px; height:50px; min-width:0; line-height:1; margin:0; padding:0;
+  border-radius:50%; border:1px solid #72553740;
+  background:#fffdf5ee; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 1px 3px #47241112,0 8px 22px #3a281922;
+  cursor:pointer; visibility:hidden; opacity:0; pointer-events:none; transform:translateY(14px) scale(.84);
+  transition:opacity .18s ease, transform .38s cubic-bezier(.2,1.42,.4,1),visibility 0s linear .34s;
+  overflow:hidden; appearance:none;
+}
+.folio-top svg { width:100%; height:100%; pointer-events:none }
+.folio-top .folio-track { stroke:#5b423022 }
+.folio-top .folio-ink { stroke-width:1.75; stroke-dasharray:1; stroke-dashoffset:1; stroke-linecap:round }
+.folio-top.is-visible { opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s }
+.folio-top.is-visible:focus-visible { outline:3px solid #9e442c; outline-offset:4px }
+body:has(dialog[open], .site-nav.is-open) .folio-top { visibility:hidden; pointer-events:none; opacity:0; transition:none }
+body :is(.filters button,.album-controls button,.cal-pager button,.cal-year button,.field-copy,.shelf-star,.cal-toggle,.cal-turn,.shelf-reset,.choices button,.draw-button) { overflow:hidden; position:relative }
+.folio-drop { position:absolute; border-radius:50%; pointer-events:none; background:currentColor; transform:scale(0); opacity:0 }
+.folio-gloss { pointer-events:none; display:none }
+@media(max-width:620px) { button.folio-top { width:44px; height:44px; right:12px; bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px)) } }
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  ::view-transition-group(*) { animation-duration:.34s; animation-timing-function:cubic-bezier(.2,.85,.3,1) }
+  ::view-transition-old(root),::view-transition-new(root) { animation-duration:.18s }
+  .home .cover-wordmark h1 { animation:folio-open .78s cubic-bezier(.15,.7,.22,1) both }
+  @keyframes folio-open { from { clip-path:inset(-35% 100% -50% -12%); opacity:.55 } to { clip-path:inset(-35% -12% -50% -12%); opacity:1 } }
+  @supports (animation-timeline:scroll()) {
+    .home .cover-wordmark { animation:folio-drift linear both; animation-timeline:scroll(root); animation-range:0 380px }
+    @keyframes folio-drift { to { translate:0 20px; opacity:.72 } }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .folio-top.is-visible:hover { transform:translateY(-4px); background:#fffdfa; color:#a13720 }
+  .folio-top.is-visible:active { transform:scale(.93) }
+  .home .work-card:hover .art-frame { transform:perspective(1050px) translateY(-4px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); transition:transform .18s ease-out, box-shadow .3s }
+  .art-frame .folio-gloss { display:block; position:absolute; inset:0; border-radius:inherit; z-index:2; opacity:0; background:radial-gradient(ellipse 48% 65% at var(--gloss-x,50%) var(--gloss-y,50%),#fffef83d,transparent); transition:opacity .23s }
+  .art-frame:hover .folio-gloss { opacity:1 }
+  .album-controls button { transition:color .22s,background .22s,translate .2s ease-out,transform .3s var(--spring),border-color .22s }
+}
+@media (prefers-reduced-motion:reduce) {
+  button.folio-top, .home .work-card .art-frame { transition:none }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important }
+}
+@media print { button.folio-top,.folio-gloss,.folio-drop { display:none!important } }
