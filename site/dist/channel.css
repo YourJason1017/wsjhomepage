@@ -207,6 +207,8 @@
 .life-copy .small-label { font-size:.92rem; letter-spacing:.22em; color:#6f6b60 }
 .home .site-footer { margin:0; background:#1c1a1c; color:#f9f6eb; border-color:#ffe8c42e }
 .home .footer-return:hover { color:#f4d48f }
+.home .icp-record { display:block; width:fit-content; margin:0 auto; padding:6px 10px 26px; text-align:center; font-size:.9rem; line-height:1.6; color:#dfd9cc }
+.home .icp-record:is(:hover,:focus-visible) { color:#f4d48f }
 @media (max-width:1020px) {
   .fieldnotes { grid-template-columns:1fr 1fr }
   .book-jacket { display:block; padding:32px }
