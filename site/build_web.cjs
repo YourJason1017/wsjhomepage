@@ -38,4 +38,15 @@ writeFileSync(join(output, 'site.js'), script.replace(
   /(["'])([\w./-]+\.html(?:[?#][^"'\r\n]*)?)\1/g,
   (_, quote, href) => quote + linkForWeb(href, '/index.html') + quote
 ));
+
+// The host may serve a legacy URL with a query string without applying its redirect.
+// Clean only the visible path in that case. Keep the original query, hash and history.
+const normalizeLegacyURL = `(() => {
+  const url = new URL(location.href);
+  if (!/^https?:$/.test(url.protocol) || !url.pathname.endsWith('.html')) return;
+  url.pathname = url.pathname === '/index.html' ? '/' : url.pathname.slice(0, -5);
+  history.replaceState(history.state, '', url);
+})();
+`;
+writeFileSync(join(output, 'folio.js'), normalizeLegacyURL + readFileSync(join(input, 'folio.js'), 'utf8'));
 console.log('Built ' + pages.size + ' web pages.');
