@@ -2,6 +2,10 @@
 
 吴世杰的个人作品集，收录地图评测、改制车助手、自动驾驶研究、双模型科研工作台、求职工具、科研趣味测试、音乐现场、生活手记和百宝箱。
 
+## 在线浏览
+
+打开 [个人主页](https://wushijie1017.cn/)，也可以直接分享 [关于我](https://wushijie1017.cn/about)、[音乐现场](https://wushijie1017.cn/concerts) 或 [精选作品](https://wushijie1017.cn/#works)。旧版带 .html 的页面链接会跳转到对应短网址。
+
 ## 下载并在本地打开
 
 1. [下载作品集 ZIP 压缩包](https://github.com/YourJason1017/wsjhomepage/archive/refs/heads/main.zip)，也可以在仓库首页点击绿色的 **Code** 按钮，选择 **Download ZIP**。
@@ -19,6 +23,8 @@
 - **关于我**里可以点三个人物切换故事。看流程图时，点开大图后按住细节，或用「放大镜」和方向键查看。按 Esc 退出放大镜或关闭大图。
 
 ## 编辑与构建
+
+线上和离线版共用同一份源码。推送到 main 后，EdgeOne 按根目录的 `edgeone.json` 执行 `node site/build_web.cjs`，将导航和搜索结果转换为短网址，发布 `site/web/`。生成目录无需提交。网页源文件仍保留 .html 扩展名。新增页面时，请在部署配置中一并添加旧链接的跳转规则。
 
 网页源码和素材位于 `site/dist/`。百宝箱的科研篇、工作篇、生活篇和收藏夹在 `site/handbook/` 下的四份 Markdown 文件里。生活篇的附件放在 `site/handbook/manuals/`，Skill 目录来自 `site/handbook/skills.json`，常用推荐、插图和附件阅读器由 `site/handbook/field_parts.py` 生成。附件会随网页一同公开，添加前请先检查账号、密钥与个人路径。
 

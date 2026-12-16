@@ -97,13 +97,14 @@
   function labelPair(){
     if (reduce.matches) return;
     const clean=s=>s.replace(/[^a-z0-9-]/gi,'');
+    const projectPath=/(?:^|[/?=])work(?:\/|%2F)([\w-]+)(?:\.html)?(?=[?#]|$)/i;
     document.querySelectorAll('.work-card a').forEach(a=>{
-      const key=a.getAttribute('href').match(/(?:work\/|work%2F)([\w-]+)\.html/i);
+      const key=a.getAttribute('href').match(projectPath);
       const title=a.querySelector('h3');
       if (key&&title) title.style.viewTransitionName='jw-title-'+clean(key[1]);
     });
     const path=new URL(location.href).searchParams.get('p')||location.pathname;
-    const active=path.match(/work\/([\w-]+)\.html/i);
+    const active=path.match(projectPath);
     const heading=document.querySelector('main h1');
     if (active&&heading) heading.style.viewTransitionName='jw-title-'+clean(active[1]);
   }

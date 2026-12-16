@@ -25,7 +25,7 @@ def converted(value,document):
  key=posixpath.normpath(posixpath.join(posixpath.dirname(document),ref.path))
  assert key in files,(document,value,key)
  if key.endswith('.html'):
-  return '?p='+key+('&'+ref.query if ref.query else '')+('#'+ref.fragment if ref.fragment else '')
+  return '?p='+key[:-5]+('&'+ref.query if ref.query else '')+('#'+ref.fragment if ref.fragment else '')
  return asset(key)
 class BundleHTML(HTMLParser):
  def __init__(self,page):
@@ -68,7 +68,7 @@ for key,p in files.items():
    s=s.replace('  const script = document.currentScript;\n','')
    s=s.replace('  const root = new URL(".", script.src);','''  function localPage(ref) {
     const [page, fragment] = ref.split("#");
-    return "?p="+page+(fragment ? "#"+fragment : "");
+    return "?p="+page.replace(/\\.html$/, "")+(fragment ? "#"+fragment : "");
   }''').replace('new URL(path,root).href','localPage(path)')
   elif key=='concert-data.js':
    raw=json.loads(s.split(' = ',1)[1].rstrip(';\n'))
@@ -106,7 +106,8 @@ bootstrap=r"""(() => {
   }
   const expand = text => text.replace(/@@asset:([^@]+)@@/g, (_,key) => assetUrl(key));
   const request = new URLSearchParams(location.search).get("p");
-  const page = Object.hasOwn(bundle.pages, request) ? request : "index.html";
+  const file = request && !request.endsWith(".html") ? request + ".html" : request;
+  const page = Object.hasOwn(bundle.pages, file) ? file : "index.html";
   const parsed = new DOMParser().parseFromString(expand(bundle.pages[page]), "text/html");
   for (const link of parsed.querySelectorAll("[data-offline-style]")) {
     const style = parsed.createElement("style");

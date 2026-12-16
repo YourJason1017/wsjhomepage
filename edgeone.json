@@ -1,3 +1,20 @@
 {
-  "outputDirectory": "./site/dist"
+  "buildCommand": "node site/build_web.cjs",
+  "outputDirectory": "./site/web",
+  "redirects": [
+    {"source": "/about.html", "destination": "/about", "statusCode": 301},
+    {"source": "/concerts.html", "destination": "/concerts", "statusCode": 301},
+    {"source": "/favorites.html", "destination": "/favorites", "statusCode": 301},
+    {"source": "/handbook.html", "destination": "/handbook", "statusCode": 301},
+    {"source": "/index.html", "destination": "/", "statusCode": 301},
+    {"source": "/life.html", "destination": "/life", "statusCode": 301},
+    {"source": "/research.html", "destination": "/research", "statusCode": 301},
+    {"source": "/work/developer-assistant.html", "destination": "/work/developer-assistant", "statusCode": 301},
+    {"source": "/work/grti-play.html", "destination": "/work/grti-play", "statusCode": 301},
+    {"source": "/work/grti.html", "destination": "/work/grti", "statusCode": 301},
+    {"source": "/work/interview.html", "destination": "/work/interview", "statusCode": 301},
+    {"source": "/work/map-review.html", "destination": "/work/map-review", "statusCode": 301},
+    {"source": "/work/planning.html", "destination": "/work/planning", "statusCode": 301},
+    {"source": "/work/workbench.html", "destination": "/work/workbench", "statusCode": 301}
+  ]
 }
