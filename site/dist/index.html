@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f4ea"><meta name="description" content="吴世杰的个人作品集。打开杰因斯坦的百宝箱找工具、查科研笔记，也可以看看我的自动驾驶研究、音乐现场和生活手记。">
 <title>Jason Wu’s Channel · 吴世杰的个人作品集</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="channel.css"><link rel="stylesheet" href="screening-room.css"><script src="screening-room.js" defer></script><script src="site.js" defer></script><script src="home.js" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="channel.css"><link rel="stylesheet" href="screening-room.css"><script src="screening-room.js" defer></script><script src="site.js" defer></script><script src="home.js" defer></script><script src="tide.js" defer></script>
 <link rel="stylesheet" href="channel-type.css"><link rel="stylesheet" href="image-view.css"><script defer src="image-view.js"></script><link rel="icon" type="image/png" href="assets/channel/jw-mark.png"><link rel="stylesheet" href="folio.css"><script defer src="folio.js"></script></head><body class="home"><a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="shell head-inner">
 <a class="brand" href="./index.html" aria-label="Jason Wu’s Channel 首页"><span class="brand-mark" aria-hidden="true"></span> 吴世杰 <i>/</i> 杰因斯坦</a>
@@ -19,6 +19,10 @@
     <p class="signature-line">一个庸俗的普通灵魂</p>
     <h1 id="home-title"><span>Jason</span> <span>Wu’s</span> <em>Channel</em></h1>
   </div>
+  <button id="whale-dive" type="button" aria-label="看鲸鱼跃出相册，游一圈" hidden>
+    <canvas width="480" height="364" aria-hidden="true"></canvas>
+    <span>游一圈</span>
+  </button>
   <div class="outfit-picker"><button type="button" id="outfit-preview" data-image-button aria-label="查看完整造型 · 摄影夹克">
     <img src="assets/channel/camera.webp" id="doll-image" alt="摄影夹克" width="175" height="480" draggable="false">
     </button><button id="outfit-button" type="button" class="outfit-details" aria-label="换造型，当前为摄影夹克，第 1 款，共 7 款">

@@ -26,7 +26,13 @@ function linkForWeb(href, page) {
 
 cpSync(input, output, { recursive: true });
 for (const page of pages) {
-  const html = readFileSync(join(input, page), 'utf8');
+  let html = readFileSync(join(input, page), 'utf8');
+  // Opt in before any linked styles arrive so a cold page can receive the
+  // previous page's cover/title transition. Also respect reduced motion.
+  if (!html.includes('@view-transition')) {
+    const transition = '<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';
+    html = html.replace(/<meta\s+charset=[^>]+>/i, tag => tag + transition);
+  }
   const result = html.replace(/(<a\b[^>]*?\shref\s*=\s*)(["'])([^"']*)\2/gi,
     (_, start, quote, href) => start + quote + linkForWeb(href, page) + quote);
   writeFileSync(join(output, page), result);

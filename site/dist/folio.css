@@ -37,6 +37,7 @@ body :is(.album-controls button,.cal-pager button,.cal-year button,.field-copy,.
 @media(max-width:620px) { button.folio-top { width:48px; height:48px; right:12px; bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px)) } }
 @media (prefers-reduced-motion:no-preference) {
   @view-transition { navigation:auto }
+  ::view-transition { pointer-events:none }
   ::view-transition-group(*) { animation-duration:.34s; animation-timing-function:cubic-bezier(.2,.85,.3,1) }
   ::view-transition-old(root),::view-transition-new(root) { animation-duration:.18s }
   .home .cover-wordmark h1 { animation:folio-open .78s cubic-bezier(.15,.7,.22,1) both }
@@ -70,3 +71,32 @@ body svg.ink-flow {
 body svg.ink-flow path {vector-effect:non-scaling-stroke;stroke-width:3.2px;opacity:0}
 @media(max-width:640px){body svg.ink-flow path {stroke-width:2.3px}}
 @media(prefers-reduced-motion:reduce){body svg.ink-flow {display:none}}
+
+/* Transient flecks are visual only. They never replace the native pointer. */
+.jw-wake {
+  position:fixed; inset:0; pointer-events:none!important; z-index:82; overflow:hidden;
+  contain:strict; user-select:none; visibility:visible;
+}
+.jw-wake > svg {
+  position:absolute; top:0; left:0; display:block; margin:0; padding:0;
+  width:24px; height:24px; opacity:0; border:0; background:none; box-shadow:none;
+  transform-origin:50% 50%; pointer-events:none!important; overflow:visible;
+}
+.jw-trail-setting {
+  display:inline-flex; align-items:center; gap:.5em; color:inherit; font-size:.91rem;
+  line-height:1.45; font-weight:400; white-space:nowrap; letter-spacing:.02em;
+}
+.jw-trail-setting[hidden] { display:none }
+.jw-trail-setting select {
+  width:auto; min-width:0; height:auto; min-height:34px; font:inherit;
+  color:inherit; border:1px solid #77685554; border-radius:6px; cursor:pointer;
+  background-color:transparent; appearance:auto; padding:.28em .4em;
+}
+.jw-trail-setting option { color:#252720; background:#fffdf5 }
+.home .jw-trail-setting select { border-color:#ffebc25e }
+.home .jw-trail-setting select:focus-visible { outline-color:#ffce81 }
+.jw-trail-setting select:hover {border-color:currentColor}
+body:has(dialog[open],.site-nav.is-open) .jw-wake { display:none }
+@media print, (prefers-reduced-motion:reduce), (forced-colors:active), (any-hover:none) {
+  .jw-wake,.jw-trail-setting {display:none!important}
+}

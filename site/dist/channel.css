@@ -370,3 +370,49 @@ body:has(.contact-print[open]) {overflow:hidden}
  }
 }
 @media(forced-colors:active){#home-title em.developing::after{display:none}}
+
+/* An illustrated cove opposite the portrait, sharing the existing title row. */
+.home .channel-cover { position:relative; isolation:isolate }
+#whale-dive {
+  position:absolute; z-index:2; top:50%; left:1.8%; transform:translateY(-47%);
+  display:grid; place-items:center; width:15.5%; min-width:0; max-width:224px;
+  margin:0; border:0; padding:0; background:none; border-radius:45%;
+  color:#385866; touch-action:manipulation; line-height:1.6;
+}
+#whale-dive canvas { width:100%; height:auto; pointer-events:none; aspect-ratio:240 / 182 }
+#whale-dive span { margin-top:-2%; padding:1px 8px; font-size:.9rem; white-space:nowrap; letter-spacing:.08em }
+#whale-dive:is(:hover,:focus-visible) span { color:var(--accent) }
+#whale-dive:focus-visible { outline-offset:3px; border-radius:15px }
+#whale-dive[hidden] { display:none }
+.whale-sky { position:absolute; inset:0; z-index:7; width:100%; height:100%; pointer-events:none; user-select:none }
+@media (min-width:761px) and (max-width:1000px) {
+  #whale-dive { left:1%; width:14% }
+}
+@media (max-width:760px) {
+  .home .cover-title:has(#whale-dive:not([hidden])) {
+    display:grid; grid-template-columns:clamp(86px,30vw,149px) calc(clamp(72px,24vw,108px) + 92px);
+    justify-content:center; align-items:center; column-gap:clamp(10px,4vw,34px); row-gap:12px;
+  }
+  .cover-title:has(#whale-dive:not([hidden])) .cover-wordmark {
+    grid-area:1 / 1 / 2 / -1; width:max-content; justify-self:center;
+  }
+  .cover-title:has(#whale-dive:not([hidden])) .outfit-picker {
+    grid-area:2 / 2; margin-left:0; justify-self:start; grid-template-columns:clamp(72px,24vw,108px) auto;
+  }
+  #whale-dive {
+    grid-area:2 / 1; inset:auto; position:relative; justify-self:center; width:100%; transform:none;
+  }
+  #whale-dive span { font-size:.84rem }
+  @supports not selector(:has(*)) {
+    #whale-dive { position:absolute; left:3%; bottom:22px; width:26% }
+    .cover-title .outfit-picker { margin-left:26% }
+  }
+}
+@media(max-width:355px) {
+  .cover-title:has(#whale-dive:not([hidden])) .outfit-action { padding-inline:7px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #whale-dive span { transition:color .22s,translate .27s var(--spring) }
+  #whale-dive:is(:hover,:focus-visible) span { translate:0 -2px }
+}
+@media print { #whale-dive,.whale-sky {display:none!important} }

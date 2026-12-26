@@ -253,3 +253,168 @@
   }
   calm.addEventListener('change',()=>waves.forEach(a=>a.cancel()));
 })();
+
+/* A small, shared cursor trail. Stamps are spaced by distance rather than
+   pointer-event frequency; a stationary pointer has no work to do. */
+(() => {
+  'use strict';
+  if(!window.PointerEvent || !Element.prototype.animate)return;
+  const fine=matchMedia('(any-hover:hover) and (any-pointer:fine)');
+  const calm=matchMedia('(prefers-reduced-motion:reduce), (forced-colors:active)');
+  const storageKey='jw-pointer-v1';
+  const labels={stars:'星光',petals:'花瓣',none:'关闭'};
+  let style='stars';
+  try{
+    const preference=localStorage.getItem(storageKey);
+    if(Object.hasOwn(labels,preference))style=preference;
+  }catch{}
+  const footer=document.querySelector('.site-footer .footer-inner');
+  const control=document.createElement('label');
+  control.className='jw-trail-setting';control.textContent='鼠标动效';
+  const menu=document.createElement('select');
+  for(const [key,name] of Object.entries(labels))menu.add(new Option(name,key));
+  menu.value=style;control.append(menu);
+  if(footer)footer.insertBefore(control,footer.lastElementChild);
+
+  const sheet=document.createElement('div');
+  sheet.className='jw-wake';sheet.inert=true;
+  sheet.setAttribute('aria-hidden','true');
+  const shapes={
+    star:'<circle fill="currentColor" cx="12" cy="12" r="8" opacity=".13"/><path d="M12 0C13.2 9.1 13.6 10.2 22 12C13.9 13.2 13 15 12 24C10.7 15 10.3 13.2 2 12C10 10.7 10.8 9.4 12 0Z" fill="currentColor" stroke="#fff4cb" stroke-width=".72"/><path d="M12 6Q12.6 11 16 12Q12.6 12.8 12 18Q11.4 12.6 8 12Q11.5 11.2 12 6" fill="#fffef2"/>',
+    petal:'<path d="M3 19 Q0 5 12 2 Q15 1 16 6 Q23 1 22 9 Q20 21 3 19Z" fill="currentColor" stroke="#fff2dd" stroke-width=".85"/><path d="M3 19 Q12 20 16 6 Q7 9 3 19" fill="#fff0cd" opacity=".46"/><path d="M3 19 Q11 15 16 6" fill="none" stroke="#fff9eb" stroke-width=".84"/>',
+    pearl:'<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="#fff9e4" stroke-width="1.8"/><circle cx="10" cy="9" r="2.7" fill="#fffefa"/>'
+  };
+  const colors=['#e8a546','#639fb0','#dc8b5a','#d8a035','#88b4c9','#f4bf58'];
+  const petals=['#dc8876','#e8a39b','#eda888','#df8a93','#ce7670','#fab193'];
+  const ns='http://www.w3.org/2000/svg';
+  const prototypes={};
+  for(const [name,markup] of Object.entries(shapes)){
+    const node=document.createElementNS(ns,'svg');
+    node.setAttribute('viewBox','0 0 24 24');
+    node.setAttribute('focusable','false');
+    node.innerHTML=markup;
+    prototypes[name]=node;
+  }
+  const pool={star:[],pearl:[],petal:[]},live=new Map();
+  // Free the oldest stamp before starting a new one, even on a fast sweep.
+  function release(motion){
+    const stamp=live.get(motion);
+    if(!stamp)return;
+    live.delete(motion);
+    motion.onfinish=motion.oncancel=null;
+    motion.cancel();
+    stamp.node.remove();
+    pool[stamp.kind].push(stamp.node);
+  }
+  const avoid='input,textarea,select,[contenteditable="true"],[role="textbox"],dialog,pre,code,table,.jw-trail-setting,.is-dragging,.image-viewer,.case-pdf,.pdf-viewer,.pdf-reader,.album-proof,.quiz-options';
+  const lively=document.body.matches('.home,.concert-page,.life-page');
+  let last,spacing=0,serial=0,active=false,frame=0,pending=null;
+  function clear(){
+    last=pending=null;spacing=0;
+    cancelAnimationFrame(frame);frame=0;
+    for(const motion of live.keys())release(motion);
+  }
+  function stamp(x,y,dx,dy,soft){
+    if(live.size>=32)release(live.keys().next().value);
+    const i=serial++,variant=style==='petals';
+    const kind=variant?(i%4===0?'star':'petal'):(i%3===1?'star':'pearl');
+    const node=pool[kind].pop() || prototypes[kind].cloneNode(true);
+    if(!node.isConnected)sheet.append(node);
+    const palette=kind==='petal'?petals:colors;
+    node.style.color=palette[Math.floor(Math.random()*palette.length)];
+    const wide=kind!=='pearl';
+    const size=(wide ? .57+Math.random()*.4 : .21+Math.random()*.22)*(soft ? .72 : 1);
+    const spin=Math.random()*1.32-.66,flip=kind==='petal';
+    const drift=(Math.random()-.5)*(flip?40:24),drop=(flip?30:13)+Math.random()*15;
+    const px=x-12+(Math.random()-.5)*7,py=y-12+(Math.random()-.5)*7;
+    const opacity=soft ? .61 : .98;
+    function shape(u,scale){
+      const bend=flip?Math.sin(u*5)*12:0;
+      return 'translate3d('+(px+drift*u+bend-dx*7*u)+'px,'+(py+drop*u*u-dy*8*u-8*u)+'px,0) rotate('+
+        (spin+(flip?2.28:.85)*u)+'rad) scale('+size*scale+')';
+    }
+    const motion=node.animate([
+      {transform:shape(0,.25),opacity:0},
+      {transform:shape(.09,1),opacity,offset:.11},
+      {transform:shape(.48,.69),opacity:opacity*.84,offset:.5},
+      {transform:shape(1,.08),opacity:0}
+    ],{duration:(flip?940:wide?640:455)*(soft ? .75 : 1),easing:'linear'});
+    live.set(motion,{node,kind});
+    motion.onfinish=motion.oncancel=()=>release(motion);
+  }
+  function paint(){
+    frame=0;
+    const spot=pending;
+    pending=null;
+    if(!spot || !active || document.hidden || document.querySelector('dialog[open],.site-nav.is-open')){
+      last=null;return;
+    }
+    const prev=last;
+    last=spot;
+    if(!prev || spot.t-prev.t>145){spacing=0;return}
+    const dx=spot.x-prev.x,dy=spot.y-prev.y;
+    const d=Math.hypot(dx,dy);
+    if(!d)return;
+    // Do not draw a chord across the page after a window switch or a jump.
+    if(d>260){spacing=0;return}
+    const base=spot.soft ? 26 : style==='petals' ? 17 : 10.8;
+    // Space flecks further apart for flicks, without a jump in their density.
+    const step=Math.max(base,Math.min(34,d*14/Math.max(8,spot.t-prev.t)));
+    const count=Math.min(7,Math.floor((d+spacing)/step));
+    spacing=(d+spacing)%step;
+    for(let i=count;i>0;i--){
+      const offset=(i-1)*step+spacing+5;
+      stamp(spot.x-dx/d*offset,spot.y-dy/d*offset,dx/d,dy/d,spot.soft);
+    }
+  }
+  function follow(e){
+    if(e.pointerType!=='mouse'||!e.isPrimary||e.buttons||!(e.target instanceof Element)||e.target.closest(avoid)){
+      last=pending=null;
+      return;
+    }
+    const soft=!!e.target.closest('p,li,figcaption,dd,blockquote,.section-copy')||
+      (!lively && !e.target.closest('h1,h2,.site-header,figure,button,a'));
+    pending={x:e.clientX,y:e.clientY,t:e.timeStamp,soft};
+    if(!frame)frame=requestAnimationFrame(paint);
+  }
+  function update(){
+    clear();
+    const supported=fine.matches && !calm.matches;
+    control.hidden=!supported;
+    active=supported && style!=='none';
+    if(active){
+      if(!sheet.isConnected)document.body.append(sheet);
+      window.addEventListener('pointermove',follow,{passive:true});
+    }else{
+      window.removeEventListener('pointermove',follow);
+      sheet.remove();
+    }
+  }
+  menu.addEventListener('change',()=>{
+    style=menu.value;
+    try{localStorage.setItem(storageKey,style)}catch{}
+    update();
+  });
+  window.addEventListener('storage',e=>{
+    if(e.key!==storageKey)return;
+    style=Object.hasOwn(labels,e.newValue)?e.newValue:'stars';
+    menu.value=style;update();
+  });
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted)return;
+    try{
+      const preference=localStorage.getItem(storageKey);
+      style=Object.hasOwn(labels,preference)?preference:'stars';
+    }catch{}
+    menu.value=style;update();
+  });
+  fine.addEventListener('change',update);
+  calm.addEventListener('change',update);
+  window.addEventListener('blur',clear);
+  window.addEventListener('pagehide',clear);
+  document.addEventListener('pointerleave',clear);
+  document.addEventListener('visibilitychange',clear);
+  document.addEventListener('pointerdown',clear,{passive:true,capture:true});
+  document.addEventListener('toggle',e=>{if(e.target instanceof Element && e.target.matches('dialog[open]'))clear()},true);
+  update();
+})();
